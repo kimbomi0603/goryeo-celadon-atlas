@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고려청자 아틀라스 · Goryeo Celadon Atlas</title>
+<meta name="description" content="고려청자의 가마터, 출토지, 국보·보물·시도지정 유산의 소장처를 지도와 함께 한눈에 보는 아카이브">
+<meta property="og:title" content="고려청자 아틀라스 · Goryeo Celadon Atlas">
+<meta property="og:description" content="가마터에서 박물관까지, 고려청자의 지도">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<style>
+/* VOICE: 하이엔드 메종의 도록 — 여백, 가는 선, 사물 하나에 집중
+   IDEA: 박물관 진열장과 브랜드 룩북 — 흰 바탕 위 유물 한 점, 그 아래 작은 캡션
+   PICTURE: 첫 화면 전면에 국보 청자 한 점과 영문 워드마크, 이어서 전국 지도
+   COLOUR and TYPE: 백자 흰색 #fbfbf9, 묵 #121815, 비색 #6f9a88 / Cormorant Garamond + 나눔명조 + Noto Sans KR 300
+   LAYOUT: 전면 히어로 → 숫자 → 지도 → 컬렉션 그리드 → 출토 맥락 → 연표 → 국외 → 데이터 빈틈 → API → 출처 */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf9,#0e1311);--card:light-dark(#ffffff,#151c19);--ink:light-dark(#121815,#e8eee9);--sub:light-dark(#6b7570,#9aa8a0);--line:light-dark(#e4e7e3,#26302b);--cel:light-dark(#6f9a88,#8fbfaa);--deep:#0f1a16;--celT:light-dark(#eef4f0,#1a2620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.75 "Noto Sans KR",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.en{font-family:"Cormorant Garamond",serif;font-weight:400}
+.serif{font-family:"Nanum Myeongjo",serif}
+header.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px max(4vw,16px);color:#f2f5f3;transition:background .3s,color .3s}
+header.bar.solid{background:color-mix(in srgb,var(--bg) 92%,transparent);color:var(--ink);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+.mark{font:500 20px/1 "Cormorant Garamond",serif;letter-spacing:.06em;text-decoration:none}
+nav.m{display:flex;gap:22px;font-size:13.5px}nav.m a{text-decoration:none;opacity:.85}nav.m a:hover{opacity:1}
+@media(max-width:760px){nav.m{display:none}}
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 90% at 70% 40%,#2a4438 0%,#13211b 55%,var(--deep) 100%);color:#eef3f0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding:110px max(6vw,18px) 60px;overflow:hidden}
+.hero h1{margin:0;font:400 clamp(44px,7vw,92px)/.95 "Cormorant Garamond",serif;letter-spacing:.01em}
+.hero h1 small{display:block;font:400 clamp(20px,2.4vw,28px)/1.4 "Nanum Myeongjo",serif;margin-top:18px;letter-spacing:.08em;opacity:.9}
+.hero p{max-width:36em;opacity:.8;margin:26px 0 0;font-size:15.5px}
+.hero .obj{position:relative;height:min(74vh,640px);display:flex;align-items:center;justify-content:center}
+.hero .obj::after{content:"";position:absolute;bottom:6%;left:20%;right:20%;height:22px;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);filter:blur(4px)}
+.hero .obj img{max-height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35));border-radius:2px;background:#e9ece9}
+.hero .cap{position:absolute;right:max(6vw,18px);bottom:28px;font-size:12.5px;opacity:.7;text-align:right}
+.hero .cta{display:inline-block;margin-top:34px;border:1px solid rgba(255,255,255,.5);padding:12px 26px;text-decoration:none;font-size:14px;letter-spacing:.06em}
+.hero .cta:hover{background:#fff;color:var(--deep)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);text-align:left;padding-top:96px}.hero .obj{height:46vh;order:-1}}
+section{padding:clamp(64px,9vw,130px) max(6vw,18px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kick{font:400 14px "Cormorant Garamond",serif;font-style:italic;color:var(--cel);margin:0 0 10px;font-size:17px}
+h2{font:400 clamp(30px,4vw,48px)/1.12 "Nanum Myeongjo",serif;margin:0 0 18px;text-wrap:balance}
+.lead{color:var(--sub);max-width:58ch;margin:0 0 36px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:30px 18px;border-left:1px solid var(--line)}.figs div:first-child{border-left:0}
+.figs b{display:block;font:400 clamp(38px,5vw,60px)/1 "Cormorant Garamond",serif}
+.figs span{font-size:13.5px;color:var(--sub)}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border-left:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}}
+#map{height:min(78vh,720px);border:1px solid var(--line);background:var(--celT)}
+.lay{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;font:400 14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:42px;border-radius:0}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.leaflet-popup-content{font:300 14px/1.6 "Noto Sans KR",sans-serif}.leaflet-popup-content b{font-weight:500}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+input[type=search]{flex:1 1 280px;font:300 16px "Noto Sans KR",sans-serif;padding:12px 16px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;border-radius:0}
+select{font:300 15px "Noto Sans KR",sans-serif;padding:11px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:46px;border-radius:0}
+:focus-visible{outline:1px solid var(--cel);outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.it{background:var(--card);display:flex;flex-direction:column;text-decoration:none}
+.it .ph{aspect-ratio:4/5;background:light-dark(#f3f4f2,#1b231f);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.it .ph img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform .6s ease}
+.it:hover .ph img{transform:scale(1.04)}
+.it .ph .no{font:italic 15px "Cormorant Garamond",serif;color:var(--sub)}
+.it .tx{padding:14px 16px 18px}
+.it .g{font-size:12px;color:var(--cel);letter-spacing:.04em}
+.it .nm{font:400 16.5px/1.45 "Nanum Myeongjo",serif;margin:4px 0 6px}
+.it .mt{font-size:13px;color:var(--sub)}
+.it.x{opacity:.55}
+.more{display:block;margin:26px auto 0;border:1px solid var(--ink);background:none;color:var(--ink);padding:12px 30px;font:400 14px "Noto Sans KR",sans-serif;cursor:pointer;min-height:44px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px)}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.rows .r{display:grid;grid-template-columns:11em minmax(0,1fr) 2.6em;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.rows .t{height:3px;background:var(--line)}.rows .t i{display:block;height:100%;background:var(--ink)}
+.rows .v{text-align:right;font:400 19px "Cormorant Garamond",serif}
+@media(max-width:600px){.rows .r{grid-template-columns:7.5em minmax(0,1fr) 2.2em}}
+.list{border-top:1px solid var(--ink)}
+.list .li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list .li b{font:400 17px/1.4 "Nanum Myeongjo",serif}.list .li span{color:var(--sub);font-size:14px}
+@media(max-width:700px){.list .li{grid-template-columns:minmax(0,1fr);gap:4px}}
+.tl{border-left:1px solid var(--ink);margin:0;padding:0;list-style:none}
+.tl li{padding:0 0 30px 28px;position:relative}.tl li::before{content:"";position:absolute;left:-4px;top:12px;width:7px;height:7px;background:var(--ink);border-radius:50%}
+.tl .y{font:400 24px "Cormorant Garamond",serif}.tl .s{font-size:12.5px;color:var(--sub)}
+.dark{background:var(--deep);color:#e9efeb}.dark .lead,.dark .list .li span{color:#a6b5ad}.dark .list{border-color:#e9efeb}.dark .list .li{border-color:#2a3731}
+.tag{font-size:12px;border:1px solid currentColor;padding:1px 8px;white-space:nowrap;opacity:.8}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:56px}
+.charts figure{margin:0;background:var(--bg);padding:24px 22px 18px}
+.charts figcaption b{display:block;font:400 21px "Nanum Myeongjo",serif}.charts figcaption span{font-size:13px;color:var(--sub)}
+.charts .fig{position:relative;height:300px;margin-top:12px}.charts .fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.charts text{font:300 12px "Noto Sans KR",sans-serif;fill:var(--sub)}.charts .vl{fill:var(--ink);font:400 14px "Cormorant Garamond",serif}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--sub);margin-top:6px}.key i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+@media(max-width:860px){.charts{grid-template-columns:minmax(0,1fr)}}
+.play{display:flex;align-items:center;gap:16px;margin:0 0 14px;flex-wrap:wrap}#phase{font-size:17px}
+.bar-anim{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleY(0)}}
+.hero .obj img{animation:float 9s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+footer{padding:60px max(6vw,18px);border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
+footer .mark{font-size:26px;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style></head><body>
+
+<header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#ctx">출토 맥락</a><a href="#hist">연표</a><a href="#abroad">국외</a><a href="#gaps">데이터</a></nav></header>
+
+<div class="hero" id="top">
+<div>
+<h1>Goryeo Celadon Atlas<small>고려청자 아틀라스</small></h1>
+<p>가마터에서 박물관까지. 고려청자가 구워진 곳, 쓰이고 묻히고 가라앉은 곳, 지금 놓여 있는 곳을 한 장의 지도에 모았습니다. 국가유산청 공개 데이터로 국보·보물·사적·시도지정 유산을 모두 불러왔습니다.</p>
+<a class="cta" href="#map-s">지도 보기</a>
+</div>
+<div class="obj"><img id="heroimg" alt="청자 상감운학문 매병" src="https://www.khs.go.kr/unisearch/images/national_treasure/1611467.jpg"></div>
+<div class="cap">청자 상감운학문 매병 · 국보 · 고려 12세기 후반 · 간송미술관<br>사진 국가유산청</div>
+</div>
+
+<section><div class="wrap">
+<p class="kick">At a glance</p>
+<h2>지정 청자 <span id="nTotal"></span>건, 산지는 남쪽 바다에 있고 명품은 서울에 있습니다</h2>
+<p class="lead" id="glance"></p>
+<div class="figs" id="figs"></div>
+<div class="charts">
+<figure><figcaption><b>언제 지정되었나</b><span>지정 연도(10년 단위) · 등급별</span></figcaption><div class="fig" id="c1"><svg></svg></div><div class="key" id="k1"></div></figure>
+<figure><figcaption><b>언제 만들어졌나</b><span>지정 정보의 시대 표기 기준 · 국보·보물</span></figcaption><div class="fig" id="c2"><svg></svg></div></figure>
+<figure><figcaption><b>지금 어디에 있나</b><span>소재 시도 · 지정 청자 전체(가마터 제외)</span></figcaption><div class="fig" id="c3"><svg></svg></div></figure>
+<figure><figcaption><b>누가 지니고 있나</b><span>국보·보물 소장 주체</span></figcaption><div class="fig" id="c4"><svg></svg></div></figure>
+</div>
+</div></section>
+
+<section id="map-s" style="padding-top:0"><div class="wrap">
+<p class="kick">The map</p>
+<h2>가마터 · 출토지 · 소장처</h2>
+<p class="lead">가마터 좌표는 국가유산청 지정 정보의 좌표입니다. 수중 출토지와 무덤·궁성은 읍·면 수준의 근사 위치입니다. 점을 누르면 설명이 열립니다.</p>
+<div class="lay" id="lay"></div>
+<div class="play"><button class="chip" id="play" type="button">▶ 가마의 이동 재생</button><span id="phase" class="serif"></span></div>
+<div id="map" role="region" aria-label="고려청자 지도"></div>
+</div></section>
+
+<section id="coll" style="background:var(--card)"><div class="wrap">
+<p class="kick">The collection</p>
+<h2>국가·시도 지정 청자 전체</h2>
+<p class="lead">국가유산청 국가유산 검색 API에서 이름에 '청자'가 들어간 지정 유산과 청자 가마터를 모두 불러왔습니다(2026년 12월 2일 수집). 사진을 누르면 국가유산포털 원문이 열립니다.</p>
+<div class="tools"><input type="search" id="q" placeholder="이름·소장처·지역 검색 (예: 매병, 리움, 강진)" aria-label="검색">
+<select id="fk" aria-label="등급"></select><select id="fh" aria-label="소장처"></select></div>
+<p class="mt" id="cnt" style="color:var(--sub);font-size:13.5px;margin:0 0 12px"></p>
+<div class="grid" id="grid"></div><button class="more" id="more" type="button">더 보기</button>
+<div class="split" style="margin-top:70px"><div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 10px">국보 25점의 소장처</h3><div class="rows" id="hold"></div></div>
+<div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 10px">보물 청자의 소장처</h3><div class="rows" id="hold2"></div></div></div>
+</div></section>
+
+<section id="ctx"><div class="wrap">
+<p class="kick">Context of discovery</p>
+<h2>바다에서, 무덤에서, 궁궐 터에서</h2>
+<p class="lead">가마터 말고 청자가 다시 세상에 나온 자리입니다. 난파선은 유통 경로를, 무덤과 궁궐 터는 누가 썼는지를 알려 줍니다.</p>
+<div class="list" id="ctxl"></div>
+</div></section>
+
+<section id="hist" style="background:var(--card)"><div class="wrap split">
+<div><p class="kick">Chronology</p><h2>천 년의 흐름</h2><p class="lead">연대가 적힌 기준 유물과 가마 구조의 변화를 따라갑니다.</p></div>
+<ul class="tl" id="tl"></ul>
+</div></section>
+
+<section id="abroad" class="dark"><div class="wrap">
+<p class="kick" style="color:#9fc8b5">Abroad</p>
+<h2>바다 건너 소장된 고려청자</h2>
+<p class="lead">각 박물관 소장품 페이지에서 확인한 것만 실었습니다. 전 세계 전체 현황은 국외소재문화유산재단 실태조사 자료가 필요합니다.</p>
+<div class="list" id="abl"></div>
+</div></section>
+
+<section id="gaps"><div class="wrap">
+<p class="kick">Data notes</p>
+<h2>같은 유물, 다른 기록</h2>
+<p class="lead">자료를 모으며 실제로 부딪힌 어긋남입니다. '청자 공공데이터의 빈틈' 연구의 출발 자료입니다.</p>
+<div class="list" id="gl"></div>
+</div></section>
+
+<section id="api" style="background:var(--card)"><div class="wrap">
+<p class="kick">Open data</p>
+<h2>연결한 데이터와 신청할 데이터</h2>
+<div class="list" id="al"></div>
+</div></section>
+
+<footer><div class="wrap"><div class="mark">GORYEO CELADON ATLAS</div>
+<p>유물 사진과 지정 정보: 국가유산청 국가유산포털(공공누리). 지도: Esri World Light Gray (© Esri, © OpenStreetMap contributors). 해설 근거: 한국민족문화대백과사전, 국가유산청 보도자료, 각 기관 발굴조사 보고서와 학술 논문. 2026년 12월 2일 기준.</p></div></footer>
+
+<script src="data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const H=(window.HERITAGE||[]);const live=H.filter(o=>!o.x);
+const bar=document.getElementById('bar');addEventListener('scroll',()=>bar.classList.toggle('solid',scrollY>innerHeight*.6),{passive:true});
+document.getElementById('heroimg').onerror=e=>{e.target.closest('.obj').style.visibility='hidden';document.querySelector('.hero .cap').style.display='none'};
+
+const nb=live.filter(o=>o.k=='국보'),bo=live.filter(o=>o.k=='보물'),kil=live.filter(o=>o.lat);
+const seoul=nb.filter(o=>o.r.startsWith('서울')).length;
+document.getElementById('nTotal').textContent=live.length;
+document.getElementById('glance').textContent=`국보 ${nb.length}점 가운데 ${seoul}점이 서울에 있고, 광주와 부산에 한 점씩 있습니다. 청자를 가장 많이 구운 강진에 있는 국보 청자는 한 점도 없습니다. 지정된 가마터는 ${kil.length}곳으로 강진·해남·부안에 몰려 있습니다.`;
+document.getElementById('figs').innerHTML=[[nb.length,'국보'],[bo.length,'보물'],[live.filter(o=>!['국보','보물'].includes(o.k)).length,'사적·시도지정·자료'],[kil.length,'지정 가마터']].map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('');
+
+// context data [이름, 분류, 내용, 근거, lat, lon]
+const CTX=[
+["태안 대섬 해저","수중 · 난파선","청자 운반선과 청자 2만여 점 가운데 보물 「청자 퇴화문 두꺼비모양 벼루」「청자 사자형뚜껑 향로」가 지정되었습니다.","「고려청자보물선」 수중발굴보고서(2009), 국가유산청",36.63,126.13],
+["태안 마도 해저(마도 1·2호선)","수중 · 난파선","곡물·젓갈을 담은 매병과 화물표(죽찰). 보물 「청자 상감국화모란유로죽문 매병 및 죽찰」「청자 음각연화절지문 매병 및 죽찰」.","마도2호선 매병 논문(2012), 국가유산청",36.68,126.12],
+["완도 해저(완도선)","수중 · 난파선","청자 장고, 철화청자 등 고려 전기 청자를 실은 배.","『해양문화재』 1호(2008)",34.36,126.80],
+["군산 비안도 해저","수중","고려청자 다량 인양.","『해양문화재』 2호(2009)",35.78,126.46],
+["보령 원산도 해저","수중","청자 향로 등.","『해양문화재』 3호(2010)",36.38,126.43],
+["신안 해저(원대 무역선)","수중 · 난파선","중국 도자 중심의 무역선. 청자·흑유 다량.","신안해저발굴 종합보고서 2(2006)",35.01,126.10],
+["개성 고려궁성(만월대)","궁궐 터","명문·기호가 새겨진 청자.","고려궁성 출토 청자 논문(2019)",37.98,126.56],
+["강화(강도) · 최항 묘","도읍 · 무덤","1257년 이전에 묻힌 국보 「청자 동화연화문 표주박모양 주전자」, 강화 국화리 출토 국보 「청자 퇴화점문 나한좌상」.","한국민족문화대백과사전, 개경과 강도의 청자(2021)",37.74,126.49],
+["인종 장릉","왕릉","1146년 시책과 함께 나온 국보 「청자 참외모양 병」.","한국민족문화대백과사전",37.90,126.62],
+["개풍 문공유 묘","무덤","1159년 묘지와 함께 나온 국보 「청자 상감당초문 완」.","한국민족문화대백과사전",37.92,126.50],
+["대구 교외 과수원","매장","1971년 발견되어 국고에 귀속된 국보 「청자 인물형 주전자」.","한국민족문화대백과사전",35.87,128.60],
+["베이징 금 중도 유적","해외 출토","동개양방·대각사 유적에서 나온 고려청자.","『해양문화재』 17호(2022), 『해양유산연구』 23호(2025)",null,null]];
+const MUS=[["국립중앙박물관",37.5240,126.9803],["간송미술관",37.5891,127.0182],["삼성문화재단(리움)",37.5384,126.9990],["이화여자대학교박물관",37.5618,126.9468],["호림박물관",37.4846,126.9300],["국립광주박물관",35.1898,126.8842],["국립해양문화재연구소 태안해양유물전시관",36.744,126.297],["고려청자박물관",34.5197,126.8160],["서울공예박물관",37.5765,126.9846]];
+
+// map
+const C={kiln:'#4f8a73',sea:'#2f5f8a',tomb:'#8a6a2e',mus:'#121815'};
+const LB={kiln:'가마터',sea:'수중 출토지',tomb:'무덤·궁성 출토지',mus:'소장처'};
+let map,groups={};
+if(window.L){
+map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).setView([36.2,127.3],7);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',maxZoom:16}).addTo(map);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(map);
+const dot=(c,r)=>({radius:r,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});
+groups.kiln=L.layerGroup(kil.map(o=>L.circleMarker([o.lat,o.lon],dot(C.kiln,o.k=='사적'?9:7)).bindPopup(`<b>${esc(o.n)}</b><br>${esc(o.k)} · ${esc(o.e)}<br>${esc(o.loc)}<br><a href="${esc(o.u)}" target="_blank" rel="noopener">국가유산포털에서 보기</a>`)));
+groups.sea=L.layerGroup(CTX.filter(c=>c[4]&&c[1].startsWith('수중')).map(c=>L.circleMarker([c[4],c[5]],dot(C.sea,8)).bindPopup(`<b>${esc(c[0])}</b><br>${esc(c[2])}<br><span style="color:#777">${esc(c[3])} · 위치 근사</span>`)));
+groups.tomb=L.layerGroup(CTX.filter(c=>c[4]&&!c[1].startsWith('수중')).map(c=>L.circleMarker([c[4],c[5]],dot(C.tomb,8)).bindPopup(`<b>${esc(c[0])}</b><br>${esc(c[2])}<br><span style="color:#777">${esc(c[3])} · 위치 근사</span>`)));
+const hc={};live.forEach(o=>{hc[o.h]=(hc[o.h]||[]).concat(o)});
+groups.mus=L.layerGroup(MUS.filter(m=>hc[m[0]]).map(m=>L.circleMarker([m[1],m[2]],dot(C.mus,6+Math.sqrt(hc[m[0]].length)*2.2)).bindPopup(`<b>${esc(m[0])}</b><br>지정 청자 ${hc[m[0]].length}건<br>${hc[m[0]].slice(0,6).map(o=>esc(o.k+' '+o.n)).join('<br>')}${hc[m[0]].length>6?'<br>…':''}`)));
+Object.values(groups).forEach(g=>g.addTo(map));
+}else{document.getElementById('map').innerHTML='<p style="padding:20px">지도를 불러오지 못했습니다.</p>'}
+const lay=document.getElementById('lay');
+lay.innerHTML=Object.keys(LB).map(k=>`<button class="chip" data-l="${k}" aria-pressed="true"><i style="background:${C[k]}"></i>${LB[k]}</button>`).join('');
+lay.addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b||!map)return;const on=b.getAttribute('aria-pressed')=='true';b.setAttribute('aria-pressed',!on);on?map.removeLayer(groups[b.dataset.l]):groups[b.dataset.l].addTo(map)});
+
+// collection
+const order=['국보','보물','사적','시도유형문화유산','시도기념물','시도무형유산','문화유산자료'];
+const fk=document.getElementById('fk'),fh=document.getElementById('fh'),q=document.getElementById('q'),grid=document.getElementById('grid'),more=document.getElementById('more');
+fk.innerHTML='<option value="">모든 등급</option>'+order.map(k=>`<option>${k}</option>`).join('')+'<option value="x">지정 해제·승격</option>';
+const hs=Object.entries(live.reduce((a,o)=>(a[o.h]=(a[o.h]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);
+fh.innerHTML='<option value="">모든 소장처</option>'+hs.map(h=>`<option value="${esc(h[0])}">${esc(h[0])} (${h[1]})</option>`).join('');
+let lim=24;
+const card=o=>`<a class="it${o.x?' x':''}" href="${esc(o.u)}" target="_blank" rel="noopener"><div class="ph">${o.img?`<img loading="lazy" src="${esc(o.img)}" alt="${esc(o.n)}" onerror="this.outerHTML='<span class=no>사진 없음</span>'">`:'<span class="no">사진 없음</span>'}</div><div class="tx"><div class="g">${esc(o.k)}${o.x?' · 해제':''}</div><div class="nm">${esc(o.n)}</div><div class="mt">${esc([o.e,o.h,o.r].filter(Boolean).join(' · '))}</div></div></a>`;
+const draw=()=>{const s=q.value.trim(),k=fk.value,h=fh.value;
+const r=H.filter(o=>(k=='x'?o.x:(!o.x&&(!k||o.k==k)))&&(!h||o.h==h)&&(!s||(o.n+o.h+o.r+o.e+(o.loc||'')).includes(s))).sort((a,b)=>order.indexOf(a.k)-order.indexOf(b.k));
+document.getElementById('cnt').textContent=`${r.length}건`;grid.innerHTML=r.slice(0,lim).map(card).join('')||'<p style="padding:20px;background:var(--card)">맞는 항목이 없습니다.</p>';more.style.display=r.length>lim?'block':'none'};
+[q,fk,fh].forEach(el=>el.addEventListener('input',()=>{lim=24;draw()}));more.onclick=()=>{lim+=24;draw()};draw();
+const bars=(arr,id)=>{const c=Object.entries(arr.reduce((a,o)=>(a[o.h]=(a[o.h]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]);const mx=c[0]?.[1]||1;document.getElementById(id).innerHTML=c.map(([k,v])=>`<div class="r"><span>${esc(k)}</span><div class="t"><i style="width:${v/mx*100}%"></i></div><span class="v">${v}</span></div>`).join('')};
+bars(nb,'hold');bars(bo,'hold2');
+
+document.getElementById('ctxl').innerHTML=CTX.map(c=>`<div class="li"><div><b>${esc(c[0])}</b><br><span class="tag">${esc(c[1])}</span></div><div>${esc(c[2])}</div><span>${esc(c[3])}</span></div>`).join('');
+
+const TL=[["9세기 말~10세기","고려청자가 처음 등장합니다. 중국 월주요계 대형 벽돌가마 기술이 한반도 중서부(시흥 방산동, 용인 서리, 배천 원산리)와 남쪽(진안 도통리, 고창 반암리)에 들어옵니다.","Korea Herald, 고려시대 청자가마의 구조와 생산방식 고찰, 전북일보(2023)"],["993","「청자 '순화4년'명 항아리」. 태묘 제1실 제기로 장인 최길회가 만들었다는 명문이 있는 초기 청자의 기준 유물입니다.","국가유산청 보도자료(2019.5.2)"],["11세기","생산 중심이 남서부로 옮겨 가며 흙가마로 바뀝니다.","같은 논문 초록"],["1146","인종 장릉의 「청자 참외모양 병」. 강진 사당리 7·8호 가마터에서 같은 조각이 나옵니다.","한국민족문화대백과사전"],["1157","양이정의 청자기와를 강진 사당리에서 굽습니다.","한국민족문화대백과사전"],["1159","문공유 묘의 「청자 상감당초문 완」, 상감청자의 연대 기준.","한국민족문화대백과사전"],["1257 이전","최항 묘의 「청자 동화연화문 표주박모양 주전자」.","한국민족문화대백과사전"],["13세기 중반 이후","몽골과의 전쟁 속에 비색이 흐려지고 조선의 분청사기로 이어집니다.","Korea Herald"],["1913","강진 사당리에서 청자 조각이 처음 알려지고, 이후 100여 곳의 가마터가 확인됩니다.","한국민족문화대백과사전"],["1963","강진·부안 유천리·부안 진서리 요지 사적 지정.","국가유산청"],["1977~78","강진 재현사업, 전통 화목가마 '강진관요'에서 재현 성공.","한국민족문화대백과사전"],["2019","진안 도통리 청자요지 사적 지정, 순화4년명 항아리 국보 승격.","국가유산청"],["2020","강진·해남·부안, 고려청자요지 세계유산 공동 등재 협약.","한국경제(2020.3.18)"]];
+document.getElementById('tl').innerHTML=TL.map(t=>`<li><div class="y">${esc(t[0])}</div><div>${esc(t[1])}</div><div class="s">${esc(t[2])}</div></li>`).join('');
+
+const AB=[["청자 양각 갈대물새무늬 표주박모양 주전자","메트로폴리탄미술관 · 뉴욕","https://www.metmuseum.org/art/collection/search/39589"],["청자 음각 연꽃무늬 매병","메트로폴리탄미술관 · 뉴욕","https://www.metmuseum.org/art/collection/search/42278"],["청자 상감 국화 물가풍경무늬 합","메트로폴리탄미술관 · 뉴욕","https://www.metmuseum.org/art/collection/search/42298"],["청자 철화 나한상","메트로폴리탄미술관 · 뉴욕","https://www.metmuseum.org/art/collection/search/57511"],["청자 죽순모양 주전자","클리블랜드미술관","https://clevelandart.org/art/1928.179"],["청자 표주박모양 줄무늬 주자","클리블랜드미술관","https://www.clevelandart.org/art/1921.632"],["청자상감모란국화쌍봉문합","보스턴미술관","https://collections.mfa.org/objects/20427"],["청자음각연화문매병","보스턴미술관","https://collections.mfa.org/objects/20408"],["청자 매병","스미스소니언 국립아시아미술관","https://asia-archive.si.edu/ko/object/%eb%b3%91-12/"],["청자 상감 보상당초동자문 주자","오사카시립동양도자미술관","https://encykorea.aks.ac.kr/Article/E0056640"],["청자양각모란연화문학수병","오사카시립동양도자미술관","https://encykorea.aks.ac.kr/Article/E0067528"]];
+document.getElementById('abl').innerHTML=AB.map(a=>`<div class="li"><b>${esc(a[0])}</b><div>${esc(a[1])}</div><a href="${esc(a[2])}" target="_blank" rel="noopener" style="color:#9fc8b5">소장품 페이지</a></div>`).join('');
+
+const GP=[["국보 「청자 상감모란국화문 참외모양 병」의 좌표","국가유산청 API 소재지는 국립광주박물관(광주 북구)인데 좌표는 국립중앙박물관(서울 용산) 값이 그대로 들어 있습니다.","국가유산청 API(2026.12.2)"],["국보 「청자 음각연화문 유개매병」의 소재지","위키백과: 서울 서초구 · 국가유산청 API: 부산 금정구.","위키백과, 국가유산청 API"],["좌표가 0인 유산","국보 「청자 퇴화점문 나한좌상」, 진안 도통리 중평 청자요지, 고창 반암리 청자요지는 좌표가 비어 있습니다.","국가유산청 API"],["강진 요지의 가마 수","영문 위키백과 188기 · 2020 협약 보도 지정 105기 · 한국민족문화대백과사전 용운리 65개소.","각 출처"],["부안 유천리 요지의 가마 수","국가문화유산포털 해설 약 40여 개 · 2020 보도 45기 · 고려대 석사논문(2020) 42개.","각 출처"],["「순화4년명 항아리」의 옛 보물 번호","국가유산청 보도자료 제237호 · 경인일보 제273호. 국가유산청 API에는 보물 제237호가 '해제'로 남아 있습니다.","국가유산청, 경인일보(2019)"],["간송 소장품의 소재지","국가유산청: 서울 성북구 · 위키백과: 대구간송미술관 소장.","국가유산청, 위키백과"],["한자 표기","국가유산청 명칭 '靑磁' · 학술 문헌과 해외 박물관 '靑瓷'.","각 기관"]];
+document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
+
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","이 사이트의 국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 원천"],["국립중앙박물관 소장품 정보","신청 필요 · 공공데이터포털","소장품 번호·명칭·재질 (자동승인)"],["e뮤지엄 유물정보","신청 필요 · 공공데이터포털(외부 연계)","전국 박물관 소장품 명칭·시대·재질"],["전국 박물관·미술관 표준데이터","신청 필요 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 필요 · 공공데이터포털","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","신청 필요 · 공공데이터포털","수중 발굴 보고서 목록"],["국가유산 공간정보(GIS)","확인 필요 · 국가유산청","사적 구역 경계"],["국외소재문화유산 실태조사","확인 필요 · 국외소재문화유산재단","해외 소장 한국 문화유산 목록(공개 API 없음으로 보임)"],["메트로폴리탄·클리블랜드 Open Access","키 불필요(확인 필요)","해외 소장 고려청자 정보·공개 이미지"],["스미스소니언 Open Access","신청 필요 · api.data.gov","해외 소장품 정보"]];
+// ---- charts
+const svgIn=id=>document.querySelector('#'+id+' svg');
+const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
+const grpK=k=>k=='국보'||k=='보물'?k:'기타';
+const decs=['1960','1970','1980','1990','2000','2010','2020'];
+const D1=decs.map(d=>{const r={d};['국보','보물','기타'].forEach(g=>r[g]=live.filter(o=>o.d.slice(0,3)==d.slice(0,3)&&grpK(o.k)==g).length);return r});
+document.getElementById('k1').innerHTML=Object.entries(COL).map(([k,c])=>`<span><i style="background:${c}"></i>${k=='기타'?'사적·시도지정 등':k}</span>`).join('');
+const cent=e=>{if(!e)return'미상';if(/조선/.test(e)&&!/고려/.test(e))return'조선';const m=e.match(/(\d{2})\s*[Cc세]/);if(m){const n=+m[1];return n<=11?'10~11세기':n==12?'12세기':n==13?'13세기':'14세기 이후'}if(/993|10세기/.test(e))return'10~11세기';if(/말|여말/.test(e))return'14세기 이후';return'미상'};
+const cats=['10~11세기','12세기','13세기','14세기 이후','조선','미상'];
+const D2=cats.map(c=>({c,v:live.filter(o=>(o.k=='국보'||o.k=='보물')&&cent(o.e)==c).length}));
+const objs=live.filter(o=>!['사적','시도기념물','시도무형유산'].includes(o.k));
+const D3=Object.entries(objs.reduce((a,o)=>{const s=o.r.split(' ')[0];a[s]=(a[s]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);
+const typ=h=>/^국립/.test(h)||h=='국립중앙박물관'?'국립 박물관':h=='개인 소장'?'개인':/시립|공예박물관|이천|고려청자박물관|군$|시$/.test(h)?'공립·지자체':'사립 미술관·재단·대학';
+const D4=Object.entries(live.filter(o=>o.k=='국보'||o.k=='보물').reduce((a,o)=>{const t=typ(o.h);a[t]=(a[t]||0)+1;return a},{})).sort((a,b)=>b[1]-a[1]);
+const drawCharts=()=>{
+{const s=svgIn('c1'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;const p=[10,8,28,28],mx=Math.max(...D1.map(r=>r.국보+r.보물+r.기타)),bw=(W-p[3]-p[1])/D1.length;let o='';
+for(let t=0;t<=mx;t+=10){const y=Hh-p[2]-(Hh-p[0]-p[2])*t/mx;o+=`<line x1="${p[3]}" x2="${W-p[1]}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${p[3]-6}" y="${y+4}" text-anchor="end">${t}</text>`}
+D1.forEach((r,i)=>{let y=Hh-p[2];const x=p[3]+i*bw+bw*.22,w=bw*.56;['국보','보물','기타'].forEach(g=>{const h=(Hh-p[0]-p[2])*r[g]/mx;if(h>0){y-=h;o+=`<rect class="bar-anim" style="animation-delay:${i*.08}s" x="${x}" y="${y}" width="${w}" height="${h}" fill="${COL[g]}"/>`}});const tot=r.국보+r.보물+r.기타;if(tot)o+=`<text class="vl" x="${x+w/2}" y="${y-6}" text-anchor="middle">${tot}</text>`;o+=`<text x="${x+w/2}" y="${Hh-8}" text-anchor="middle">${W<480?r.d.slice(2)+'s':r.d+'년대'}</text>`});s.innerHTML=o}
+{const s=svgIn('c2'),W=s.clientWidth,Hh=s.clientHeight;const p=[18,8,28,8],mx=Math.max(...D2.map(r=>r.v)),bw=(W-p[3]-p[1])/D2.length;let o='';
+D2.forEach((r,i)=>{const h=(Hh-p[0]-p[2])*r.v/mx,x=p[3]+i*bw+bw*.18,w=bw*.64,y=Hh-p[2]-h;o+=`<rect class="bar-anim" style="animation-delay:${i*.08}s" x="${x}" y="${y}" width="${w}" height="${h}" fill="${r.c=='12세기'?'var(--cel)':'var(--ink)'}" opacity="${r.c=='미상'?.35:1}"/><text class="vl" x="${x+w/2}" y="${y-6}" text-anchor="middle">${r.v}</text><text x="${x+w/2}" y="${Hh-8}" text-anchor="middle">${W<480?r.c.replace('세기','C').replace(' 이후','~'):r.c}</text>`});s.innerHTML=o}
+{const s=svgIn('c3'),W=s.clientWidth,Hh=s.clientHeight;const rows=D3.slice(0,8),lw=W<480?64:84,rh=(Hh-6)/rows.length,mx=rows[0][1];let o='';
+rows.forEach(([k,v],i)=>{const y=i*rh+4,w=(W-lw-40)*v/mx;o+=`<text x="0" y="${y+rh*.62}">${esc(k)}</text><rect x="${lw}" y="${y+rh*.2}" width="${w}" height="${rh*.55}" fill="${k=='서울'?'var(--ink)':'var(--cel)'}"><animate attributeName="width" from="0" to="${w}" dur=".9s" fill="freeze"/></rect><text class="vl" x="${lw+w+8}" y="${y+rh*.66}">${v}</text>`});s.innerHTML=o}
+{const s=svgIn('c4'),W=s.clientWidth,Hh=s.clientHeight;const tot=D4.reduce((a,b)=>a+b[1],0),cx=Math.min(W*.3,Hh/2),cy=Hh/2,R=Math.min(cx,Hh/2)-8,r0=R*.6;const cc=['var(--ink)','var(--cel)','#b9c6bf','#8a6a2e'];let a0=-Math.PI/2,o='';
+D4.forEach(([k,v],i)=>{const a1=a0+2*Math.PI*v/tot,lg=a1-a0>Math.PI?1:0,P=(r,a)=>`${cx+r*Math.cos(a)},${cy+r*Math.sin(a)}`;o+=`<path d="M${P(R,a0)} A${R},${R} 0 ${lg} 1 ${P(R,a1)} L${P(r0,a1)} A${r0},${r0} 0 ${lg} 0 ${P(r0,a0)}Z" fill="${cc[i%4]}"/>`;a0=a1});
+o+=`<text class="vl" x="${cx}" y="${cy+2}" text-anchor="middle" style="font-size:30px">${tot}</text><text x="${cx}" y="${cy+22}" text-anchor="middle">국보·보물</text>`;
+const lx=cx*2+18;D4.forEach(([k,v],i)=>{const y=cy-(D4.length*34)/2+i*34+20;o+=`<rect x="${lx}" y="${y-10}" width="10" height="10" fill="${cc[i%4]}"/><text x="${lx+16}" y="${y}" style="fill:var(--ink)">${esc(k)}</text><text class="vl" x="${lx+16}" y="${y+16}">${v}건 · ${Math.round(v/tot*100)}%</text>`});s.innerHTML=o}
+};
+const cro=new ResizeObserver(drawCharts);document.querySelectorAll('.charts .fig').forEach(f=>cro.observe(f));
+
+// ---- kiln animation
+const PH=[["10세기 전후 · 벽돌가마의 시대","방산동|서리|경서동|원흥리|도통리|반암리|용계리|진산리|화원면"],["11~12세기 · 남서해안으로, 비색의 전성기","강진고려|삼흥리|유천리|진서리|풍길리"],["13~14세기 · 상감청자와 지방 확산","구완동"]];
+let playing=false;
+document.getElementById('play').onclick=async()=>{if(!map||playing)return;playing=true;const btn=document.getElementById('play'),ph=document.getElementById('phase');btn.disabled=true;
+['sea','tomb','mus','kiln'].forEach(k=>map.removeLayer(groups[k]));const tmp=L.layerGroup().addTo(map);map.flyTo([36.1,127.0],7,{duration:1});
+for(const [t,re] of PH){ph.textContent=t;const rx=new RegExp(re);for(const o of kil.filter(o=>rx.test(o.n.replace(/\s/g,'')))){L.circleMarker([o.lat,o.lon],{radius:11,color:'#fff',weight:2,fillColor:C.kiln,fillOpacity:.95}).bindTooltip(o.n,{permanent:false}).addTo(tmp);await new Promise(r=>setTimeout(r,260))}await new Promise(r=>setTimeout(r,1400))}
+ph.textContent='시기 구분은 지정 정보의 시대 표기에 따른 개략입니다.';await new Promise(r=>setTimeout(r,1800));
+map.removeLayer(tmp);document.querySelectorAll('#lay .chip').forEach(b=>{if(b.getAttribute('aria-pressed')=='true')groups[b.dataset.l].addTo(map)});btn.disabled=false;playing=false};
+
+document.getElementById('al').innerHTML=AP.map(a=>`<div class="li"><b>${esc(a[0])}</b><div>${esc(a[2])}</div><span>${esc(a[1])}</span></div>`).join('');
+}
+</script>
+</body></html>

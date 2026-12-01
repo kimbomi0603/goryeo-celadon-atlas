@@ -94,6 +94,11 @@ select{font:300 15px "Noto Sans KR",sans-serif;padding:11px 12px;border:1px soli
 .play{display:flex;align-items:center;gap:16px;margin:0 0 14px;flex-wrap:wrap}#phase{font-size:17px}
 .bar-anim{transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleY(0)}}
 .hero .obj img{animation:float 9s ease-in-out infinite}@keyframes float{50%{transform:translateY(-10px)}}
+.charts.dk{background:#2a3731;border-color:#2a3731}.charts.dk figure{background:var(--deep)}.charts.dk text{fill:#a6b5ad}.charts.dk .vl{fill:#e9efeb}
+.wl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:11px 0;border-bottom:1px solid #2a3731;text-decoration:none;font-size:15px}.wl a span{color:#a6b5ad;font-size:13px}
+.cta2{display:inline-block;margin:6px 8px 0 0;border:1px solid currentColor;padding:9px 16px;text-decoration:none;font-size:13.5px}
+.live{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:#2a3731;border:1px solid #2a3731}
+.live a{background:var(--deep);text-decoration:none;display:flex;flex-direction:column}.live img{width:100%;aspect-ratio:1;object-fit:contain;background:#1a2620;padding:10px}.live div{padding:10px 12px 14px;font-size:13.5px}.live div span{display:block;color:#a6b5ad;font-size:12px}
 footer{padding:60px max(6vw,18px);border-top:1px solid var(--line);font-size:13px;color:var(--sub)}
 footer .mark{font-size:26px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
@@ -160,8 +165,17 @@ footer .mark{font-size:26px;color:var(--ink)}
 
 <section id="abroad" class="dark"><div class="wrap">
 <p class="kick" style="color:#9fc8b5">Abroad</p>
-<h2>바다 건너 소장된 고려청자</h2>
-<p class="lead">각 박물관 소장품 페이지에서 확인한 것만 실었습니다. 전 세계 전체 현황은 국외소재문화유산재단 실태조사 자료가 필요합니다.</p>
+<h2>바다 건너 25만 6천 점, 그 속의 고려청자</h2>
+<p class="lead">국외소재문화유산재단 집계로 29개국 801곳에 한국 문화유산 256,190점이 있습니다(2026.1.1 기준). 재단 대국민 아카이브에 소장기관과 공개 협의가 끝나 공개된 청자는 305점입니다.</p>
+<div class="charts dk"><figure><figcaption><b>나라별 국외 한국문화유산</b><span>상위 12개국 · 단위 점</span></figcaption><div class="fig" id="w1"><svg></svg></div></figure>
+<figure><figcaption><b>해마다 늘어나는 확인 수량</b><span>2008~2026 · 단위 점</span></figcaption><div class="fig" id="w2"><svg></svg></div></figure></div>
+<div class="split" style="margin-top:56px"><div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 6px">재단 아카이브 공개 청자 305점의 소장처</h3><p class="lead" style="margin-bottom:12px">재단 아카이브에 '청자'로 검색되는 국외문화유산 전체입니다.</p><div class="rows" id="w3"></div>
+<p style="margin-top:18px"><a class="cta2" href="overseas_celadon.csv" download>국외 청자 305점 목록 내려받기(CSV)</a> <a class="cta2" href="korea_designated_celadon.csv" download>국내 지정 청자 목록 내려받기(CSV)</a></p></div>
+<div><div class="tools"><input type="search" id="wq" placeholder="국외 청자 검색 (예: 매병, 클리블랜드, 운학)" aria-label="국외 청자 검색"></div><div class="wl" id="wl"></div><button class="more" id="wmore" type="button" style="border-color:#e9efeb;color:#e9efeb">더 보기</button></div></div>
+<h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">박물관 공개 API에서 지금 불러온 고려청자</h3>
+<p class="lead" style="margin-bottom:16px">메트로폴리탄미술관과 클리블랜드미술관의 공개 API(인증키 없음)에서 실시간으로 불러옵니다.</p>
+<div class="live" id="live"><p style="opacity:.7">불러오는 중…</p></div>
+<h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">대표 소장품 바로가기</h3>
 <div class="list" id="abl"></div>
 </div></section>
 
@@ -182,6 +196,7 @@ footer .mark{font-size:26px;color:var(--ink)}
 <p>유물 사진과 지정 정보: 국가유산청 국가유산포털(공공누리). 지도: Esri World Light Gray (© Esri, © OpenStreetMap contributors). 해설 근거: 한국민족문화대백과사전, 국가유산청 보도자료, 각 기관 발굴조사 보고서와 학술 논문. 2026년 12월 2일 기준.</p></div></footer>
 
 <script src="data.js"></script>
+<script src="overseas.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 {
@@ -257,7 +272,7 @@ document.getElementById('abl').innerHTML=AB.map(a=>`<div class="li"><b>${esc(a[0
 const GP=[["국보 「청자 상감모란국화문 참외모양 병」의 좌표","국가유산청 API 소재지는 국립광주박물관(광주 북구)인데 좌표는 국립중앙박물관(서울 용산) 값이 그대로 들어 있습니다.","국가유산청 API(2026.12.2)"],["국보 「청자 음각연화문 유개매병」의 소재지","위키백과: 서울 서초구 · 국가유산청 API: 부산 금정구.","위키백과, 국가유산청 API"],["좌표가 0인 유산","국보 「청자 퇴화점문 나한좌상」, 진안 도통리 중평 청자요지, 고창 반암리 청자요지는 좌표가 비어 있습니다.","국가유산청 API"],["강진 요지의 가마 수","영문 위키백과 188기 · 2020 협약 보도 지정 105기 · 한국민족문화대백과사전 용운리 65개소.","각 출처"],["부안 유천리 요지의 가마 수","국가문화유산포털 해설 약 40여 개 · 2020 보도 45기 · 고려대 석사논문(2020) 42개.","각 출처"],["「순화4년명 항아리」의 옛 보물 번호","국가유산청 보도자료 제237호 · 경인일보 제273호. 국가유산청 API에는 보물 제237호가 '해제'로 남아 있습니다.","국가유산청, 경인일보(2019)"],["간송 소장품의 소재지","국가유산청: 서울 성북구 · 위키백과: 대구간송미술관 소장.","국가유산청, 위키백과"],["한자 표기","국가유산청 명칭 '靑磁' · 학술 문헌과 해외 박물관 '靑瓷'.","각 기관"]];
 document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
 
-const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","이 사이트의 국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 원천"],["국립중앙박물관 소장품 정보","신청 필요 · 공공데이터포털","소장품 번호·명칭·재질 (자동승인)"],["e뮤지엄 유물정보","신청 필요 · 공공데이터포털(외부 연계)","전국 박물관 소장품 명칭·시대·재질"],["전국 박물관·미술관 표준데이터","신청 필요 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 필요 · 공공데이터포털","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","신청 필요 · 공공데이터포털","수중 발굴 보고서 목록"],["국가유산 공간정보(GIS)","확인 필요 · 국가유산청","사적 구역 경계"],["국외소재문화유산 실태조사","확인 필요 · 국외소재문화유산재단","해외 소장 한국 문화유산 목록(공개 API 없음으로 보임)"],["메트로폴리탄·클리블랜드 Open Access","키 불필요(확인 필요)","해외 소장 고려청자 정보·공개 이미지"],["스미스소니언 Open Access","신청 필요 · api.data.gov","해외 소장품 정보"]];
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","활용신청 필요 · 공공데이터포털","소장품 번호·명칭·재질"],["e뮤지엄 유물정보","활용신청 필요 · 공공데이터포털(외부 연계)","전국 박물관 소장품 명칭·시대·재질"],["전국 박물관·미술관 표준데이터","활용신청 필요 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","활용신청 필요 · 공공데이터포털","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","활용신청 필요 · 공공데이터포털","수중 발굴 보고서 목록"],["스미스소니언 Open Access","키 발급 필요 · api.data.gov","해외 소장품 정보"]];
 // ---- charts
 const svgIn=id=>document.querySelector('#'+id+' svg');
 const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
@@ -296,6 +311,20 @@ for(const [t,re] of PH){ph.textContent=t;const rx=new RegExp(re);for(const o of 
 ph.textContent='시기 구분은 지정 정보의 시대 표기에 따른 개략입니다.';await new Promise(r=>setTimeout(r,1800));
 map.removeLayer(tmp);document.querySelectorAll('#lay .chip').forEach(b=>{if(b.getAttribute('aria-pressed')=='true')groups[b.dataset.l].addTo(map)});btn.disabled=false;playing=false};
 
+
+// ---- world
+const OV=window.OVERSEAS||{items:[],countries:[],years:[]};
+const drawW=()=>{{const s=svgIn('w1'),W=s.clientWidth,Hh=s.clientHeight;if(!W)return;const rows=OV.countries.slice(0,12),lw=W<480?62:78,rh=(Hh-4)/rows.length,mx=rows[0][2];let o='';rows.forEach(([k,n,v],i)=>{const y=i*rh+2,w=(W-lw-70)*v/mx;o+=`<text x="0" y="${y+rh*.66}">${esc(k)}</text><rect x="${lw}" y="${y+rh*.22}" width="${w}" height="${rh*.5}" fill="${i<2?'#9fc8b5':'#5f7d70'}"/><text class="vl" x="${lw+w+8}" y="${y+rh*.68}">${v.toLocaleString()}</text>`});s.innerHTML=o}
+{const s=svgIn('w2'),W=s.clientWidth,Hh=s.clientHeight;const p=[16,12,26,44],ys=OV.years,mx=270000,X=i=>p[3]+(W-p[3]-p[1])*i/(ys.length-1),Y=v=>Hh-p[2]-(Hh-p[0]-p[2])*v/mx;let o='';[0,100000,200000].forEach(t=>o+=`<line x1="${p[3]}" x2="${W-p[1]}" y1="${Y(t)}" y2="${Y(t)}" stroke="#2a3731"/><text x="${p[3]-6}" y="${Y(t)+4}" text-anchor="end">${t/10000}만</text>`);const d=ys.map((y,i)=>`${i?'L':'M'}${X(i)},${Y(y[1])}`).join('');o+=`<path d="${d} L${X(ys.length-1)},${Y(0)} L${X(0)},${Y(0)}Z" fill="#9fc8b5" opacity=".12"/><path d="${d}" fill="none" stroke="#9fc8b5" stroke-width="2"/>`;ys.forEach((y,i)=>{if(i%(W<480?6:3)==0||i==ys.length-1)o+=`<text x="${X(i)}" y="${Hh-6}" text-anchor="middle">${y[0]}</text>`});o+=`<circle cx="${X(ys.length-1)}" cy="${Y(ys.at(-1)[1])}" r="4" fill="#9fc8b5"/><text class="vl" x="${X(ys.length-1)-6}" y="${Y(ys.at(-1)[1])-10}" text-anchor="end">${ys.at(-1)[1].toLocaleString()}점</text>`;s.innerHTML=o}};
+const wro=new ResizeObserver(drawW);['w1','w2'].forEach(id=>wro.observe(document.getElementById(id)));
+{const c=Object.entries(OV.items.reduce((a,o)=>(a[o.h+' · '+o.c]=(a[o.h+' · '+o.c]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]),mx=c[0]?.[1]||1;document.getElementById('w3').innerHTML=c.map(([k,v])=>`<div class="r" style="border-color:#2a3731"><span>${esc(k)}</span><div class="t" style="background:#2a3731"><i style="width:${v/mx*100}%;background:#9fc8b5"></i></div><span class="v">${v}</span></div>`).join('')}
+let wl=20;const wq=document.getElementById('wq'),wlb=document.getElementById('wl'),wm=document.getElementById('wmore');
+const drawWL=()=>{const s=wq.value.trim(),r=OV.items.filter(o=>!s||(o.n+o.h+o.c).includes(s));wlb.innerHTML=r.slice(0,wl).map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.n)}<span>${esc(o.h)} · ${esc(o.c)}</span></a>`).join('')||'<p>맞는 항목이 없습니다.</p>';wm.style.display=r.length>wl?'block':'none'};
+wq.addEventListener('input',()=>{wl=20;drawWL()});wm.onclick=()=>{wl+=20;drawWL()};drawWL();
+(async()=>{const box=document.getElementById('live'),out=[];
+try{const r=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&geoLocation=Korea&q=celadon').then(r=>r.json());for(const id of (r.objectIDs||[]).slice(0,12)){try{const o=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+id).then(r=>r.json());if(o.primaryImageSmall&&/Goryeo|Koryo/i.test(o.period+o.title+o.culture))out.push({t:o.title,d:o.objectDate,m:'The Met',img:o.primaryImageSmall,u:o.objectURL})}catch(e){}}}catch(e){}
+try{const r=await fetch('https://openaccess-api.clevelandart.org/api/artworks/?q=Goryeo%20celadon&has_image=1&limit=12').then(r=>r.json());(r.data||[]).forEach(o=>{if(o.images?.web?.url)out.push({t:o.title,d:o.creation_date,m:'Cleveland Museum of Art',img:o.images.web.url,u:o.url})})}catch(e){}
+box.innerHTML=out.length?out.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(o.img)}" alt="${esc(o.t)}"><div>${esc(o.t)}<span>${esc(o.m)} · ${esc(o.d||'')}</span></div></a>`).join(''):'<p style="padding:16px;opacity:.7">지금은 박물관 API에서 결과를 받지 못했습니다.</p>'})();
 document.getElementById('al').innerHTML=AP.map(a=>`<div class="li"><b>${esc(a[0])}</b><div>${esc(a[2])}</div><span>${esc(a[1])}</span></div>`).join('');
 }
 </script>

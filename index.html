@@ -151,7 +151,7 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 </style></head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a></nav></header>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -201,7 +201,18 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 10px">보물 청자의 소장처</h3><div class="rows" id="hold2"></div></div></div>
 </div></section>
 
-<section id="kiln"><div class="wrap">
+<section id="emu"><div class="wrap">
+<p class="kick">e-Museum, live</p>
+<h2>전국 박물관이 가진 고려청자 9만 9천 점</h2>
+<p class="lead">국립중앙박물관 e뮤지엄 소장품 API(공공데이터포털)에서 시대 '고려', 이름에 '청자'가 들어간 소장품은 99,432건입니다(2026년 12월 2일 조회). 그 가운데 91,932건의 소장처를 집계했습니다. 조각(편)이 2만 6천여 건으로, 바다와 가마터에서 나온 조각이 큰 몫을 차지합니다. 아래 사진은 지금 e뮤지엄에서 바로 불러옵니다.</p>
+<div class="split"><div><h3 class="sub">소장처 상위 20곳</h3><div class="rows" id="emuBy"></div><p class="mt" style="color:var(--sub);font-size:12.5px;margin-top:10px">집계 대상 91,932건(전체 99,432건 중 8,500건은 일일 호출 한도로 미집계) · 출처: 국립중앙박물관 e뮤지엄 API</p></div>
+<div><div class="tools"><input type="search" id="emuQ" placeholder="이름으로 찾기 (예: 매병, 상감, 주전자)" aria-label="e뮤지엄 검색"><button class="chip" id="emuGo" type="button">찾기</button></div>
+<p class="mt" id="emuCnt" style="color:var(--sub);font-size:13px;margin:0 0 10px"></p>
+<div class="grid" id="emuGrid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>
+<div style="display:flex;gap:8px;justify-content:center;margin-top:18px"><button class="chip" id="emuPrev" type="button">이전</button><button class="chip" id="emuNext" type="button">다음</button></div></div></div>
+</div></section>
+
+<section id="kiln" style="background:var(--card)"><div class="wrap">
 <p class="kick">The kilns</p>
 <h2>청자를 구운 자리, 지정되지 않은 가마까지</h2>
 <p class="lead">국가·시도 지정 가마터, 북한 소재 가마, 발굴됐지만 지정되지 않은 가마를 함께 실었습니다. 전국 청자 가마터는 약 450곳으로 알려져 있으나 개별 목록은 국립광주박물관 『한국가마터 발굴현황 조사 ① 고려청자』(2019)에만 있어, 여기서는 출처로 확인한 곳만 올렸습니다.</p>
@@ -247,6 +258,9 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">박물관 공개 API에서 지금 불러온 고려청자</h3>
 <p class="lead" style="margin-bottom:16px">메트로폴리탄미술관과 클리블랜드미술관의 공개 API(인증키 없음)에서 실시간으로 불러옵니다.</p>
 <div class="live" id="live"><p style="opacity:.7">불러오는 중…</p></div>
+<h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">스미스소니언 소장 고려청자</h3>
+<p class="lead" style="margin-bottom:16px">스미스소니언 Open Access API(api.data.gov 인증키)로 찾은 청자 관련 소장품입니다. 대부분 국립자연사박물관 인류학부 소장품이며, 1886년 입수 기록이 붙은 것도 있습니다.</p>
+<div class="list" id="sil"></div>
 <h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">대표 소장품 바로가기</h3>
 <div class="list" id="abl"></div>
 </div></section>
@@ -354,7 +368,7 @@ const NW=[
 document.getElementById('nl').innerHTML=NW.map(n=>`<div class="li"><b><a href="${n[4]}" target="_blank" rel="noopener">${esc(n[2])}</a></b><div>${esc(n[5])}</div><span>${esc(n[0])} · ${esc(n[1])} · ${esc(n[3])}</span></div>`).join('');
 document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
 
-const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","활용 승인 완료 · 공공데이터포털","소장품 번호·명칭·재질"],["e뮤지엄 유물정보","활용 승인 완료 · 공공데이터포털","전국 박물관 소장품 명칭·시대·재질"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","활용 승인 완료 · 공공데이터포털","수중 발굴 보고서 목록"],["스미스소니언 Open Access","키 발급 필요 · api.data.gov","해외 소장품 정보"]];
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","호출 시험 중 · 요청 변수 오류","수중 발굴 보고서 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
 // ---- charts
 const svgIn=id=>document.querySelector('#'+id+' svg');
 const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
@@ -420,6 +434,17 @@ document.getElementById('tx').innerHTML=TX.map(t=>`<article class="rv"><span cla
 document.getElementById('lt').innerHTML=LT.map(t=>`<div class="li"><div class="yr">${esc(t[0])}</div><div><b>${esc(t[1])}</b><br>${esc(t[2])}</div><span>${esc(t[3])}</span></div>`).join('');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('section .wrap>h2,section .wrap>.lead,section .wrap>.kick,.figs,.texts article,.quote').forEach(el=>{el.classList.add('rv');io.observe(el)})}else{document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))}
+const EMU_BY=[["국립해양문화재연구소", 29645], ["국립광주박물관", 13893], ["고려청자박물관", 11537], ["국립중앙박물관", 10040], ["국립대구박물관", 5094], ["국립전주박물관", 4598], ["국립공주박물관", 2741], ["국립나주박물관", 2497], ["국립춘천박물관", 1719], ["국립경주박물관", 1709], ["국립부여박물관", 1617], ["국립김해박물관", 1268], ["국립제주박물관", 1029], ["국립청주박물관", 854], ["부산광역시립박물관", 803], ["국립익산박물관", 764], ["화성시역사박물관", 258], ["하남역사", 132], ["창녕박물관", 125], ["대구대학교 중앙박물관", 119]];
+const SI=[["Jar in style of Goryeo celadon", "NMAA", "19th century; Edo period or Meiji era", "https://asia.si.edu/object/F1898.37/", "https://ids.si.edu/ids/deliveryService?id=FS-7562_01"], ["Vase", "NMNHANTHRO", "1955", "http://n2t.net/ark:/65665/37c3c994f-4e2e-47ef-8db5-714e50fbfe4b", ""], ["Pottery Vase", "NMNHANTHRO", "29 Jun 1964", "http://n2t.net/ark:/65665/39e8f92ff-2efb-49cb-abf1-a594b47b370e", ""], ["Bowl", "NMNHANTHRO", "15 Aug 1964", "http://n2t.net/ark:/65665/3626a8b82-dcb0-4653-94ea-38c2decff38b", ""], ["Stoneware Vase", "NMNHANTHRO", "15 Aug 1964", "http://n2t.net/ark:/65665/3b1a451d1-e7a4-4cea-a063-cdd61bcb592f", ""], ["Bowl", "NMNHANTHRO", "1890 to 1893", "http://n2t.net/ark:/65665/3b0325a12-7317-457e-a18c-fdc409189546", ""], ["Bowl (Koryo Cheongja Bosigi)", "NMNHANTHRO", "24 Feb 1886", "http://n2t.net/ark:/65665/3cc1730c4-b64b-4514-88b1-5d633181c9b8", ""], ["Ritual Water Sprinkler (Kundika) (Koryo Cheongja Cheongbyeong)", "NMNHANTHRO", "24 Feb 1886", "http://n2t.net/ark:/65665/3160728f8-5ea3-413f-8d1f-41b34be55fc2", ""], ["Cup And Cup Stand (Koryo Cheongja Suljan Gwa Jandae)", "NMNHANTHRO", "24 Feb 1886", "http://n2t.net/ark:/65665/37b9bd26d-3cc1-47f4-9e29-d8a1853310fe", ""], ["Dish (Koryo Jeopsi)", "NMNHANTHRO", "24 Feb 1886", "http://n2t.net/ark:/65665/36b0b7ddc-c03b-458e-ae01-50042c8ab30a", ""], ["Celadon stoneware vase", "NMNHANTHRO", "28 Jun 2005", "http://n2t.net/ark:/65665/31f52a8d5-eb5d-4fd6-8d90-38b9294cc685", ""], ["Celadon Maebyong Inlaid with Peony Design in Copper", "NMNHANTHRO", "15 Jan 2002", "http://n2t.net/ark:/65665/3d15c7053-c379-4880-96b6-c6ec7bb1f799", ""], ["Celadon Bottle Inlaid with Designs of Willow and Crane", "NMNHANTHRO", "15 Jan 2002", "http://n2t.net/ark:/65665/3ece8d496-c2d6-471f-bc93-b5eecf7ede2e", ""], ["Celadon Bowl with Peony Design in Relief", "NMNHANTHRO", "15 Jan 2002", "http://n2t.net/ark:/65665/3ed5bebf3-055d-4b65-83d7-4bdc530b054b", ""], ["Celadon Bottle with Cloud and Crane Design", "NMNHANTHRO", "13 Jan 2010", "http://n2t.net/ark:/65665/3c1c1d8b0-f90a-4338-a33c-d2a9234d276d", ""], ["Yue ware vessel in the shape of a chimera (bixie)", "NMAA", "5th century; Period of Division, Northern Wei dynasty", "https://asia.si.edu/object/F1919.93/", "https://ids.si.edu/ids/deliveryService?id=FS-8166_05"], ["Celadon Large Bowl with Peony and Lightning Design", "NMNHANTHRO", "15 Jan 2002", "http://n2t.net/ark:/65665/312c0591b-bf59-478d-aeee-935de9a0044c", ""], ["Song ceramics & works of art : an exhibition for Asian Art in London, November 2014", "SIL", "2014; Song-Yuan dynasties, 960-1368", "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!1033844~!0#focus", ""], ["Freshwater jar in the shape of a bucket with Mishima inlay", "NMAA", "19th century; Edo period", "https://asia.si.edu/object/F1899.6a-b/", "https://ids.si.edu/ids/deliveryService?id=FS-7724_20"], ["Serving bowl in style of Chinese celadon, probably Shodai ware", "NMAA", "1650-1800; Edo period", "https://asia.si.edu/object/F1898.40/", "https://ids.si.edu/ids/deliveryService?id=FS-7972_23"], ["Green-glazed hu-shaped jar", "NMAA", "1st century BCE-early 1st century CE; Western Han dynasty", "https://asia.si.edu/object/F1909.299/", "https://ids.si.edu/ids/deliveryService?id=FS-F1909.299_001"], ["Pitcher", "CHNDM", "1887", "https://collection.cooperhewitt.org/view/objects/asitem/id/181622", "https://ids.si.edu/ids/deliveryService?id=CHSDM-242B82DC413E2_02"], ["Vase", "NMAA", "1600-1615; Momoyama period", "https://asia.si.edu/object/F1898.451/", "https://ids.si.edu/ids/deliveryService?id=FS-6784_04"], ["Establishing a discipline : the past, present, and future of Korean art history : Los Angeles County Museum of Art (LACMA), 16-18 March, 2001", "SIL", "2001; [2001]", "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!941919~!0#focus", ""], ["Small Bottle Or Vase, Chinese Faience", "NMNHANTHRO", "18 Feb 1887; April - July 1881 ?", "http://n2t.net/ark:/65665/30d99c129-240d-49f6-a81a-acf980ad0f7d", ""], ["Meissen underglaze blue tea bowl and saucer", "NMAH", "1730-1740", "https://n2t.net/ark:/65665/ng49ca746b2-6971-704b-e053-15f76fa0b4fa", ""], ["Rice bowls and dinner plates : ceramic artefacts from Chinese gold mining sites in southeast New South Wales, mid 19th to early 20th century / Virginia Esposito", "SIL", "2014; 19th century", "https://siris-libraries.si.edu/ipac20/ipac.jsp?&profile=liball&source=~!silibraries&uri=full=3100001~!1170761~!0#focus", ""]];
+
+{const mx=EMU_BY[0][1];document.getElementById('emuBy').innerHTML=EMU_BY.map(([n,v])=>`<div class="r"><span>${esc(n)}</span><div class="t"><i style="width:${(v/mx*100).toFixed(1)}%"></i></div><span class="v">${v.toLocaleString()}</span></div>`).join('');
+let ep=1,eq='청자';const g=document.getElementById('emuGrid'),c=document.getElementById('emuCnt');
+const load=async()=>{c.textContent='불러오는 중…';try{const r=await fetch(`/api/emuseum?q=${encodeURIComponent(eq)}&page=${ep}&rows=24`);const d=await r.json();if(!d.items)throw 0;c.textContent=`'${eq}' 고려 소장품 ${d.total.toLocaleString()}건 · ${ep}쪽`;g.innerHTML=d.items.map(o=>`<a class="it" href="https://www.emuseum.go.kr/detail?relicId=${encodeURIComponent(o.id)}" target="_blank" rel="noopener"><div class="ph">${o.thumb?`<img loading="lazy" referrerpolicy="no-referrer" src="${esc(o.thumb)}" alt="${esc(o.name)}">`:'<span class="no">No image</span>'}</div><div class="tx"><div class="nm" style="font-size:14px">${esc(o.name)}</div><div class="mt">${esc(o.museum)}</div></div></a>`).join('')}catch(e){c.textContent='지금은 e뮤지엄에서 자료를 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.'}};
+document.getElementById('emuGo').onclick=()=>{eq=document.getElementById('emuQ').value.trim()||'청자';if(!/청자/.test(eq))eq='청자 '+eq;ep=1;load()};
+document.getElementById('emuQ').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('emuGo').click()});
+document.getElementById('emuPrev').onclick=()=>{if(ep>1){ep--;load()}};document.getElementById('emuNext').onclick=()=>{ep++;load()};
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();load()}});io2.observe(g)}else load();}
+document.getElementById('sil').innerHTML=SI.map(o=>`<div class="li"><div><b><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a></b></div><div>${esc(o[2])}</div><span>Smithsonian ${esc(o[1])}</span></div>`).join('');
 }
 </script>
 </body></html>

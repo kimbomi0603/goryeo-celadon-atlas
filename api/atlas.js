@@ -47,7 +47,7 @@ function goParse(text) {
     const head = j.response?.header || j.header || j;
     return { code: head.resultCode, msg: head.resultMsg, total: Number(body.totalCount ?? j.totalCount ?? items.length), items };
   }
-  return { code: tagVal(t, 'resultCode') || tagVal(t, 'returnReasonCode'), msg: tagVal(t, 'resultMsg') || tagVal(t, 'returnAuthMsg'), total: Number(tagVal(t, 'totalCount') || 0), items: xmlItems(t) };
+  return { code: tagVal(t, 'resultCode') || tagVal(t, 'returnReasonCode'), msg: tagVal(t, 'resultMsg') || tagVal(t, 'returnAuthMsg'), total: Number(tagVal(t, 'totalCount') || 0), items: (() => { const a = xmlItems(t); return a.length ? a : xmlItems(t, 'Item'); })() };
 }
 const qs = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
 function decKey(k) { k = String(k || '').trim(); try { if (/%[0-9A-Fa-f]{2}/.test(k)) k = decodeURIComponent(k); } catch (e) {} return k; }
@@ -74,7 +74,10 @@ const S = {
   async events(q) {
     const now = new Date(Date.now() + 9 * 3600e3);
     const r = await get(`${KHS}/openapi/selectEventListOpenapi.do?${qs({ searchYear: q.y || now.getUTCFullYear(), searchMonth: q.m || String(now.getUTCMonth() + 1).padStart(2, '0') })}`);
-    return { items: xmlItems(r.text) };
+    const all = xmlItems(r.text);
+    const want = q.all ? null : new RegExp(q.q || '청자|도자|도예|공예|가마|강진|부안|해남', 'i');
+    const items = want ? all.filter(x => want.test([x.subTitle, x.subContent, x.groupName, x.subDesc].join(' '))) : all;
+    return { totalMonth: all.length, total: items.length, items };
   },
   // e뮤지엄 박물관 소장품(공공데이터포털, 국립중앙박물관 등 400여 관)
   async emuseum(q) {
@@ -96,16 +99,27 @@ const S = {
   },
   // 국립무형유산원 공예품·공방
   async craft(q) {
-    const r = await get(goUrl('/1550246/apldrtFdView/apldrtFdList', { pageNo: q.page || 1, numOfRows: Math.min(+q.n || 100, 200) }));
-    return goParse(r.text);
+    // 종목(nttCn)에 '사기'·'도자' 등이 든 것만 골라 낸다(전체 3천여 건을 1천 건씩 3쪽까지)
+    const want = new RegExp(q.q || '사기|도자|청자|옹기|분청', 'i');
+    const out = [];
+    for (let p = 1; p <= 4; p++) {
+      const g = goParse((await get(goUrl('/1550246/apldrtFdView/apldrtFdList', { pageNo: p, numOfRows: 1000 }), { timeout: 20000 })).text);
+      out.push(...g.items.filter(x => want.test((x.nttCn || '') + (x.ntcrSj || ''))));
+      if (g.items.length < 1000) break;
+    }
+    return { total: out.length, items: out };
   },
   async workshop(q) {
-    const r = await get(goUrl('/1550246/wshopFdView/wshopFdList', { pageNo: q.page || 1, numOfRows: Math.min(+q.n || 100, 200) }));
-    return goParse(r.text);
+    const r = await get(goUrl('/1550246/wshopFdView/wshopFdList', { pageNo: 1, numOfRows: 200 }));
+    const g = goParse(r.text);
+    const want = q.all ? null : new RegExp(q.q || '사기|도자|청자|옹기', 'i');
+    g.items = want ? g.items.filter(x => want.test((x.nttCn || '') + (x.ntcrSj || ''))) : g.items;
+    g.total = g.items.length;
+    return g;
   },
   // 지식재산처 한국전통 공예정보
   async tradCraft(q) {
-    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFreeSearch', { word: q.q || '청자', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
+    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFieldSearch', { ttl: q.q || '청자', ttlBool: 'AND', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
     return goParse(r.text);
   },
   // 전남 박물관 정보(남도여행길잡이)

@@ -123,11 +123,6 @@ const S = {
     g.total = g.items.length;
     return g;
   },
-  // 지식재산처 한국전통 공예정보
-  async tradCraft(q) {
-    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFreeSearch', { kwd1: q.q || '도자', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
-    return goParse(r.text);
-  },
   // 전남 박물관 정보(남도여행길잡이)
   async jnMuseum(q) {
     const r = await get(goUrl('/6460000/jnMuseumInfo/getMuseumInfoList', { startPage: 1, pageSize: 200, museumNm: q.q || '' }));

@@ -151,7 +151,7 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 </style></head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a></nav></header>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -272,6 +272,26 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <div class="list" id="nl"></div>
 </div></section>
 
+<section id="live-data"><div class="wrap">
+<p class="kick">Live public data</p>
+<h2>공공데이터로 바로 보는 청자</h2>
+<p class="lead">국가유산청, 국립해양유산연구소, 국립무형유산원, 전남광주통합특별시가 내는 자료를 이 페이지가 직접 불러옵니다. 탭을 고르면 그때 받아 옵니다. 항목을 누르면 해설과 사진, 원문이 열립니다.</p>
+<div class="tools" id="ldTabs" role="tablist">
+<button class="chip" type="button" data-t="kh" aria-pressed="true">국보·보물 해설과 사진</button>
+<button class="chip" type="button" data-t="sea" aria-pressed="false">수중발굴 보고서·영상</button>
+<button class="chip" type="button" data-t="craft" aria-pressed="false">사기장·옹기장 전승 작품</button>
+<button class="chip" type="button" data-t="ev" aria-pressed="false">이달의 국가유산 행사</button>
+<button class="chip" type="button" data-t="jn" aria-pressed="false">강진 고려청자박물관</button>
+</div>
+<div class="tools" id="ldTools"></div>
+<p class="mt" id="ldCnt" style="color:var(--sub);font-size:13px;margin:0 0 12px"></p>
+<div id="ldBody"></div>
+<p class="mt" id="ldSrc" style="color:var(--sub);font-size:12.5px;margin-top:14px"></p>
+</div></section>
+<dialog id="ldDlg" style="max-width:min(860px,94vw);width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)"><b id="ldDt" style="font:400 19px/1.4 'Nanum Myeongjo',serif"></b><button class="chip" type="button" id="ldX">닫기</button></div>
+<div id="ldDb" style="padding:18px 20px;max-height:75vh;overflow:auto"></div></dialog>
+
 <section id="gaps"><div class="wrap">
 <p class="kick">Data notes</p>
 <h2>같은 유물, 다른 기록</h2>
@@ -368,7 +388,7 @@ const NW=[
 document.getElementById('nl').innerHTML=NW.map(n=>`<div class="li"><b><a href="${n[4]}" target="_blank" rel="noopener">${esc(n[2])}</a></b><div>${esc(n[5])}</div><span>${esc(n[0])} · ${esc(n[1])} · ${esc(n[3])}</span></div>`).join('');
 document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
 
-const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","호출 시험 중 · 요청 변수 오류","수중 발굴 보고서 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","연결 완료 · 서버 중계(/api/atlas?s=seaPub)","수중 발굴 보고서 2,312건, 원문 내려받기"],["국립해양유산연구소 수중 발굴·조사 영상","연결 완료 · 서버 중계(/api/atlas?s=seaVideo)","청자운반선·해남청자 영상 등"],["국가유산청 국가유산 상세·사진·행사","연결 완료 · 키 불필요(/api/atlas)","국보·보물 해설문, 사진 여러 장, 이달의 국가유산 행사"],["국립무형유산원 공예품·공방 정보","연결 완료 · 서버 중계(/api/atlas?s=craft)","사기장·옹기장 전승 작품 137건, 공방 위치"],["전남광주 남도여행길잡이 박물관 정보","연결 완료 · 서버 중계(/api/atlas?s=jnMuseum)","강진 고려청자박물관 관람 정보·좌표"],["e뮤지엄 소장품 상세","연결 완료 · 서버 중계(/api/atlas?s=emuseumDetail)","해설문, 크기, 지정 구분, 사진 여러 장"],["국립중앙도서관 소장 자료 검색","중계 준비 완료 · 이 사이트에 NL_API_KEY 연결 필요","청자 관련 도서·논문 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
 // ---- charts
 const svgIn=id=>document.querySelector('#'+id+' svg');
 const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
@@ -445,6 +465,82 @@ document.getElementById('emuQ').addEventListener('keydown',e=>{if(e.key==='Enter
 document.getElementById('emuPrev').onclick=()=>{if(ep>1){ep--;load()}};document.getElementById('emuNext').onclick=()=>{ep++;load()};
 if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();load()}});io2.observe(g)}else load();}
 document.getElementById('sil').innerHTML=SI.map(o=>`<div class="li"><div><b><a href="${esc(o[3])}" target="_blank" rel="noopener">${esc(o[0])}</a></b></div><div>${esc(o[2])}</div><span>Smithsonian ${esc(o[1])}</span></div>`).join('');
+}
+</script>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const https=u=>String(u||'').replace(/^http:\/\//,'https://');
+const A=(q)=>fetch('/api/atlas?'+new URLSearchParams(q)).then(r=>r.json());
+const body=document.getElementById('ldBody'),cnt=document.getElementById('ldCnt'),tools=document.getElementById('ldTools'),src=document.getElementById('ldSrc');
+const dlg=document.getElementById('ldDlg'),dt=document.getElementById('ldDt'),db=document.getElementById('ldDb');
+document.getElementById('ldX').onclick=()=>dlg.close();
+const open=(t,h)=>{dt.textContent=t;db.innerHTML=h;dlg.showModal?dlg.showModal():dlg.setAttribute('open','')};
+const fail=m=>{cnt.textContent='';body.innerHTML=`<p class="mt" style="color:var(--sub)">${esc(m||'지금은 자료를 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}</p>`};
+const li=(a,b,c,href,attr='')=>`<div class="li"${attr}><div><b>${href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(a)}</a>`:esc(a)}</b></div><div>${b}</div><span>${c}</span></div>`;
+const T={
+ async kh(){
+  tools.innerHTML='<select id="khK" aria-label="등급"><option value="11">국보</option><option value="12">보물</option></select><input type="search" id="khQ" value="청자" aria-label="이름 검색"><button class="chip" id="khGo" type="button">찾기</button>';
+  src.textContent='출처: 국가유산청 국가유산 검색 Open API(목록·상세·사진). 사진과 해설은 공공누리 조건에 따릅니다.';
+  const run=async()=>{cnt.textContent='불러오는 중…';try{const d=await A({s:'heritage',kind:khK.value,q:khQ.value||'청자',n:300});
+   cnt.textContent=`${khK.value==='11'?'국보':'보물'} '${khQ.value}' ${d.total}건 · 항목을 누르면 해설과 사진이 열립니다`;
+   body.innerHTML='<div class="list">'+d.items.map(o=>li(o.ccbaMnm1,esc(o.ccbaMnm2||''),esc([o.ccbaCtcdNm,o.ccsiName,o.ccbaAdmin].filter(Boolean).join(' · ')),'',` data-kd="${esc(o.ccbaKdcd)}" data-as="${esc(o.ccbaAsno)}" data-ct="${esc(o.ccbaCtcd)}" style="cursor:pointer" tabindex="0" role="button"`)).join('')+'</div>';
+  }catch(e){fail()}};
+  khGo.onclick=run;khQ.onkeydown=e=>{if(e.key==='Enter')run()};khK.onchange=run;await run();
+ },
+ async sea(){
+  tools.innerHTML='<input type="search" id="sQ" value="청자" aria-label="보고서 검색"><button class="chip" id="sGo" type="button">찾기</button>';
+  src.textContent='출처: 국립해양유산연구소 학술조사연구 출판물·수중 발굴 및 조사 연구 영상(공공데이터포털)';
+  const run=async()=>{cnt.textContent='불러오는 중…';try{const [p,v]=await Promise.all([A({s:'seaPub',q:sQ.value,n:100}),A({s:'seaVideo',q:sQ.value||'청자',n:50})]);
+   cnt.textContent=`보고서 ${p.total.toLocaleString()}건 중 ${p.items.length}건 · 영상 ${v.total}건`;
+   body.innerHTML='<h3 class="sub">영상</h3><div class="list">'+(v.items.map(o=>li(o.smvideoNm,'',esc(o.smvideoPT||''),o.pageUrl)).join('')||'<p class="mt">해당 영상이 없습니다.</p>')+'</div><h3 class="sub" style="margin-top:36px">보고서(원문 내려받기)</h3><div class="list">'+(p.items.map(o=>li(o.smpblcnNm,esc([o.smpblcnClsf,o.smpblcnDclsf].filter(Boolean).join(' · ')),esc((o.smpblcnCnt||'')+'쪽'),o.pageUrl)).join('')||'<p class="mt">해당 보고서가 없습니다.</p>')+'</div>';
+  }catch(e){fail()}};
+  sGo.onclick=run;sQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();
+ },
+ async craft(){
+  tools.innerHTML='<select id="cK" aria-label="종목"><option value="사기|도자|청자|분청">사기장·도자</option><option value="옹기">옹기장</option><option value="청자">이름에 청자</option></select>';
+  src.textContent='출처: 국가유산청 국립무형유산원 공예품 정보·공방 정보(공공데이터포털). 국가무형유산 보유자·이수자의 전승 작품입니다.';
+  const run=async()=>{cnt.textContent='불러오는 중…';try{const [c,w]=await Promise.all([A({s:'craft',q:cK.value}),A({s:'workshop',q:cK.value})]);
+   cnt.textContent=`전승 작품 ${c.total}건 · 공방 ${w.total}곳`;
+   body.innerHTML=(w.items.length?'<h3 class="sub">공방</h3><div class="list">'+w.items.map(o=>li(o.ntcrSj,esc([o.nttCn,o.nttCn1].filter(Boolean).join(' · ')),esc(o.adrname||o.nttCn2||''),o.url)).join('')+'</div>':'')+'<h3 class="sub" style="margin-top:36px">전승 작품</h3><div class="list">'+c.items.map(o=>li(o.ntcrSj,esc([o.nttCn||'',o.nttCn1,o.nttCn2].filter(Boolean).join(' · ')),esc([o.nttCn7,o.nttCn3,o.nttCn4].filter(Boolean).join(' · ')),o.url)).join('')+'</div>';
+  }catch(e){fail()}};
+  cK.onchange=run;await run();
+ },
+ async ev(){
+  const now=new Date();const ym=(y,m)=>`<option value="${y}-${m}">${y}년 ${m}월</option>`;
+  let opt='';for(let i=0;i<4;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);opt+=ym(d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'))}
+  tools.innerHTML=`<select id="eM" aria-label="달">${opt}</select><label style="font-size:13px"><input type="checkbox" id="eAll"> 전국 모든 행사 보기</label>`;
+  src.textContent='출처: 국가유산청 국가유산 활용 행사 Open API. 기본은 청자·도자·공예·가마·강진·부안·해남이 들어간 행사만 보여 줍니다.';
+  const run=async()=>{cnt.textContent='불러오는 중…';const [y,m]=eM.value.split('-');try{const d=await A({s:'events',y,m,...(eAll.checked?{all:1}:{})});
+   cnt.textContent=`${y}년 ${+m}월 ${eAll.checked?'전국 행사':'관련 행사'} ${d.total}건${eAll.checked?'':` (전체 ${d.totalMonth}건 중)`}`;
+   body.innerHTML='<div class="list">'+(d.items.map(o=>li(o.subTitle,esc(o.subContent||''),esc([o.sido,o.gugun,o.subDesc,(o.sDate||'').replace(/(\d{4})(\d{2})(\d{2})/,'$1.$2.$3')].filter(Boolean).join(' · ')),o.subPath)).join('')||'<p class="mt" style="color:var(--sub)">이 달에는 해당 행사가 없습니다. 전국 모든 행사 보기를 눌러 보세요.</p>')+'</div>';
+  }catch(e){fail()}};
+  eM.onchange=run;eAll.onchange=run;await run();
+ },
+ async jn(){
+  tools.innerHTML='<input type="search" id="jQ" value="청자" aria-label="박물관 검색"><button class="chip" id="jGo" type="button">찾기</button>';
+  src.textContent='출처: 전남광주통합특별시 남도여행길잡이 박물관 정보(공공데이터포털)';
+  const run=async()=>{cnt.textContent='불러오는 중…';try{const d=await A({s:'jnMuseum',q:jQ.value});
+   cnt.textContent=`전남 박물관 '${jQ.value}' ${d.total}곳`;
+   const tx=h=>{const e=document.createElement('div');e.innerHTML=String(h||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>');return e.textContent};
+   body.innerHTML=d.items.map(o=>`<div style="border-top:1px solid var(--ink);padding:22px 0"><h3 class="sub">${esc(o.museumNm)}</h3><p class="mt" style="color:var(--sub);font-size:13.5px">${esc(o.museumAddr)} · ${esc(o.museumTel)} · 관람료 ${esc(o.museumAccyn||'-')} · 주차 ${esc(o.museumParkingyn||'-')}${o.museumHomePage?` · <a href="${esc(https(o.museumHomePage))}" target="_blank" rel="noopener">누리집</a>`:''}${o.museumYpos?` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(o.museumNm)},${esc(o.museumYpos)},${esc(o.museumXpos)}" target="_blank" rel="noopener">지도</a>`:''}</p><p style="white-space:pre-line;max-width:72ch">${esc(tx(o.museumSimpleinfo).replace(/\s*■/g,'\n■').trim())}</p></div>`).join('')||'<p class="mt">결과가 없습니다.</p>';
+  }catch(e){fail()}};
+  jGo.onclick=run;jQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();
+ }
+};
+// 국가유산 상세 열기
+const kh=async el=>{open('불러오는 중…','');try{const d=await A({s:'heritageDetail',kd:el.dataset.kd,asno:el.dataset.as,ct:el.dataset.ct,ctcd:el.dataset.ct});const o=d.item||{};
+ open(o.ccbaMnm1||'',`<p class="mt" style="color:var(--sub);font-size:13.5px">${esc([o.ccmaName,o.ccceName,o.ccbaQuan,o.ccbaAsdt&&('지정 '+o.ccbaAsdt.replace(/(\d{4})(\d{2})(\d{2})/,'$1.$2.$3')),o.ccbaAdmin].filter(Boolean).join(' · '))}<br>${esc(o.ccbaLcad||'')}</p>
+ <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:14px 0">${(d.images||[]).slice(0,8).map(i=>`<a href="${esc(https(i.url))}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(https(i.url))}" alt="${esc(i.text)}" style="width:100%;aspect-ratio:1;object-fit:contain;background:var(--celT)"></a>`).join('')}</div>
+ <p style="white-space:pre-line;line-height:1.9">${esc(o.content||'')}</p><p class="mt" style="font-size:12.5px;color:var(--sub)">출처: 국가유산청 국가유산 검색 Open API</p>`)}catch(e){open('불러오지 못했습니다','<p>잠시 뒤 다시 시도해 주세요.</p>')}};
+body.addEventListener('click',e=>{const el=e.target.closest('[data-kd]');if(el)kh(el)});
+body.addEventListener('keydown',e=>{const el=e.target.closest('[data-kd]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kh(el)}});
+const tabs=document.getElementById('ldTabs');let loaded=false;
+const go=t=>{tabs.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));body.innerHTML='';tools.innerHTML='';T[t]().catch(()=>fail())};
+tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)});
+const sec=document.getElementById('live-data');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!loaded){loaded=true;io.disconnect();go('kh')}},{rootMargin:'300px'});io.observe(sec)}else go('kh');
 }
 </script>
 </body></html>

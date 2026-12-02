@@ -47,6 +47,12 @@ function goParse(text) {
     const head = j.response?.header || j.header || j;
     return { code: head.resultCode, msg: head.resultMsg, total: Number(body.totalCount ?? j.totalCount ?? items.length), items };
   }
+  // e뮤지엄: <data><item key=".." value=".."/></data>
+  if (/<item key="/.test(t)) {
+    const unesc = v => v.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+    const items = t.split('<data>').slice(1).map(b => { const o = {}; for (const m of b.matchAll(/<item key="([^"]+)" value="([^"]*)"\/>/g)) o[m[1]] = unesc(m[2]); return o; });
+    return { code: tagVal(t, 'resultCode'), msg: tagVal(t, 'resultMsg'), total: Number(tagVal(t, 'totalCount') || items.length), items };
+  }
   return { code: tagVal(t, 'resultCode') || tagVal(t, 'returnReasonCode'), msg: tagVal(t, 'resultMsg') || tagVal(t, 'returnAuthMsg'), total: Number(tagVal(t, 'totalCount') || 0), items: (() => { const a = xmlItems(t); return a.length ? a : xmlItems(t, 'Item'); })() };
 }
 const qs = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
@@ -119,7 +125,7 @@ const S = {
   },
   // 지식재산처 한국전통 공예정보
   async tradCraft(q) {
-    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFieldSearch', { ttl: q.q || '청자', ttlBool: 'AND', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
+    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFreeSearch', { kwd1: q.q || '도자', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
     return goParse(r.text);
   },
   // 전남 박물관 정보(남도여행길잡이)

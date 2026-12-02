@@ -13,7 +13,7 @@ function xmlItems(xml, tag = 'item') {
     const o = {};
     const inner = block.replace(new RegExp(`^<${tag}[^>]*>|</${tag}>$`, 'g'), '');
     for (const m of inner.matchAll(/<([A-Za-z0-9_]+)[^>]*>([\s\S]*?)<\/\1>/g)) {
-      let v = m[2].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim();
+      let v = m[2].trim().replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1').trim();
       if (o[m[1]] === undefined) o[m[1]] = v;
       else (Array.isArray(o[m[1]]) ? o[m[1]] : (o[m[1]] = [o[m[1]]])).push(v);
     }
@@ -21,14 +21,16 @@ function xmlItems(xml, tag = 'item') {
   }
   return out;
 }
-const tagVal = (xml, t) => (xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.replace(/^<!\[CDATA\[|\]\]>$/g, '').trim();
+const tagVal = (xml, t) => (xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.trim().replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1').trim();
 
+const LAST = { text: '', status: 0 };
 async function get(url, opt = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), opt.timeout || 15000);
   try {
     const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 celadon-atlas', Accept: opt.accept || '*/*' } });
     const text = await r.text();
+    LAST.text = text; LAST.status = r.status;
     return { status: r.status, text };
   } finally { clearTimeout(timer); }
 }
@@ -114,6 +116,7 @@ const S = {
   // 국립중앙도서관 소장 자료 검색
   async library(q) {
     const key = process.env.NL_API_KEY || '';
+    if (!key) return { total: 0, items: [], note: 'NL_API_KEY 없음' };
     const r = await get(`https://www.nl.go.kr/NL/search/openApi/search.do?${qs({ key, apiType: 'json', srchTarget: 'total', kwd: q.q || '고려청자', pageNum: q.page || 1, pageSize: Math.min(+q.n || 20, 50) })}`);
     const t = r.text.trim();
     if (t.startsWith('{')) { const j = JSON.parse(t); return { total: Number(j.total || 0), items: j.result || [] }; }
@@ -141,6 +144,8 @@ module.exports = async (req, res) => {
   if (!fn) { res.status(400).end(JSON.stringify({ error: '알 수 없는 출처', sources: Object.keys(S) })); return; }
   try {
     const data = await fn(q);
+    // 점검용: raw=1이면 원 응답 앞부분을 함께 돌려준다(인증키는 가림)
+    if (q.raw === '1') data.raw = { status: LAST.status, head: LAST.text.slice(0, 900).replace(/serviceKey=[^&"'\s]+/g, 'serviceKey=***') };
     res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
     res.status(200).end(JSON.stringify({ ok: true, source: q.s, ...data }));
   } catch (e) {

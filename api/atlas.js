@@ -1,0 +1,150 @@
+// 고려청자 아틀라스 — 공공데이터 중계 함수
+// 인증키는 Vercel 환경변수에만 두고 브라우저로 내보내지 않는다.
+// 정해진 출처(s 값)만 부를 수 있어 임의 주소 중계에 쓰일 수 없다.
+
+const KHS = 'https://www.khs.go.kr/cha';
+const GO = 'https://apis.data.go.kr';
+
+// XML을 단순 객체 배열로 바꾼다(국가유산청·공공데이터포털 XML 응답용)
+function xmlItems(xml, tag = 'item') {
+  const out = [];
+  const re = new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`, 'g');
+  for (const block of xml.match(re) || []) {
+    const o = {};
+    const inner = block.replace(new RegExp(`^<${tag}[^>]*>|</${tag}>$`, 'g'), '');
+    for (const m of inner.matchAll(/<([A-Za-z0-9_]+)[^>]*>([\s\S]*?)<\/\1>/g)) {
+      let v = m[2].replace(/^<!\[CDATA\[|\]\]>$/g, '').trim();
+      if (o[m[1]] === undefined) o[m[1]] = v;
+      else (Array.isArray(o[m[1]]) ? o[m[1]] : (o[m[1]] = [o[m[1]]])).push(v);
+    }
+    out.push(o);
+  }
+  return out;
+}
+const tagVal = (xml, t) => (xml.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]?.replace(/^<!\[CDATA\[|\]\]>$/g, '').trim();
+
+async function get(url, opt = {}) {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), opt.timeout || 15000);
+  try {
+    const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 celadon-atlas', Accept: opt.accept || '*/*' } });
+    const text = await r.text();
+    return { status: r.status, text };
+  } finally { clearTimeout(timer); }
+}
+// data.go.kr 응답을 JSON이든 XML이든 목록으로 정리
+function goParse(text) {
+  const t = text.trim();
+  if (t.startsWith('{')) {
+    const j = JSON.parse(t);
+    const body = j.response?.body || j.body || j;
+    let items = body.items?.item ?? body.items ?? body.list ?? body.data ?? [];
+    if (!Array.isArray(items)) items = [items];
+    // e뮤지엄처럼 list[].data[] 구조
+    if (items.length && items[0] && Array.isArray(items[0].data)) items = items.flatMap(x => x.data);
+    const head = j.response?.header || j.header || j;
+    return { code: head.resultCode, msg: head.resultMsg, total: Number(body.totalCount ?? j.totalCount ?? items.length), items };
+  }
+  return { code: tagVal(t, 'resultCode') || tagVal(t, 'returnReasonCode'), msg: tagVal(t, 'resultMsg') || tagVal(t, 'returnAuthMsg'), total: Number(tagVal(t, 'totalCount') || 0), items: xmlItems(t) };
+}
+const qs = o => Object.entries(o).filter(([, v]) => v !== undefined && v !== '').map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+function decKey(k) { k = String(k || '').trim(); try { if (/%[0-9A-Fa-f]{2}/.test(k)) k = decodeURIComponent(k); } catch (e) {} return k; }
+const goKey = () => encodeURIComponent(decKey(process.env.DATA_GO_KR_API_KEY));
+const goUrl = (path, p) => `${GO}${path}?serviceKey=${goKey()}&${qs(p)}`; // 저장 형태(인코딩/디코딩)와 상관없이 한 번만 인코딩
+
+const S = {
+  // 국가유산청 국가유산 검색(키 없음): 국보(11)·보물(12) 청자 목록
+  async heritage(q) {
+    const kd = q.kind || '11';
+    const r = await get(`${KHS}/SearchKindOpenapiList.do?${qs({ ccbaKdcd: kd, ccbaMnm1: q.q || '청자', pageUnit: Math.min(+q.n || 100, 300), pageIndex: q.page || 1, ccbaCncl: 'N' })}`);
+    return { total: Number(tagVal(r.text, 'totalCnt') || 0), items: xmlItems(r.text) };
+  },
+  // 국가유산 상세 + 이미지
+  async heritageDetail(q) {
+    const p = qs({ ccbaKdcd: q.kd, ccbaAsno: q.asno, ccbaCtcd: q.ctcd });
+    const [d, im] = await Promise.all([get(`${KHS}/SearchKindOpenapiDt.do?${p}`), get(`${KHS}/SearchImageOpenapi.do?${p}`)]);
+    const it = xmlItems(d.text)[0] || {};
+    const imgs = xmlItems(im.text)[0] || {};
+    const arr = v => (v === undefined ? [] : Array.isArray(v) ? v : [v]);
+    return { item: it, images: arr(imgs.imageUrl).map((u, i) => ({ url: u, text: arr(imgs.ccimDesc)[i] || '' })) };
+  },
+  // 국가유산 활용 행사(키 없음)
+  async events(q) {
+    const now = new Date(Date.now() + 9 * 3600e3);
+    const r = await get(`${KHS}/openapi/selectEventListOpenapi.do?${qs({ searchYear: q.y || now.getUTCFullYear(), searchMonth: q.m || String(now.getUTCMonth() + 1).padStart(2, '0') })}`);
+    return { items: xmlItems(r.text) };
+  },
+  // e뮤지엄 박물관 소장품(공공데이터포털, 국립중앙박물관 등 400여 관)
+  async emuseum(q) {
+    const r = await get(goUrl('/1371027/openapi/list', { numOfRows: Math.min(+q.n || 24, 100), pageNo: q.page || 1, name: q.q || '청자', museumCode: q.museum }));
+    return goParse(r.text);
+  },
+  async emuseumDetail(q) {
+    const r = await get(goUrl('/1371027/openapi/detail', { id: q.id }));
+    return goParse(r.text);
+  },
+  // 국립해양유산연구소 학술조사연구 출판물 / 수중발굴 영상
+  async seaPub(q) {
+    const r = await get(goUrl('/1550197/getPublication/getPublicationList', { pageNo: q.page || 1, numOfRows: Math.min(+q.n || 50, 100), smpblcnNm: q.q || '' }));
+    return goParse(r.text);
+  },
+  async seaVideo(q) {
+    const r = await get(goUrl('/1550197/getVideo/getVideoView', { pageNo: 1, numOfRows: Math.min(+q.n || 30, 100), smvideoNm: q.q || '청자' }));
+    return goParse(r.text);
+  },
+  // 국립무형유산원 공예품·공방
+  async craft(q) {
+    const r = await get(goUrl('/1550246/apldrtFdView/apldrtFdList', { pageNo: q.page || 1, numOfRows: Math.min(+q.n || 100, 200) }));
+    return goParse(r.text);
+  },
+  async workshop(q) {
+    const r = await get(goUrl('/1550246/wshopFdView/wshopFdList', { pageNo: q.page || 1, numOfRows: Math.min(+q.n || 100, 200) }));
+    return goParse(r.text);
+  },
+  // 지식재산처 한국전통 공예정보
+  async tradCraft(q) {
+    const r = await get(goUrl('/1430000/TraCraftsInfoService/getTraCraftsFreeSearch', { word: q.q || '청자', numOfRows: Math.min(+q.n || 30, 100), pageNo: q.page || 1 }));
+    return goParse(r.text);
+  },
+  // 전남 박물관 정보(남도여행길잡이)
+  async jnMuseum(q) {
+    const r = await get(goUrl('/6460000/jnMuseumInfo/getMuseumInfoList', { startPage: 1, pageSize: 200, museumNm: q.q || '' }));
+    return goParse(r.text);
+  },
+  // 국립중앙도서관 소장 자료 검색
+  async library(q) {
+    const key = process.env.NL_API_KEY || '';
+    const r = await get(`https://www.nl.go.kr/NL/search/openApi/search.do?${qs({ key, apiType: 'json', srchTarget: 'total', kwd: q.q || '고려청자', pageNum: q.page || 1, pageSize: Math.min(+q.n || 20, 50) })}`);
+    const t = r.text.trim();
+    if (t.startsWith('{')) { const j = JSON.parse(t); return { total: Number(j.total || 0), items: j.result || [] }; }
+    return { total: Number(tagVal(t, 'total') || 0), items: xmlItems(t, 'item') };
+  },
+  // 메트로폴리탄미술관(키 없음)
+  async met(q) {
+    const s = await get(`https://collectionapi.metmuseum.org/public/collection/v1/search?${qs({ q: q.q || 'celadon', geoLocation: 'Korea', hasImages: 'true' })}`);
+    const ids = (JSON.parse(s.text).objectIDs || []).slice(0, Math.min(+q.n || 12, 24));
+    const objs = await Promise.all(ids.map(id => get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`).then(r => JSON.parse(r.text)).catch(() => null)));
+    return { total: ids.length, items: objs.filter(Boolean).map(o => ({ title: o.title, date: o.objectDate, culture: o.culture || o.period, img: o.primaryImageSmall, url: o.objectURL, medium: o.medium, credit: o.creditLine })) };
+  },
+  // 클리블랜드미술관(키 없음)
+  async cleveland(q) {
+    const r = await get(`https://openaccess-api.clevelandart.org/api/artworks/?${qs({ q: q.q || 'celadon', culture: 'Korea', has_image: 1, limit: Math.min(+q.n || 12, 30) })}`);
+    const j = JSON.parse(r.text);
+    return { total: j.info?.total || 0, items: (j.data || []).map(o => ({ title: o.title, date: o.creation_date, culture: (o.culture || []).join(', '), img: o.images?.web?.url, url: o.url, medium: o.technique, credit: o.creditline })) };
+  },
+};
+
+module.exports = async (req, res) => {
+  const q = req.query || {};
+  const fn = S[q.s];
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  if (!fn) { res.status(400).end(JSON.stringify({ error: '알 수 없는 출처', sources: Object.keys(S) })); return; }
+  try {
+    const data = await fn(q);
+    res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
+    res.status(200).end(JSON.stringify({ ok: true, source: q.s, ...data }));
+  } catch (e) {
+    // 오류 메시지에 인증키가 섞이지 않도록 원인만 짧게 남긴다
+    res.status(502).end(JSON.stringify({ ok: false, source: q.s, error: String(e.name === 'AbortError' ? '응답 시간 초과' : e.message).replace(/serviceKey=[^&\s]+/g, 'serviceKey=***').slice(0, 200) }));
+  }
+};

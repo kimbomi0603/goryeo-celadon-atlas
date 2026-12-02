@@ -472,6 +472,7 @@ document.getElementById('sil').innerHTML=SI.map(o=>`<div class="li"><div><b><a h
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const https=u=>String(u||'').replace(/^http:\/\//,'https://');
+let SEQ=0;
 const A=(q)=>fetch('/api/atlas?'+new URLSearchParams(q)).then(r=>r.json());
 const body=document.getElementById('ldBody'),cnt=document.getElementById('ldCnt'),tools=document.getElementById('ldTools'),src=document.getElementById('ldSrc');
 const dlg=document.getElementById('ldDlg'),dt=document.getElementById('ldDt'),db=document.getElementById('ldDb');
@@ -483,28 +484,28 @@ const T={
  async kh(){
   tools.innerHTML='<select id="khK" aria-label="등급"><option value="11">국보</option><option value="12">보물</option></select><input type="search" id="khQ" value="청자" aria-label="이름 검색"><button class="chip" id="khGo" type="button">찾기</button>';
   src.textContent='출처: 국가유산청 국가유산 검색 Open API(목록·상세·사진). 사진과 해설은 공공누리 조건에 따릅니다.';
-  const run=async()=>{cnt.textContent='불러오는 중…';try{const d=await A({s:'heritage',kind:khK.value,q:khQ.value||'청자',n:300});
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';try{const d=await A({s:'heritage',kind:khK.value,q:khQ.value||'청자',n:300});if(my!==SEQ)return;
    cnt.textContent=`${khK.value==='11'?'국보':'보물'} '${khQ.value}' ${d.total}건 · 항목을 누르면 해설과 사진이 열립니다`;
    body.innerHTML='<div class="list">'+d.items.map(o=>li(o.ccbaMnm1,esc(o.ccbaMnm2||''),esc([o.ccbaCtcdNm,o.ccsiName,o.ccbaAdmin].filter(Boolean).join(' · ')),'',` data-kd="${esc(o.ccbaKdcd)}" data-as="${esc(o.ccbaAsno)}" data-ct="${esc(o.ccbaCtcd)}" style="cursor:pointer" tabindex="0" role="button"`)).join('')+'</div>';
-  }catch(e){fail()}};
+  }catch(e){if(my===SEQ)fail()}};
   khGo.onclick=run;khQ.onkeydown=e=>{if(e.key==='Enter')run()};khK.onchange=run;await run();
  },
  async sea(){
   tools.innerHTML='<input type="search" id="sQ" value="청자" aria-label="보고서 검색"><button class="chip" id="sGo" type="button">찾기</button>';
   src.textContent='출처: 국립해양유산연구소 학술조사연구 출판물·수중 발굴 및 조사 연구 영상(공공데이터포털)';
-  const run=async()=>{cnt.textContent='불러오는 중…';try{const [p,v]=await Promise.all([A({s:'seaPub',q:sQ.value,n:100}),A({s:'seaVideo',q:sQ.value||'청자',n:50})]);
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';try{const [p,v]=await Promise.all([A({s:'seaPub',q:sQ.value,n:100}),A({s:'seaVideo',q:sQ.value||'청자',n:50})]);if(my!==SEQ)return;
    cnt.textContent=`보고서 ${p.total.toLocaleString()}건 중 ${p.items.length}건 · 영상 ${v.total}건`;
    body.innerHTML='<h3 class="sub">영상</h3><div class="list">'+(v.items.map(o=>li(o.smvideoNm,'',esc(o.smvideoPT||''),o.pageUrl)).join('')||'<p class="mt">해당 영상이 없습니다.</p>')+'</div><h3 class="sub" style="margin-top:36px">보고서(원문 내려받기)</h3><div class="list">'+(p.items.map(o=>li(o.smpblcnNm,esc([o.smpblcnClsf,o.smpblcnDclsf].filter(Boolean).join(' · ')),esc((o.smpblcnCnt||'')+'쪽'),o.pageUrl)).join('')||'<p class="mt">해당 보고서가 없습니다.</p>')+'</div>';
-  }catch(e){fail()}};
+  }catch(e){if(my===SEQ)fail()}};
   sGo.onclick=run;sQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();
  },
  async craft(){
   tools.innerHTML='<select id="cK" aria-label="종목"><option value="사기|도자|청자|분청">사기장·도자</option><option value="옹기">옹기장</option><option value="청자">이름에 청자</option></select>';
   src.textContent='출처: 국가유산청 국립무형유산원 공예품 정보·공방 정보(공공데이터포털). 국가무형유산 보유자·이수자의 전승 작품입니다.';
-  const run=async()=>{cnt.textContent='불러오는 중…';try{const [c,w]=await Promise.all([A({s:'craft',q:cK.value}),A({s:'workshop',q:cK.value})]);
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';try{const [c,w]=await Promise.all([A({s:'craft',q:cK.value}),A({s:'workshop',q:cK.value})]);if(my!==SEQ)return;
    cnt.textContent=`전승 작품 ${c.total}건 · 공방 ${w.total}곳`;
    body.innerHTML=(w.items.length?'<h3 class="sub">공방</h3><div class="list">'+w.items.map(o=>li(o.ntcrSj,esc([o.nttCn,o.nttCn1].filter(Boolean).join(' · ')),esc(o.adrname||o.nttCn2||''),o.url)).join('')+'</div>':'')+'<h3 class="sub" style="margin-top:36px">전승 작품</h3><div class="list">'+c.items.map(o=>li(o.ntcrSj,esc([o.nttCn||'',o.nttCn1,o.nttCn2].filter(Boolean).join(' · ')),esc([o.nttCn7,o.nttCn3,o.nttCn4].filter(Boolean).join(' · ')),o.url)).join('')+'</div>';
-  }catch(e){fail()}};
+  }catch(e){if(my===SEQ)fail()}};
   cK.onchange=run;await run();
  },
  async ev(){
@@ -512,20 +513,20 @@ const T={
   let opt='';for(let i=0;i<4;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);opt+=ym(d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'))}
   tools.innerHTML=`<select id="eM" aria-label="달">${opt}</select><label style="font-size:13px"><input type="checkbox" id="eAll"> 전국 모든 행사 보기</label>`;
   src.textContent='출처: 국가유산청 국가유산 활용 행사 Open API. 기본은 청자·도자·공예·가마·강진·부안·해남이 들어간 행사만 보여 줍니다.';
-  const run=async()=>{cnt.textContent='불러오는 중…';const [y,m]=eM.value.split('-');try{const d=await A({s:'events',y,m,...(eAll.checked?{all:1}:{})});
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';const [y,m]=eM.value.split('-');try{const d=await A({s:'events',y,m,...(eAll.checked?{all:1}:{})});if(my!==SEQ)return;
    cnt.textContent=`${y}년 ${+m}월 ${eAll.checked?'전국 행사':'관련 행사'} ${d.total}건${eAll.checked?'':` (전체 ${d.totalMonth}건 중)`}`;
    body.innerHTML='<div class="list">'+(d.items.map(o=>li(o.subTitle,esc(o.subContent||''),esc([o.sido,o.gugun,o.subDesc,(o.sDate||'').replace(/(\d{4})(\d{2})(\d{2})/,'$1.$2.$3')].filter(Boolean).join(' · ')),o.subPath)).join('')||'<p class="mt" style="color:var(--sub)">이 달에는 해당 행사가 없습니다. 전국 모든 행사 보기를 눌러 보세요.</p>')+'</div>';
-  }catch(e){fail()}};
+  }catch(e){if(my===SEQ)fail()}};
   eM.onchange=run;eAll.onchange=run;await run();
  },
  async jn(){
   tools.innerHTML='<input type="search" id="jQ" value="청자" aria-label="박물관 검색"><button class="chip" id="jGo" type="button">찾기</button>';
   src.textContent='출처: 전남광주통합특별시 남도여행길잡이 박물관 정보(공공데이터포털)';
-  const run=async()=>{cnt.textContent='불러오는 중…';try{const d=await A({s:'jnMuseum',q:jQ.value});
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';try{const d=await A({s:'jnMuseum',q:jQ.value});if(my!==SEQ)return;
    cnt.textContent=`전남 박물관 '${jQ.value}' ${d.total}곳`;
    const tx=h=>{const e=document.createElement('div');e.innerHTML=String(h||'').replace(/&lt;/g,'<').replace(/&gt;/g,'>');return e.textContent};
    body.innerHTML=d.items.map(o=>`<div style="border-top:1px solid var(--ink);padding:22px 0"><h3 class="sub">${esc(o.museumNm)}</h3><p class="mt" style="color:var(--sub);font-size:13.5px">${esc(o.museumAddr)} · ${esc(o.museumTel)} · 관람료 ${esc(o.museumAccyn||'-')} · 주차 ${esc(o.museumParkingyn||'-')}${o.museumHomePage?` · <a href="${esc(https(o.museumHomePage))}" target="_blank" rel="noopener">누리집</a>`:''}${o.museumYpos?` · <a href="https://map.kakao.com/link/map/${encodeURIComponent(o.museumNm)},${esc(o.museumYpos)},${esc(o.museumXpos)}" target="_blank" rel="noopener">지도</a>`:''}</p><p style="white-space:pre-line;max-width:72ch">${esc(tx(o.museumSimpleinfo).replace(/\s*■/g,'\n■').trim())}</p></div>`).join('')||'<p class="mt">결과가 없습니다.</p>';
-  }catch(e){fail()}};
+  }catch(e){if(my===SEQ)fail()}};
   jGo.onclick=run;jQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();
  }
 };
@@ -537,7 +538,7 @@ const kh=async el=>{open('불러오는 중…','');try{const d=await A({s:'herit
 body.addEventListener('click',e=>{const el=e.target.closest('[data-kd]');if(el)kh(el)});
 body.addEventListener('keydown',e=>{const el=e.target.closest('[data-kd]');if(el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();kh(el)}});
 const tabs=document.getElementById('ldTabs');let loaded=false;
-const go=t=>{tabs.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));body.innerHTML='';tools.innerHTML='';T[t]().catch(()=>fail())};
+const go=t=>{SEQ++;tabs.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));body.innerHTML='';tools.innerHTML='';T[t]().catch(()=>fail())};
 tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)});
 const sec=document.getElementById('live-data');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!loaded){loaded=true;io.disconnect();go('kh')}},{rootMargin:'300px'});io.observe(sec)}else go('kh');

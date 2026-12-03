@@ -690,6 +690,7 @@ const T={
    const sorted=[...d.items].sort((a,b)=>(want.test(b.cat||'')?1:0)-(want.test(a.cat||'')?1:0));
    cnt.textContent=`우리말샘 '${w}' 낱말 ${d.total.toLocaleString()}건 중 ${d.items.length}개 뜻풀이${d.std&&d.std.total?` · 표준국어대사전 ${d.std.total}건`:''}`;
    const row=o=>li(String(o.word||'').replace(/\^/g,' ').replace(/-/g,''),esc(o.def||''),esc([o.origin,o.pos,o.cat,o.type].filter(Boolean).join(' · ')),o.link);
+   if(!d.items.length&&!(d.std&&d.std.items&&d.std.items.length)){const u=encodeURIComponent(w);cnt.textContent='';body.innerHTML=`<p class="mt" style="color:var(--sub)">사전 서버가 지금 응답하지 않아 바로 보여 드리지 못했습니다. 아래에서 '${esc(w)}' 뜻풀이를 열어 보세요.</p><div class="list">${li('우리말샘에서 찾기','전문어·지명·옛말까지 실린 개방형 사전','국립국어원','https://opendict.korean.go.kr/search/searchResult?query='+u)}${li('표준국어대사전에서 찾기','표준어 규범 사전','국립국어원','https://stdict.korean.go.kr/search/searchResult.do?searchKeyword='+u)}</div>`;return}
    body.innerHTML=(d.std&&d.std.items&&d.std.items.length?'<h3 class="sub">표준국어대사전</h3><div class="list">'+d.std.items.map(row).join('')+'</div><h3 class="sub" style="margin-top:36px">우리말샘(전문어·지명·옛말 포함)</h3>':'')+'<div class="list">'+(sorted.map(row).join('')||'<p class="mt">결과가 없습니다.</p>')+'</div>';
   }catch(e){if(my===SEQ)fail()}};
   dGo.onclick=run;dQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();

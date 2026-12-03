@@ -20,7 +20,7 @@ if(bar){
   const m=document.createElement('div');m.id='lx-menu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','전체 목차');
   m.innerHTML='<div class="top"><span class="mark">GORYEO CELADON ATLAS</span><button class="close" type="button">닫기 ✕</button></div><ol>'+
     secs.map((s,i)=>{const k=s.querySelector('.kick');const kt=k?k.childNodes[k.childNodes.length-1].textContent.trim():'';return `<li><a href="#${s.id}"><span class="no">${String(i+1).padStart(2,'0')}</span><span><span class="t">${E(s.querySelector('h2').textContent)}</span>${kt?`<span class="k">${E(kt)}</span>`:''}</span></a></li>`}).join('')+
-    '</ol><div class="foot"><span>김보배 · 김보미 연구자</span><span><a href="https://art1987.kr" target="_blank" rel="noopener">비취에 물들다 · 강진청자 국보 art1987.kr</a></span></div>';
+    '</ol><div class="pages"><a href="motif.html">문양 도감 <i>Motif encyclopedia</i></a><a href="restore.html">파편에서 그릇으로 <i>From shard to vessel</i></a></div><div class="foot"><span>김보배 · 김보미 연구자</span><span><a href="https://art1987.kr" target="_blank" rel="noopener">비취에 물들다 · 강진청자 국보 art1987.kr</a></span></div>';
   document.body.appendChild(m);
   const btn=document.getElementById('lx-menu-btn');
   const open=v=>{m.classList.toggle('open',v);document.body.classList.toggle('lx-lock',v);btn.setAttribute('aria-expanded',v);if(v)m.querySelector('.close').focus();else btn.focus()};

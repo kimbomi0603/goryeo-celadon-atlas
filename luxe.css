@@ -115,3 +115,7 @@ html,body{overflow-x:hidden}
 #lx-menu-btn{white-space:nowrap}
 @media (max-width:560px){.lx-right a.en-link{display:none}.lx-right{gap:0}.bar .mark{letter-spacing:.18em!important;font-size:12px!important;white-space:nowrap}#lx-menu-btn{letter-spacing:.12em;gap:8px}}
 @media (max-width:560px){footer .mark{font-size:17px;letter-spacing:.2em}#world #wg{grid-template-columns:1fr 1fr!important;gap:22px 14px}#world .wc img{padding:8px}#world .wc .cap b{font-size:13px}#world .wc .cap span{font-size:11px}#world .wc .pl .ni{font-size:12px}}
+#lx-menu .pages{display:flex;flex-wrap:wrap;gap:12px 40px;margin:34px 0 0;padding-top:22px;border-top:1px solid rgba(201,168,120,.3)}
+#lx-menu .pages a{font:400 20px "Nanum Myeongjo",serif;color:#ebe5d8;text-decoration:none}
+#lx-menu .pages a i{display:block;font:italic 400 13px "Cormorant Garamond",serif;color:#c9a878;letter-spacing:.06em}
+#lx-menu .pages a:hover{color:#c9a878}

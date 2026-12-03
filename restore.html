@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파편에서 그릇으로 — 고려청자 아틀라스</title>
+<meta name="description" content="고려청자 파편의 실측 크기, 새겨진 문양, AI 복원 예시와 도면을 한 화면에서 봅니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700&family=Noto+Sans+KR:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--g:#d6b882;--c:#8fd9c4;--ink:#e9e4d8;--mute:#8d968f;--line:rgba(214,184,130,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#060908;color:var(--ink);font-family:"Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(1200px 600px at 75% -10%,rgba(60,120,100,.20),transparent 60%),radial-gradient(900px 500px at 0% 100%,rgba(214,184,130,.07),transparent 60%);pointer-events:none;z-index:0}
+body:after{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(143,217,196,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(143,217,196,.04) 1px,transparent 1px);background-size:32px 32px;pointer-events:none;z-index:0}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 max(4vw,20px)}
+.mono{font-family:"JetBrains Mono",monospace;letter-spacing:.14em;font-size:11px;color:var(--c)}
+header.bar{position:sticky;top:0;z-index:20;background:rgba(6,9,8,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:62px}
+header.bar a{text-decoration:none}
+.brand{font:400 14px "Cormorant Garamond",serif;letter-spacing:.32em;white-space:nowrap}
+.nav{display:flex;gap:26px;font-size:13px;color:#c9cec6}.nav a:hover{color:var(--g)}
+.hero{padding:90px 0 40px}
+.hero h1{font:400 clamp(34px,5vw,60px)/1.2 "Nanum Myeongjo",serif;margin:16px 0 18px}
+.hero h1 em{display:block;font:italic 400 .55em "Cormorant Garamond",serif;color:var(--g);letter-spacing:.03em;margin-bottom:8px}
+.hero p{max-width:720px;color:#b9bfb8;font-size:16px;line-height:1.9;margin:0}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);margin:44px 0 10px}
+.rail div{padding:14px 12px 0 0;border-top:1px solid var(--line);position:relative}
+.rail div:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--g);box-shadow:0 0 12px var(--g)}
+.rail b{display:block;font:400 15px "Noto Sans KR";margin-top:6px}
+.rail span.d{display:block;font-size:12.5px;color:var(--mute);margin-top:4px;line-height:1.6}
+.idx{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 0}
+.idx a{border:1px solid var(--line);padding:9px 16px;font-size:13px;text-decoration:none;color:#c9cec6}
+.idx a:hover{border-color:var(--g);color:var(--g)}
+.idx a .mono{margin-right:8px}
+.spec{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:70px;scroll-margin-top:70px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:26px}
+.top h2{font:400 clamp(26px,3.2vw,40px)/1.3 "Nanum Myeongjo",serif;margin:10px 0 8px}
+.top .meta{font-size:14px;color:var(--mute)}
+.ids{text-align:right;line-height:2}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pane{position:relative;border:1px solid var(--line);background:rgba(255,255,255,.015);display:flex;flex-direction:column}
+.pane .im{aspect-ratio:3/4;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#0b0f0e}
+.pane .im>img{max-width:100%;max-height:100%;display:block}
+.pane .im.s1>img{width:100%;max-height:none}
+.pane .im.bp{background:linear-gradient(180deg,#0a1714,#071010)}
+.pane .im.zoom{cursor:zoom-in}
+.br{position:absolute;width:22px;height:22px;border:1px solid var(--g);z-index:2}
+.br.a{top:10px;left:10px;border-right:0;border-bottom:0}.br.b{top:10px;right:10px;border-left:0;border-bottom:0}.br.c{bottom:10px;left:10px;border-right:0;border-top:0}.br.d{bottom:10px;right:10px;border-left:0;border-top:0}
+.hd{position:absolute;top:18px;left:42px;right:42px;display:flex;justify-content:space-between;z-index:3;text-shadow:0 0 6px #000}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);box-shadow:0 0 18px var(--c);opacity:.65;animation:scan 5s ease-in-out infinite;z-index:2}
+@keyframes scan{0%,100%{top:22%}50%{top:78%}}
+@media (prefers-reduced-motion:reduce){.scan{animation:none;top:46%}}
+.cap{padding:16px 20px 20px;border-top:1px solid var(--line);font-size:13.5px;color:#b9bfb8;line-height:1.75;flex:1}
+.cap h4{margin:0 0 8px;font:500 15px "Noto Sans KR";color:var(--ink);display:flex;align-items:center;gap:8px}
+.tag{font:400 10px "JetBrains Mono",monospace;letter-spacing:.12em;border:1px solid rgba(214,184,130,.5);color:var(--g);padding:1px 6px}
+.tag.ai{border-color:rgba(143,217,196,.55);color:var(--c)}
+.kv{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(214,184,130,.18);padding:4px 0}
+.kv span:last-child{font-family:"JetBrains Mono",monospace;color:var(--g);white-space:nowrap}
+.cap .src{font-size:12px;color:var(--mute);margin-top:8px}
+.cap .src a{color:var(--mute)}
+svg text{font-family:"JetBrains Mono",monospace}
+.sec{margin-top:38px;display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding-bottom:14px;flex-wrap:wrap}
+.sec h3{margin:0;font:400 26px "Nanum Myeongjo",serif}
+.sec p{margin:0;color:var(--mute);font-size:13px}
+.mot{display:grid;grid-template-columns:1fr 340px;gap:34px;align-items:center;padding:26px 0;border-bottom:1px solid rgba(214,184,130,.14)}
+.mot .band{background:rgba(214,184,130,.035);border:1px solid rgba(214,184,130,.16);padding:22px;position:relative}
+.mot .band img{width:100%;display:block}
+.mot .band .mono{position:absolute;top:-9px;left:16px;background:#060908;padding:0 8px}
+.mi h5{margin:0 0 4px;font:400 23px "Nanum Myeongjo",serif}
+.mi .al{font-size:12.5px;color:var(--mute);margin-bottom:12px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#c9cec6;margin-bottom:14px}
+.chips b{color:var(--g);font-weight:400;font-family:"JetBrains Mono",monospace}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:12px;border:1px solid var(--g);color:var(--g);padding:10px 18px;font-size:13px;letter-spacing:.1em;text-decoration:none;transition:background .3s,color .3s}
+.btn:hover{background:var(--g);color:#060908}
+.btn i{width:26px;height:1px;background:currentColor}
+.btn.s{border-color:rgba(214,184,130,.4);color:#c9cec6}
+.note{margin:26px 0 0;font-size:12.5px;color:var(--mute);line-height:1.8}
+.pending{border:1px dashed var(--line);padding:22px 24px;color:#b9bfb8;font-size:14px;line-height:1.8;margin-top:10px}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);margin-top:90px;padding:40px 0 60px;font-size:12.5px;color:var(--mute);line-height:1.9}
+#lb{position:fixed;inset:0;background:rgba(3,5,4,.94);z-index:50;display:none;align-items:center;justify-content:center;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:92vh}
+#lb.on{display:flex}
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.mot{grid-template-columns:1fr}.rail{grid-template-columns:1fr 1fr;row-gap:18px}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.nav a:not(.keep){display:none}.ids{text-align:left}.brand{font-size:12px;letter-spacing:.2em}}
+</style></head>
+<body>
+<header class="bar"><div class="wrap"><a class="brand" href="index.html">GORYEO CELADON ATLAS</a>
+<nav class="nav"><a href="index.html">아틀라스</a><a class="keep" href="motif.html">문양 도감</a><a href="index.html#sources">총취합 현황</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+ <div class="mono">AI-ASSISTED RESTORATION · SHARD TO VESSEL</div>
+ <h1><em>From a single shard</em>파편에서 그릇으로</h1>
+ <p>가마터와 바다에서 나온 고려청자 조각을 하나씩 살핍니다. 박물관이 잰 실제 크기와 조각에 새겨진 문양을 확인하고, Google Gemini로 그린 복원 예시와 도면을 나란히 놓았습니다. 문양 이름을 누르면 문양 도감으로 넘어가 같은 문양의 다른 유물과 통계, 선 도면까지 볼 수 있습니다.</p>
+ <div class="rail">
+  <div><span class="mono">01 · MEASURE</span><b>파편 실측</b><span class="d">소장처가 잰 크기</span></div>
+  <div><span class="mono">02 · READ</span><b>문양 읽기</b><span class="d">조각에 새겨진 문양을 선으로</span></div>
+  <div><span class="mono">03 · RECONSTRUCT</span><b>완형 복원</b><span class="d">원래 모습 예시</span></div>
+  <div><span class="mono">04 · DRAFT</span><b>실측 도면</b><span class="d">입면과 단면</span></div>
+ </div>
+ <nav class="idx" id="idx"></nav>
+</section>
+<div id="list"></div>
+</main>
+<footer><div class="wrap">
+ 복원 사진·도면·문양 도면은 Google Gemini로 만든 예시이며 실물이 아닙니다. 파편 사진과 크기는 e뮤지엄(국립중앙박물관 등) 공개 자료로, 공공누리 제1유형(출처표시) 조건을 따릅니다. 추정 치수는 실측 바닥지름을 기준으로 도면 비례를 환산한 값이며, 기준이 되는 치수가 없는 유물은 추정하지 않았습니다. 문양 기록 수는 e뮤지엄 고려청자 소장품 이름을 분석한 문양 도감 집계입니다.<br>
+ <a href="index.html">← 고려청자 아틀라스</a> · <a href="motif.html">문양 도감</a> · 김보배 · 김보미 연구자
+</div></footer>
+<div id="lb"><img alt=""></div>
+<script src="motifs.js"></script>
+<script>
+(()=>{
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const M={};(window.MOTIFS||[]).forEach(m=>M[m.s]=m);
+const top=(a)=>a&&a.length?a.slice().sort((x,y)=>y[1]-x[1])[0]:null;
+const short=p=>String(p).replace(/^(전라남도|전라북도|충청남도|충청북도|경상남도|경상북도|경기도|제주도)\s*/,'').replace(/(군|시|부근)$/,'');
+// 파편 데이터: 크기는 e뮤지엄 상세 페이지 실측값
+const S=[
+ {id:'PS0100100102100878700000',no:'고적 8787',k:'8787',name:'청자 상감 음각 모란무늬 매병 조각',form:'매병',era:'고려 12세기',place:'전라남도 강진군',mus:'국립중앙박물관',
+  meas:[['남은 높이','14.7 cm'],['바닥지름','13.1 cm']],
+  desc:'매병의 아랫부분입니다. 몸통의 모란 넝쿨, 허리의 연꽃잎 띠, 굽 위의 번개무늬가 함께 남아 있습니다.',
+  rec:'파편의 모란 넝쿨, 연꽃잎 띠, 번개무늬를 이어 그린 매병입니다.',
+  geo:{top:142,base:762,bx0:159,bx1:447,mx0:78,mx1:527,my:342,cw:618,ref:13.1,surv:14.7},
+  mot:[{f:'m8787-0.png',lab:'몸통',n:'모란 넝쿨무늬',s:'moran',also:['dangcho']},{f:'m8787-1.png',lab:'허리',n:'연꽃잎무늬 (연판문)',s:'yeonkkot'},{f:'m8787-2.png',lab:'굽',n:'번개무늬 (뇌문)',s:'noemun'}]},
+ {id:'PS0100100102100884600000',no:'고적 8846',k:'8846',name:'청자 상감 연꽃잎무늬 매병 조각',form:'매병',era:'고려',place:'전라남도 강진군',mus:'국립중앙박물관',
+  meas:[['남은 높이','12.0 cm'],['남은 너비','12.7 cm']],
+  desc:'매병 아랫부분의 조각입니다. 흑백 상감으로 윤곽을 그은 연꽃잎이 둘러져 있고 굽 위에 번개무늬 띠가 남았습니다.',
+  rec:'연꽃잎 띠와 번개무늬를 살려 어깨와 몸통을 상감 문양으로 채운 매병입니다.',
+  note:'남은 너비는 둘레의 일부라 지름이 아닙니다. 기준 치수가 없어 전체 크기는 추정하지 않았습니다.',
+  mot:[{f:'m8846-0.png',lab:'허리',n:'연꽃잎무늬 (연판문)',s:'yeonkkot'},{f:'m8846-1.png',lab:'굽',n:'번개무늬 (뇌문)',s:'noemun'}]},
+ {id:'PS0100100102101804000000',no:'고적 18040',k:'18040',name:'청자 양각 대나무마디무늬 매병 조각',form:'매병',era:'고려 12세기',place:'전라남도 강진군',mus:'국립중앙박물관',
+  meas:[['남은 높이','19.9 cm'],['바닥지름','11.9 cm']],
+  desc:'매병 몸통 아래쪽과 굽입니다. 세로로 도드라진 대나무 줄기가 촘촘히 둘러져 있습니다.',
+  rec:'몸통 전체를 양각 대나무 줄기로 감싼 매병으로 그렸습니다.',
+  geo:{top:116,base:778,bx0:170,bx1:453,mx0:94,mx1:528,my:356,cw:626,ref:11.9,surv:19.9},
+  mot:[{f:'m18040-0.png',lab:'몸통',n:'대나무마디무늬 (죽절문)',s:'juk'}]},
+ {id:'PS0100100102100265800000',no:'고적 2658',k:'2658',name:'청자 상감 구름과 학무늬 접시 조각',form:'접시',era:'고려',place:'',mus:'국립중앙박물관',
+  meas:[['남은 높이','2.0 cm'],['남은 너비','10.2 cm']],
+  desc:'접시 안바닥 쪽 조각입니다. 동심원 띠 안에 흰 상감 문양이 줄지어 있습니다.',
+  rec:'안바닥 원권 안팎에 구름과 학을 흑백 상감으로 넣은 접시로 그렸습니다.',
+  note:'조각이 작아 접시 전체 지름은 추정하지 않았습니다.',
+  mot:[{f:'m2658-0.png',lab:'안쪽 면',n:'구름과 학 (운학문)',s:'hak',also:['gureum']},{f:'m2658-1.png',lab:'안바닥',n:'원권 띠',s:'seon'}]},
+ {id:'PS0100100102100109900000',no:'고적 1099',k:'1099',name:'청자 음각 구름무늬 삼족향로 조각',form:'삼족향로',era:'고려 12세기',place:'전라남도 강진군',mus:'국립중앙박물관',
+  meas:[['남은 높이','6.7 cm']],
+  desc:'세 발 달린 향로의 둥근 몸통 일부입니다. 음각으로 새긴 구름무늬가 남아 있습니다.',
+  rec:'넓게 벌어진 입, 구름무늬 몸통, 짐승 발 모양 세 다리를 갖춘 향로로 그렸습니다.',
+  note:'기준 치수가 하나뿐이라 전체 크기는 추정하지 않았습니다.',
+  mot:[{f:'m1099-0.png',lab:'몸통',n:'구름무늬 (운문)',s:'gureum'}]},
+];
+const PENDING={no:'전주 29000',name:'청자 철화 풀무늬 매병 조각',mus:'국립전주박물관',meas:'남은 높이 17.5cm · 바닥지름 10.2cm'};
+const r1=v=>Math.round(v*10)/10;
+document.getElementById('idx').innerHTML=S.map((s,i)=>`<a href="#s${s.k}"><span class="mono">${String(i+1).padStart(2,'0')}</span>${E(s.name.replace(' 조각',''))}</a>`).join('');
+const card=(s,i)=>{
+ const g=s.geo;let est='';
+ if(g){const pc=(g.bx1-g.bx0)/g.ref;s.H=r1((g.base-g.top)/pc);s.D=r1((g.mx1-g.mx0)/pc);s.P=Math.round(g.surv/s.H*100);
+  est=`<div class="kv"><span>바닥지름 · 실측</span><span>${g.ref} cm</span></div><div class="kv"><span>전체 높이 · 추정</span><span>≈ ${s.H} cm</span></div><div class="kv"><span>최대 몸통지름 · 추정</span><span>≈ ${s.D} cm</span></div>`}
+ else est=`<div>${E(s.note||'')}</div>`;
+ const mots=s.mot.map((m,j)=>{const d=M[m.s]||{};const t=top(d.tech),p=top(d.place);
+  const also=(m.also||[]).filter(x=>M[x]).map(x=>`<a class="btn s" href="motif.html#${x}">${E(M[x].k)} 보기 <i></i></a>`).join('');
+  return `<div class="mot"><div class="band"><span class="mono">BAND ${String.fromCharCode(65+j)} · ${E(m.lab)}</span><img loading="lazy" src="restore/${m.f}" alt="${E(m.n)} 문양 도면"></div>
+  <div class="mi"><h5>${E(m.n)}</h5><div class="al">${E(d.alias||'')}${d.mean?' — '+E(d.mean):''}</div>
+  <div class="chips">${d.n?`<span>고려청자 기록 <b>${d.n.toLocaleString()}건</b></span>`:''}${t?`<span>가장 많은 기법 <b>${E(t[0])} ${t[1].toLocaleString()}</b></span>`:''}${p?`<span>가장 많이 나온 곳 <b>${E(short(p[0]))} ${p[1].toLocaleString()}</b></span>`:''}</div>
+  <div class="btns">${d.k?`<a class="btn" href="motif.html#${m.s}">${E(d.k)} 문양 자세히 보기 <i></i></a>`:''}${also}</div></div></div>`}).join('');
+ const ovP=g?`data-ov="1"`:'';
+ return `<section class="spec" id="s${s.k}">
+ <div class="top"><div><div class="mono">SPECIMEN ${String(i+1).padStart(2,'0')} / ${String(S.length).padStart(2,'0')}</div><h2>${E(s.name)}</h2>
+ <div class="meta">${E(s.era)}${s.place?' · '+E(s.place)+' 출토':''} · ${E(s.mus)} 소장</div></div>
+ <div class="ids mono">${E(s.no)}<br>SOURCE e뮤지엄 · 공공누리 1유형<br>MODEL GOOGLE GEMINI</div></div>
+ <div class="grid">
+  <div class="pane"><div class="im s1 zoom" data-big="/api/emu_img?id=${s.id}&s=f"><img loading="lazy" src="/api/emu_img?id=${s.id}&s=l" alt="${E(s.name)} 실물 사진"><div class="scan"></div><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i><div class="hd mono"><span>01 SHARD</span><span>MEASURED</span></div></div>
+   <div class="cap"><h4>남아 있는 파편 <span class="tag">실측</span></h4>${s.meas.map(m=>`<div class="kv"><span>${E(m[0])}</span><span>${E(m[1])}</span></div>`).join('')}<div style="margin-top:8px">${E(s.desc)}</div>
+   <div class="src">사진·크기: <a href="https://www.emuseum.go.kr/detail?relicId=${s.id}" target="_blank" rel="noopener">e뮤지엄 ${E(s.mus)}</a></div></div></div>
+  <div class="pane"><div class="im zoom" data-big="restore/r${s.k}.jpg" ${ovP} data-k="${s.k}"><img loading="lazy" src="restore/r${s.k}.jpg" alt="${E(s.name)} 복원 예시"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i><div class="hd mono"><span>03 RECONSTRUCTION</span><span>AI · NOT ORIGINAL</span></div></div>
+   <div class="cap"><h4>완형 복원 예시 <span class="tag ai">AI 생성</span></h4>${E(s.rec)}${g?` 초록 띠는 실제 파편이 남은 높이이며, 전체 높이의 약 ${s.P}%입니다.`:''}</div></div>
+  <div class="pane"><div class="im bp zoom" data-big="restore/bp${s.k}.png" ${ovP} data-k="${s.k}" data-bp="1"><img loading="lazy" src="restore/bp${s.k}.png" alt="${E(s.name)} 도면 예시"><i class="br a"></i><i class="br b"></i><i class="br c"></i><i class="br d"></i><div class="hd mono"><span>04 ELEVATION · SECTION</span><span>${g?'EST. SCALE':'NOT TO SCALE'}</span></div></div>
+   <div class="cap"><h4>실측 도면 예시 <span class="tag">${g?'추정 치수':'비례 미상'}</span></h4>${est}</div></div>
+ </div>
+ <div class="sec"><span class="mono">02 · MOTIF READING</span><h3>이 파편에 새겨진 문양</h3><p>문양 이름을 누르면 문양 도감에서 같은 문양의 유물·통계·선 도면을 볼 수 있습니다.</p></div>
+ ${mots}
+ </section>`};
+document.getElementById('list').innerHTML=S.map(card).join('')+
+ `<section class="spec"><div class="mono">NEXT SPECIMEN</div><div class="pending"><b>${E(PENDING.name)}</b> (${E(PENDING.mus)} ${E(PENDING.no)}, ${E(PENDING.meas)}) — 복원 예시를 준비하고 있습니다.</div></section>`;
+// 치수선·남은 부분 표시
+const BY={};S.forEach(s=>BY[s.k]=s);
+const draw=box=>{const s=BY[box.dataset.k],g=s.geo,img=box.querySelector('img');if(!g||!img.naturalWidth)return;
+ box.querySelector('svg')?.remove();
+ const r=img.getBoundingClientRect(),b=box.getBoundingClientRect();
+ const bp=!!box.dataset.bp, W=bp?g.cw:img.naturalWidth, sc=r.width/(bp?g.cw:img.naturalWidth);
+ const X=x=>r.left-b.left+x*sc, Y=y=>r.top-b.top+y*sc;
+ const pc=(g.bx1-g.bx0)/g.ref, ys=g.base-g.surv*pc;
+ let h='';
+ if(bp){h=`<rect x="${X(g.mx0-20)}" y="${Y(ys)}" width="${X(g.mx1+20)-X(g.mx0-20)}" height="${Y(g.base)-Y(ys)}" fill="rgba(143,217,196,.10)"/>
+ <line x1="${X(g.mx0-25)}" x2="${X(g.mx1+25)}" y1="${Y(ys)}" y2="${Y(ys)}" stroke="#8fd9c4" stroke-dasharray="3 3"/>
+ <g stroke="#d6b882" stroke-width=".9"><line x1="${X(g.bx0)}" x2="${X(g.bx1)}" y1="${Y(g.base+38)}" y2="${Y(g.base+38)}"/><line x1="${X(g.bx0)}" x2="${X(g.bx0)}" y1="${Y(g.base+8)}" y2="${Y(g.base+46)}"/><line x1="${X(g.bx1)}" x2="${X(g.bx1)}" y1="${Y(g.base+8)}" y2="${Y(g.base+46)}"/>
+ <line x1="${X(g.mx0-40)}" x2="${X(g.mx0-40)}" y1="${Y(g.top)}" y2="${Y(g.base)}"/><line x1="${X(g.mx0-50)}" x2="${X((g.bx0+g.bx1)/2)}" y1="${Y(g.top)}" y2="${Y(g.top)}" stroke-dasharray="2 3"/><line x1="${X(g.mx0-50)}" x2="${X(g.bx0)}" y1="${Y(g.base)}" y2="${Y(g.base)}" stroke-dasharray="2 3"/>
+ <line x1="${X(g.mx0)}" x2="${X(g.mx1)}" y1="${Y(g.my)}" y2="${Y(g.my)}" stroke-dasharray="5 3"/></g>
+ <g fill="#d6b882" font-size="10.5" style="paint-order:stroke;stroke:#08130f;stroke-width:4px"><text x="${X((g.bx0+g.bx1)/2)}" y="${Y(g.base+62)}" text-anchor="middle">Ø ${g.ref}</text>
+ <text x="${X(g.mx0-48)}" y="${Y((g.top+g.base)/2)}" text-anchor="middle" transform="rotate(-90 ${X(g.mx0-48)} ${Y((g.top+g.base)/2)})">H ≈ ${s.H}</text>
+ <text x="${X((g.mx0+g.mx1)/2)}" y="${Y(g.my)-7}" text-anchor="middle">Ø ≈ ${s.D}</text>
+ <text x="${X(g.mx1+20)}" y="${Y(ys)-7}" text-anchor="end" fill="#8fd9c4">SHARD ${g.surv}</text></g>`}
+ else{h=`<defs><linearGradient id="gg${s.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd9c4" stop-opacity="0"/><stop offset=".1" stop-color="#8fd9c4" stop-opacity=".16"/><stop offset="1" stop-color="#8fd9c4" stop-opacity=".16"/></linearGradient></defs>
+ <rect x="${X(40)}" y="${Y(ys)}" width="${X(W-40)-X(40)}" height="${Y(g.base)-Y(ys)}" fill="url(#gg${s.k})"/>
+ <line x1="${X(30)}" x2="${X(W-30)}" y1="${Y(ys)}" y2="${Y(ys)}" stroke="#8fd9c4" stroke-dasharray="3 3"/>
+ <text x="${X(W-36)}" y="${Y(ys)-7}" text-anchor="end" fill="#8fd9c4" font-size="10.5" style="paint-order:stroke;stroke:#0b0f0e;stroke-width:3px">SURVIVING SHARD · ${g.surv} cm</text>`}
+ box.insertAdjacentHTML('beforeend',`<svg style="position:absolute;inset:0;z-index:1;pointer-events:none" width="${b.width}" height="${b.height}">${h}</svg>`)};
+const boxes=[...document.querySelectorAll('[data-ov]')];
+boxes.forEach(b=>{const i=b.querySelector('img');i.complete?draw(b):i.addEventListener('load',()=>draw(b))});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>boxes.forEach(draw),150)});
+// 확대
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.addEventListener('click',e=>{const z=e.target.closest('.zoom');if(z){li.src=z.dataset.big;lb.classList.add('on')}});
+lb.onclick=()=>{lb.classList.remove('on');li.src=''};
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.click()});
+})();
+</script>
+</body></html>

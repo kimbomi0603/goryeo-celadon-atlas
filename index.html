@@ -374,6 +374,16 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <div class="list" id="al"></div>
 </div></section>
 
+<section id="about" style="background:var(--card)"><div class="wrap">
+<p class="kick">Who we are</p>
+<h2>만들고 운영하는 사람들</h2>
+<p class="lead">고려청자 아틀라스는 고려청자의 역사와 유래, 가마터와 출토지, 문헌, 국내외 소장품과 사진을 공공데이터와 박물관 공개 API로 한데 모아 정리해 보여 주는 곳입니다. 김보배와 김보미가 함께 만들고 운영하며, 이 자료를 바탕으로 공공데이터를 활용한 청자 연구 논문을 준비하고 있습니다.</p>
+<div class="list">
+<div class="li"><b>김보배 · 김보미</b><div>자료 수집과 분류, 데이터 구축, 사이트 제작·운영</div><span>문의 <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></span></div>
+<div class="li"><b>비취에 물들다 · 강진청자 국보(國寶)</b><div>고려청자의 본향 강진 청자촌에서 1987년부터 2대째 청자를 빚는 공방입니다. 상감 매병 같은 작품부터 생활식기, 다기, 답례품과 귀빈 선물까지 직접 만듭니다.</div><span><a href="https://art1987.kr" target="_blank" rel="noopener">art1987.kr 바로가기</a></span></div>
+</div>
+</div></section>
+
 <section id="data"><div class="wrap">
 <p class="kick">Data &amp; citation</p>
 <h2>데이터 공개와 인용</h2>
@@ -387,7 +397,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <footer><div class="wrap"><div class="mark">GORYEO CELADON ATLAS</div><div class="rule"></div>
 <p>유물 사진과 지정 정보: 국가유산청 국가유산포털(공공누리). 지도: Esri World Light Gray (© Esri, © OpenStreetMap contributors). 해설 근거: 한국민족문화대백과사전, 국가유산청 보도자료, 각 기관 발굴조사 보고서와 학술 논문. 2026년 12월 2일 기준.</p>
-<p style="margin-top:14px">운영 비취에 물들다 · 대표 김보배 · 문의 <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></p></div></footer>
+<p style="margin-top:14px">만들고 운영하는 사람 김보배 · 김보미 · <a href="https://art1987.kr" target="_blank" rel="noopener">비취에 물들다 · 강진청자 국보</a> · 문의 <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></p></div></footer>
 
 <script src="data.js"></script>
 <script src="overseas.js"></script>
@@ -519,7 +529,8 @@ let wl=20;const wq=document.getElementById('wq'),wlb=document.getElementById('wl
 const drawWL=()=>{const s=wq.value.trim(),r=OV.items.filter(o=>!s||(o.n+o.h+o.c).includes(s));wlb.innerHTML=r.slice(0,wl).map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener">${esc(o.n)}<span>${esc(o.h)} · ${esc(o.c)}</span></a>`).join('')||'<p>맞는 항목이 없습니다.</p>';wm.style.display=r.length>wl?'block':'none'};
 wq.addEventListener('input',()=>{wl=20;drawWL()});wm.onclick=()=>{wl+=20;drawWL()};drawWL();
 (async()=>{const box=document.getElementById('live'),out=[];
-try{const r=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&geoLocation=Korea&q=celadon').then(r=>r.json());for(const id of (r.objectIDs||[]).slice(0,12)){try{const o=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+id).then(r=>r.json());if(o.primaryImageSmall&&/Goryeo|Koryo/i.test(o.period+o.title+o.culture))out.push({t:o.title,d:o.objectDate,m:'The Met',img:o.primaryImageSmall,u:o.objectURL})}catch(e){}}}catch(e){}
+try{const r=await fetch('https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&geoLocation=Korea&q=celadon&limit=12').then(r=>r.json());for(const id of (r.objectIDs||[]).slice(0,12)){try{const o=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+id).then(r=>r.json());if(o.primaryImageSmall&&/Goryeo|Koryo/i.test(o.period+o.title+o.culture))out.push({t:o.title,d:o.objectDate,m:'The Met',img:o.primaryImageSmall,u:o.objectURL})}catch(e){}}}catch(e){}
+try{const r=await fetch('https://api.artic.edu/api/v1/artworks/search?q=celadon%20Goryeo&limit=40&fields=id,title,date_display,image_id,place_of_origin').then(r=>r.json());(r.data||[]).filter(o=>o.image_id&&/Korea/.test(o.place_of_origin||'')&&/Goryeo/.test(o.date_display||'')).slice(0,10).forEach(o=>out.push({t:o.title,d:o.date_display,m:'Art Institute of Chicago',img:'https://www.artic.edu/iiif/2/'+o.image_id+'/full/400,/0/default.jpg',u:'https://www.artic.edu/artworks/'+o.id}))}catch(e){}
 try{const r=await fetch('https://openaccess-api.clevelandart.org/api/artworks/?q=Goryeo%20celadon&has_image=1&limit=12').then(r=>r.json());(r.data||[]).forEach(o=>{if(o.images?.web?.url)out.push({t:o.title,d:o.creation_date,m:'Cleveland Museum of Art',img:o.images.web.url,u:o.url})})}catch(e){}
 try{const r=await fetch('https://api.vam.ac.uk/v2/objects/search?q=celadon&q_place_name=Korea&images_exist=1&page_size=40').then(r=>r.json());(r.records||[]).filter(o=>{const y=+((o._primaryDate||'').match(/\d{3,4}/)||[0])[0];return y>=900&&y<1392&&o._images&&o._images._primary_thumbnail}).slice(0,8).forEach(o=>out.push({t:o._primaryTitle||o.objectType,d:o._primaryDate,m:'Victoria and Albert Museum',img:o._images._primary_thumbnail.replace('!100,100','!400,400'),u:'https://collections.vam.ac.uk/item/'+o.systemNumber+'/'}))}catch(e){}
 try{const r=await fetch('https://search.artsmia.org/Goryeo%20celadon?size=12').then(r=>r.json());(r.hits?.hits||[]).map(h=>h._source).filter(o=>o.image=='valid'&&/1[0-4]th|Goryeo|Kory/i.test((o.dated||'')+(o.style||''))&&!/15th|16th|17th|18th|19th|20th/.test(o.dated||'')).slice(0,8).forEach(o=>out.push({t:o.title,d:o.dated,m:'Minneapolis Institute of Art',img:'https://1.api.artsmia.org/'+o.id+'.jpg',u:'https://collections.artsmia.org/art/'+o.id}))}catch(e){}

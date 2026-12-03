@@ -144,6 +144,8 @@ const openSearch=()=>{
     $$('button.ex-r',res).forEach(b=>b.onclick=()=>store[+b.dataset.g].go());
   },140)};
 };
+/* 문헌·서적 메뉴 */
+(function(){const nv=document.querySelector('nav.m');if(!nv||nv.querySelector('a[href="books.html"]'))return;const a=document.createElement('a');a.href='books.html';a.textContent='문헌·서적';const ref=nv.querySelector('a[href="motif.html"]');if(ref)ref.after(a);else nv.appendChild(a);})();
 const right=$('#bar .lx-right')||$('#bar');
 if(right){const b=document.createElement('button');b.type='button';b.className='ex-sbtn';b.setAttribute('aria-label','통합 검색 열기');b.innerHTML='<span aria-hidden="true">⌕</span> 검색';b.onclick=openSearch;right.insertBefore(b,right.firstChild)}
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'')&&!ov.classList.contains('open')){e.preventDefault();openSearch()}});

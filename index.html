@@ -148,10 +148,32 @@ footer{padding:90px max(7vw,20px) 60px;background:var(--deep);color:#a3ab9f;font
 footer .mark{font-size:30px;color:#ebe5d8;display:block;margin-bottom:22px;letter-spacing:.34em}
 footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);margin:0 0 26px;max-width:420px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
-</style></head><body>
+</style><style>
+#motif .mc{display:grid;gap:0;border-top:1px solid var(--ink)}
+#motif .mc button{all:unset;cursor:pointer;display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;padding:14px 6px;border-bottom:1px solid var(--line);transition:background .3s}
+#motif .mc button:hover,#motif .mc button[aria-pressed=true]{background:var(--celT)}
+#motif .mc .nmz{font:400 17px "Nanum Myeongjo",serif}
+#motif .mc .bw{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;gap:10px;align-items:center;font-size:12.5px;color:var(--sub)}
+#motif .mc .bw .t{height:6px;background:var(--line)}#motif .mc .bw .t i{display:block;height:100%}
+#motif .mc .d i{background:var(--cel)}#motif .mc .o i{background:var(--gold)}
+#motif .mc .hd{cursor:default;font-size:12px;color:var(--sub);letter-spacing:.12em}#motif .mc .hd:hover{background:none}
+#motif .lg{display:flex;gap:18px;font-size:12.5px;color:var(--sub);margin:0 0 12px}#motif .lg i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+#motif .pane{margin-top:44px;border:1px solid var(--line);background:var(--card);padding:clamp(20px,3vw,36px)}
+#motif .pane h3{font:400 26px "Nanum Myeongjo",serif;margin:0 0 8px}
+#motif .pane .ds{color:var(--sub);max-width:62ch;margin:0 0 18px}
+#motif .ol{columns:2 280px;column-gap:34px;margin-top:26px}
+#motif .ol a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:14px;break-inside:avoid}
+#motif .ol a span{color:var(--sub);font-size:12px}
+#motif .tt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,70px);margin-top:70px}
+#motif table{width:100%;border-collapse:collapse;font-size:14px}#motif th,#motif td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}#motif th{font-weight:500;color:var(--sub);font-size:12.5px}#motif td.n{text-align:right;font-variant-numeric:tabular-nums}
+#motif .notes{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+#motif .notes div{background:var(--bg);padding:22px}#motif .notes b{display:block;font:400 30px "Cormorant Garamond",serif;color:var(--cel);margin-bottom:6px}
+@media(max-width:760px){#motif .mc button{grid-template-columns:minmax(0,1fr);gap:6px}#motif .tt{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a></nav></header>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -199,6 +221,19 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <div class="grid" id="grid"></div><button class="more" id="more" type="button">더 보기</button>
 <div class="split" style="margin-top:70px"><div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 10px">국보 25점의 소장처</h3><div class="rows" id="hold"></div></div>
 <div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 10px">보물 청자의 소장처</h3><div class="rows" id="hold2"></div></div></div>
+</div></section>
+
+<section id="motif"><div class="wrap">
+<p class="kick">Motifs</p>
+<h2>고려청자 문양 — 무엇을 새기고 그렸나</h2>
+<p class="lead">국가유산청이 지정한 청자 국보·보물 88건(해제 제외)과 국외소재문화유산재단 아카이브에 공개된 국외 소장 청자 305점의 이름에서 문양·기법·기형 낱말을 세었습니다. 한 점에 문양이 여럿이면 각각 셉니다. 두 기관은 같은 것을 다르게 적어(주전자↔주자, 항아리↔호, ○○모양↔○○형, 양류↔유로) 같은 뜻으로 묶었습니다. 문양 줄을 누르면 해당 유물이 나옵니다.</p>
+<div class="lg"><span><i style="background:var(--cel)"></i>국내 국보·보물 88건 중 비율</span><span><i style="background:var(--gold)"></i>국외 소장 305점 중 비율</span></div>
+<div class="mc" id="mc"></div>
+<div class="pane" id="mp"></div>
+<div class="notes" id="mn"></div>
+<div class="tt"><div><h3 class="sub">기법</h3><table id="mt1"></table></div><div><h3 class="sub">기형</h3><table id="mt2"></table></div></div>
+<p class="mt" style="margin-top:26px">문양의 뜻은 도자사에서 일반적으로 쓰는 해석입니다. 집계 기준일 2026년 12월 2일(국가유산청 API 수집일) · 이름에 적힌 낱말만 세었으므로 이름에 문양이 빠진 유물은 집계되지 않습니다.</p>
+<p style="margin-top:18px"><a class="cta2" href="motif_items.csv" download>유물별 문양·기법·기형 목록 내려받기(CSV)</a> <a class="cta2" href="motif_counts.csv" download>문양 집계표 내려받기(CSV)</a></p>
 </div></section>
 
 <section id="emu"><div class="wrap">
@@ -543,5 +578,34 @@ tabs.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)go(b
 const sec=document.getElementById('live-data');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!loaded){loaded=true;io.disconnect();go('kh')}},{rootMargin:'300px'});io.observe(sec)}else go('kh');
 }
+</script>
+<script>
+(()=>{const MO=[
+['국화','국화|국모란|국당초|국절지|국문'],['모란','모란'],['당초(덩굴)','당초'],['연꽃(연화·연판·연지)','연화|연판|연지|연당|연로|연매|연국'],['학·운학','운학|학문|학'],['버드나무·물가 풍경','양류|유로|류학|버드나무|포류|수금|갈대'],['앵무','앵무'],['용·봉황','룡|용문|용봉|봉황|운봉'],['대나무·매화','매죽|죽문|죽절|죽순|매화|연매|유로죽'],['초화·화문(꽃·풀 일반)','초화|초충|(?<![국연퇴철])화문|화훼|(?<![국연퇴철])화절지|보상화|(?<![국연퇴철])화당초']];
+const TE=[['상감','상감'],['음각','음각'],['양각','양각'],['퇴화','퇴화'],['철화','철화'],['인화','인화'],['동화(진사)','동화|동채|진사'],['투각','투각']];
+const FO=[['매병','매병'],['병(매병·정병 포함)','병'],['주자·주전자','주자|주전자'],['완·대접·발','완|대접|발'],['잔·잔탁','잔'],['접시','접시'],['합','합'],['향로','향로'],['연적·필기구(벼루·필통·붓꽂이)','연적|벼루|필통|필가|붓'],['항아리(호)','항아리|호'],['상형(동물·식물·꽃 모양)','모양|(?<![통방정각팔원])형(?:주자|주전자|연적|향로|병|합|뚜껑|잔|접시|발|베개|완|화분)|(?<![통방정각팔원])형뚜껑']];
+
+const DESC={'국화':'장수와 은일(隱逸)을 뜻하는 작은 꽃. 상감청자에서 가장 흔하게 반복되는 무늬로, 잔·합·접시 같은 작은 그릇에 많습니다.','모란':'부귀를 뜻하는 꽃. 매병·주전자 같은 큰 그릇 몸통에 크게 넣거나 국화·당초와 함께 씁니다.','당초(덩굴)':'끊이지 않고 뻗는 덩굴. 연화당초·국화당초처럼 다른 꽃과 묶여 이어짐과 번성을 나타냅니다.','연꽃(연화·연판·연지)':'불교의 청정을 뜻하는 꽃. 꽃잎을 겹겹이 두른 연판문, 연못 풍경인 연지문으로도 나타납니다.','학·운학':'구름 사이를 나는 학. 장수와 고고함을 뜻하며, 상감청자 매병의 대표 도상입니다.','버드나무·물가 풍경':'버드나무·갈대·물새가 있는 물가(포류수금·유로수금). 고려청자의 회화적 풍경 문양입니다.','앵무':'고려 초기 음각·양각 청자에 많은 앵무 무늬. 두 마리가 마주 도는 쌍앵무가 흔합니다.','용·봉황':'왕실과 권위의 상징. 어룡·귀룡처럼 그릇 자체를 용 모양으로 빚은 상형청자도 함께 셉니다.','대나무·매화':'절개와 맑음을 뜻하는 매화·대나무. 매죽학처럼 학·버드나무와 함께 그려집니다.','초화·화문(꽃·풀 일반)':'특정 꽃으로 정하지 않은 들꽃·풀·화훼 무늬. 철화청자와 국외 소장 생활 그릇에 많습니다.'};
+const nz=s=>s.replace(/\s/g,''),es=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const D=(window.HERITAGE||[]).filter(h=>(h.k=='국보'||h.k=='보물')&&!h.x),O=(window.OVERSEAS&&window.OVERSEAS.items)||[];
+const cnt=L=>L.map(([n,p])=>{const r=new RegExp(p);const a=D.filter(o=>r.test(nz(o.n))),b=O.filter(o=>r.test(nz(o.n)));return{n,a,b,pa:Math.round(100*a.length/D.length),pb:Math.round(100*b.length/O.length)}});
+const M=cnt(MO),T=cnt(TE),F=cnt(FO);const mx=Math.max(...M.flatMap(m=>[m.pa,m.pb]));
+const mc=document.getElementById('mc'),mp=document.getElementById('mp');
+mc.innerHTML='<div class="hd" style="display:grid;grid-template-columns:11em 1fr 1fr;gap:18px;padding:10px 6px;font-size:12px;color:var(--sub);letter-spacing:.12em"><span>문양</span><span>국내 국보·보물</span><span>국외 소장</span></div>'+M.map((m,i)=>`<button type="button" data-i="${i}" aria-pressed="false"><span class="nmz">${es(m.n)}</span><span class="bw d"><span class="t"><i style="width:${m.pa/mx*100}%"></i></span><span>${m.a.length}건 · ${m.pa}%</span></span><span class="bw o"><span class="t"><i style="width:${m.pb/mx*100}%"></i></span><span>${m.b.length}점 · ${m.pb}%</span></span></button>`).join('');
+const show=i=>{const m=M[i];mc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+mp.innerHTML=`<p class="kick" style="margin:0 0 4px">Motif</p><h3>${es(m.n)}</h3><p class="ds">${es(DESC[m.n]||'')}</p><p class="mt" style="margin:0 0 14px">국내 국보·보물 ${m.a.length}건 · 국외 소장 ${m.b.length}점</p>`+
+(m.a.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${m.a.map(o=>`<a class="it" href="${es(o.u)}" target="_blank" rel="noopener"><div class="ph">${o.img?`<img loading="lazy" src="${es(o.img)}" alt="${es(o.n)}" onerror="this.outerHTML='<span class=no>사진 없음</span>'">`:'<span class="no">사진 없음</span>'}</div><div class="tx"><div class="g">${es(o.k)}</div><div class="nm" style="font-size:14.5px">${es(o.n)}</div><div class="mt">${es(o.h)}</div></div></a>`).join('')}</div>`:'')+
+(m.b.length?`<h4 class="sub" style="margin:34px 0 0;font-size:19px">국외 소장 ${m.b.length}점</h4><div class="ol">${m.b.map(o=>`<a href="${es(o.u)}" target="_blank" rel="noopener">${es(o.n)}<span>${es(o.h)} · ${es(o.c)}</span></a>`).join('')}</div>`:'')};
+mc.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);mp.scrollIntoView({behavior:'smooth',block:'start'})}});show(0);
+const tb=(id,L,lab)=>{document.getElementById(id).innerHTML=`<tr><th>${lab}</th><th style="text-align:right">국내 88건</th><th style="text-align:right">국외 305점</th></tr>`+L.map(m=>`<tr><td>${es(m.n)}</td><td class="n">${m.a.length} (${m.pa}%)</td><td class="n">${m.b.length} (${m.pb}%)</td></tr>`).join('')};
+tb('mt1',T,'기법');tb('mt2',F,'기형');
+const g=n=>[...M,...T,...F].find(m=>m.n.startsWith(n));
+document.getElementById('mn').innerHTML=[
+[`${g('상감').pa}%`,`국내 지정 청자의 ${g('상감').pa}%, 국외 소장 청자의 ${g('상감').pb}%가 상감입니다. 어느 쪽에서든 가장 많은 기법입니다.`],
+[`${g('국화').pb}%`,`국외 소장 청자에서 가장 많은 문양은 국화(${g('국화').b.length}점)입니다. 국내 지정에서는 연꽃(${g('연꽃').a.length}건)이 가장 많습니다.`],
+[`${g('완').pb}%`,`국외 소장품의 ${g('완').pb}%가 완·대접·발, ${g('합').pb}%가 합입니다. 국내 지정은 매병(${g('매병').pa}%)·주전자(${g('주자').pa}%)·상형(${g('상형').pa}%)이 중심입니다.`],
+[`${g('상형').a.length}건`,`동물·식물 모양으로 빚은 상형청자가 국내 지정의 ${g('상형').pa}%입니다. 국외 소장품에서는 ${g('상형').pb}%입니다.`]
+].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
+})();
 </script>
 </body></html>

@@ -20,8 +20,9 @@ module.exports = async (req, res) => {
       for (const m of block.matchAll(/<item key="([^"]+)" value="([^"]*)"\/>/g)) o[m[1]] = m[2].replace(/&amp;/g, '&');
       items.push({
         id: o.id, name: o.nameKr || o.name || '', museum: o.museumName2 || '',
-        thumb: (o.imgThumUriM || '').replace('http://', 'https://'),
-        img: (o.imgUri || '').replace('http://', 'https://')
+        // 사진 주소에 인증키가 들어 있으므로 그대로 내보내지 않고 /api/emu_img 로 돌려 준다
+        thumb: o.imgThumUriM ? '/api/emu_img?id=' + o.id + '&s=m' : '',
+        img: o.imgUri ? '/api/emu_img?id=' + o.id + '&s=f' : ''
       });
     }
     if (!items.length && !total) { res.status(502).json({ error: 'upstream', detail: x.slice(0, 200) }); return; }

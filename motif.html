@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고려청자 문양 도감 · 고려청자 아틀라스</title>
+<meta name="description" content="고려청자 문양 19종을 사진·확대·선 도면·통계·다른 공예품·민화까지 한눈에 보는 문양 도감">
+<meta property="og:title" content="고려청자 문양 도감">
+<meta property="og:description" content="문양 하나를 깊이 보는 공공데이터 도감">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0b100e);--card:light-dark(#fdfcf8,#111815);--ink:light-dark(#0e1311,#ebe7dd);--sub:light-dark(#6c706a,#a3a99f);--line:light-dark(#e3ddd0,#27302b);--cel:light-dark(#5f8e7b,#93c2ad);--gold:light-dark(#a8865a,#c9a878);--celT:light-dark(#eef2ec,#16201b)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 "Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+header.bar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:13px max(4vw,18px);background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(14px)}
+.mark{font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:.32em;text-decoration:none;white-space:nowrap}
+header nav{display:flex;gap:20px;font-size:13px;letter-spacing:.08em}header nav a{text-decoration:none;opacity:.8}header nav a:hover{opacity:1;color:var(--cel)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+.kick{font:italic 400 17px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold);margin:0 0 14px}
+h1{font:400 clamp(34px,5vw,58px)/1.2 "Nanum Myeongjo",serif;margin:0 0 18px;text-wrap:balance}
+h2{font:400 clamp(24px,3vw,32px)/1.3 "Nanum Myeongjo",serif;margin:0 0 10px}
+h3{font:400 20px/1.4 "Nanum Myeongjo",serif;margin:0 0 12px}
+.lead{color:var(--sub);max-width:44em;margin:0}
+.top{padding:70px 0 30px}
+.fam{margin-top:34px}.fam>b{display:block;font:400 13px "Noto Sans KR";letter-spacing:.16em;color:var(--gold);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--card);padding:9px 15px;text-decoration:none;font-size:14.5px;cursor:pointer;display:inline-flex;gap:9px;align-items:baseline;transition:border-color .2s,background .2s}
+.chip small{color:var(--sub);font-size:12px;font-variant-numeric:tabular-nums}.chip:hover,.chip.on{border-color:var(--cel);background:var(--celT)}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#d{padding:40px 0 90px}
+.hd{border-top:1px solid var(--ink);padding-top:34px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.hd .mean{font:400 17px "Nanum Myeongjo",serif;color:var(--cel);margin:0 0 14px}
+.nums{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);background:var(--card)}
+.nums div{padding:18px 20px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}.nums div:nth-child(2n){border-right:0}.nums div:nth-last-child(-n+2){border-bottom:0}
+.nums b{display:block;font:400 30px/1.1 "Cormorant Garamond",serif;color:var(--cel);font-variant-numeric:tabular-nums}.nums span{font-size:13px;color:var(--sub)}
+.blk{margin-top:64px}.blk>p.s{color:var(--sub);margin:0 0 20px;max-width:46em;font-size:15px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.pc{border:1px solid var(--line);background:var(--card);padding:0;text-align:left;cursor:zoom-in;display:block}
+.pc .ph{aspect-ratio:1;background:#1a211e;display:flex;align-items:center;justify-content:center;overflow:hidden}.pc img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.pc:hover img{transform:scale(1.05)}
+.pc .tx{padding:10px 12px 12px;font-size:13px;line-height:1.5}.pc .tx span{display:block;color:var(--sub);font-size:12px;margin-top:3px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:34px 46px}
+.bars .r{display:grid;grid-template-columns:8.5em 1fr 4.2em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.bars .t{height:8px;background:var(--line)}.bars .t i{display:block;height:100%;background:var(--cel)}.bars .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th{font-weight:500;font-size:12.5px;color:var(--sub);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ink)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{white-space:nowrap}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ex a,.ex button{display:inline;background:none;border:0;padding:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;cursor:pointer;font-size:13.5px;text-align:left}.ex a:hover,.ex button:hover{color:var(--cel)}
+.note{color:var(--sub);font-size:13.5px;margin-top:14px;max-width:52em}
+.tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.empty{color:var(--sub);font-size:14.5px}
+footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--sub);font-size:13px}
+/* viewer */
+#vw{position:fixed;inset:0;z-index:100;background:#0b0f0d;color:#e9e5db;display:none;grid-template-rows:auto 1fr auto}#vw.on{display:grid}
+#vw .tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #26302b;font-size:13.5px}
+#vw .tb button{border:1px solid #3a4640;background:#141b18;color:#e9e5db;padding:7px 12px;cursor:pointer;min-height:36px}#vw .tb button:hover{border-color:#93c2ad}#vw .tb button.on{background:#93c2ad;color:#0b0f0d;border-color:#93c2ad}#vw .tb button:disabled{opacity:.4;cursor:not-allowed}
+#vw .tb label{display:inline-flex;align-items:center;gap:6px;color:#a3a99f}#vw .tb input[type=range]{width:110px;accent-color:#93c2ad}
+#vw .sp{flex:1}#vst{position:relative;overflow:hidden;touch-action:none;cursor:grab}#vst.drag{cursor:grabbing}#vc{position:absolute;inset:0;width:100%;height:100%}
+#vmsg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#a3a99f;font-size:14px;pointer-events:none}
+#vcap{padding:12px 16px;border-top:1px solid #26302b;font-size:13.5px;line-height:1.65;max-height:30vh;overflow:auto}#vcap b{font:400 17px "Nanum Myeongjo",serif}#vcap .m{color:#a3a99f}#vcap a{color:#93c2ad}
+@media(max-width:760px){.hd,.g2{grid-template-columns:1fr}.bars .r{grid-template-columns:7em 1fr 3.6em}header nav{gap:14px;font-size:12.5px}.mark{letter-spacing:.2em;font-size:15px}#vw .tb .sk label span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="bar"><a class="mark" href="index.html">GORYEO CELADON ATLAS</a><nav><a href="#list">문양 목록</a><a href="index.html#motif">아틀라스</a></nav></header>
+<div class="wrap top" id="list">
+<p class="kick">Motif Index</p>
+<h1>고려청자 문양 도감</h1>
+<p class="lead">국내 박물관의 고려 청자 99,432건(e뮤지엄, 2026년 12월 3일 수집)에서 이름에 적힌 문양을 19종으로 나누었습니다. 문양 하나를 고르면 사진과 확대, 선 도면, 기법·기형·출토지 통계, 비슷한 문양, 다른 공예품과 민화에 쓰인 기록까지 한 화면에 펼칩니다.</p>
+<div id="idx"></div>
+</div>
+<div class="wrap" id="d"></div>
+<footer><div class="wrap">자료: 국립중앙박물관 e뮤지엄 소장품 API, 국가유산청 국가유산 검색 API(공공누리). 문양은 소장품 이름의 낱말로 분류했으므로 이름에 문양이 빠진 유물은 들어 있지 않습니다. 문양의 뜻은 미술사에서 일반적으로 쓰는 해석입니다. · 만들고 운영하는 사람 김보배 · 김보미 · <a href="https://art1987.kr" target="_blank" rel="noopener">비취에 물들다</a> · 문의 <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></div></footer>
+
+<div id="vw" role="dialog" aria-modal="true" aria-label="사진 확대 보기">
+<div class="tb">
+<button id="vzo" aria-label="축소">－</button><button id="vzi" aria-label="확대">＋</button><button id="vfit">맞춤</button>
+<button id="vph" class="on">사진</button><button id="vsk">선 도면</button>
+<span class="sk" id="vsl" hidden><label><span>선 진하기</span><input type="range" id="vs1" min="5" max="60" value="26"></label> <label><span>세밀함</span><input type="range" id="vs2" min="1" max="6" value="2"></label> <button id="vdl">도면 저장</button></span>
+<span id="vnav" hidden><button id="vpv" aria-label="이전 사진">‹</button> <span id="vno"></span> <button id="vnx" aria-label="다음 사진">›</button></span>
+<span class="sp"></span><button id="vx">닫기</button>
+</div>
+<div id="vst"><canvas id="vc"></canvas><div id="vmsg"></div></div>
+<div id="vcap"></div>
+</div>
+<script src="motifs.js"></script>
+<script src="motif_app.js"></script>
+</body></html>

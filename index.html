@@ -351,6 +351,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <button class="chip" type="button" data-t="craft" aria-pressed="false">사기장·옹기장 전승 작품</button>
 <button class="chip" type="button" data-t="ev" aria-pressed="false">이달의 국가유산 행사</button>
 <button class="chip" type="button" data-t="jn" aria-pressed="false">강진 고려청자박물관</button>
+<button class="chip" type="button" data-t="nl" aria-pressed="false">국립중앙도서관 문헌</button>
 </div>
 <div class="tools" id="ldTools"></div>
 <p class="mt" id="ldCnt" style="color:var(--sub);font-size:13px;margin:0 0 12px"></p>
@@ -479,7 +480,7 @@ const NW=[
 document.getElementById('nl').innerHTML=NW.map(n=>`<div class="li"><b><a href="${n[4]}" target="_blank" rel="noopener">${esc(n[2])}</a></b><div>${esc(n[5])}</div><span>${esc(n[0])} · ${esc(n[1])} · ${esc(n[3])}</span></div>`).join('');
 document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
 
-const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["빅토리아 앤드 앨버트 박물관 Collections API","연결 완료 · 키 불필요(2026.12.3)","영국 소장 고려청자 실시간 조회"],["미니애폴리스미술관 소장품 검색 API","연결 완료 · 키 불필요(2026.12.3)","미국 소장 고려청자 실시간 조회"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계. 전체 목록 내려받기와 문양 분류(2026.12.3)"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","연결 완료 · 서버 중계(/api/atlas?s=seaPub)","수중 발굴 보고서 2,312건, 원문 내려받기"],["국립해양유산연구소 수중 발굴·조사 영상","연결 완료 · 서버 중계(/api/atlas?s=seaVideo)","청자운반선·해남청자 영상 등"],["국가유산청 국가유산 상세·사진·행사","연결 완료 · 키 불필요(/api/atlas)","국보·보물 해설문, 사진 여러 장, 이달의 국가유산 행사"],["국립무형유산원 공예품·공방 정보","연결 완료 · 서버 중계(/api/atlas?s=craft)","사기장·옹기장 전승 작품 137건, 공방 위치"],["전남광주 남도여행길잡이 박물관 정보","연결 완료 · 서버 중계(/api/atlas?s=jnMuseum)","강진 고려청자박물관 관람 정보·좌표"],["e뮤지엄 소장품 상세","연결 완료 · 서버 중계(/api/atlas?s=emuseumDetail)","해설문, 크기, 지정 구분, 사진 여러 장"],["국립중앙도서관 소장 자료 검색","중계 준비 완료 · 이 사이트에 NL_API_KEY 연결 필요","청자 관련 도서·논문 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["빅토리아 앤드 앨버트 박물관 Collections API","연결 완료 · 키 불필요(2026.12.3)","영국 소장 고려청자 실시간 조회"],["미니애폴리스미술관 소장품 검색 API","연결 완료 · 키 불필요(2026.12.3)","미국 소장 고려청자 실시간 조회"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계. 전체 목록 내려받기와 문양 분류(2026.12.3)"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","연결 완료 · 서버 중계(/api/atlas?s=seaPub)","수중 발굴 보고서 2,312건, 원문 내려받기"],["국립해양유산연구소 수중 발굴·조사 영상","연결 완료 · 서버 중계(/api/atlas?s=seaVideo)","청자운반선·해남청자 영상 등"],["국가유산청 국가유산 상세·사진·행사","연결 완료 · 키 불필요(/api/atlas)","국보·보물 해설문, 사진 여러 장, 이달의 국가유산 행사"],["국립무형유산원 공예품·공방 정보","연결 완료 · 서버 중계(/api/atlas?s=craft)","사기장·옹기장 전승 작품 137건, 공방 위치"],["전남광주 남도여행길잡이 박물관 정보","연결 완료 · 서버 중계(/api/atlas?s=jnMuseum)","강진 고려청자박물관 관람 정보·좌표"],["e뮤지엄 소장품 상세","연결 완료 · 서버 중계(/api/atlas?s=emuseumDetail)","해설문, 크기, 지정 구분, 사진 여러 장"],["국립중앙도서관 소장 자료 검색","연결 완료 · 서버 중계(/api/atlas?s=library)","'고려청자' 소장 자료 917건, 원문 보기 링크"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
 // ---- charts
 const svgIn=id=>document.querySelector('#'+id+' svg');
 const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
@@ -611,6 +612,17 @@ const T={
    body.innerHTML='<div class="list">'+(d.items.map(o=>li(o.subTitle,esc(o.subContent||''),esc([o.sido,o.gugun,o.subDesc,(o.sDate||'').replace(/(\d{4})(\d{2})(\d{2})/,'$1.$2.$3')].filter(Boolean).join(' · ')),o.subPath)).join('')||'<p class="mt" style="color:var(--sub)">이 달에는 해당 행사가 없습니다. 전국 모든 행사 보기를 눌러 보세요.</p>')+'</div>';
   }catch(e){if(my===SEQ)fail()}};
   eM.onchange=run;eAll.onchange=run;await run();
+ },
+ async nl(){
+  tools.innerHTML='<input type="search" id="nQ" value="고려청자" aria-label="문헌 검색"><button class="chip" id="nGo" type="button">찾기</button><button class="chip" id="nMore" type="button">다음 20건</button>';
+  src.textContent='출처: 국립중앙도서관 소장자료 검색 Open API. 원문 보기가 있는 자료는 제목 옆에 표시합니다.';
+  let pg=1;const strip=h=>{const e=document.createElement('div');e.innerHTML=h||'';return e.textContent};
+  const run=async(more)=>{const my=++SEQ;if(!more)pg=1;cnt.textContent='불러오는 중…';try{const d=await A({s:'library',q:nQ.value||'고려청자',page:pg,n:20});if(my!==SEQ)return;
+   cnt.textContent=`'${nQ.value}' 소장 자료 ${d.total.toLocaleString()}건 · ${pg}쪽`;
+   const rows=d.items.map(o=>li(strip(o.titleInfo)+(o.orgLink&&/^https/.test(o.orgLink)?' · 원문':''),esc([o.authorInfo,o.pubInfo,o.pubYearInfo].filter(Boolean).join(' · ')),esc([o.typeName,o.kdcName1s,o.licText].filter(Boolean).join(' · ')),(o.orgLink&&/^https/.test(o.orgLink))?o.orgLink:('https://www.nl.go.kr'+(o.detailLink||'')))).join('');
+   body.innerHTML=more?body.innerHTML.replace(/<\/div>$/,rows+'</div>'):'<div class="list">'+rows+'</div>';
+  }catch(e){if(my===SEQ)fail()}};
+  nGo.onclick=()=>run(false);nQ.onkeydown=e=>{if(e.key==='Enter')run(false)};nMore.onclick=()=>{pg++;run(true)};await run(false);
  },
  async jn(){
   tools.innerHTML='<input type="search" id="jQ" value="청자" aria-label="박물관 검색"><button class="chip" id="jGo" type="button">찾기</button>';

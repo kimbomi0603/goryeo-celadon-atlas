@@ -32,6 +32,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}th,td
 @media(max-width:760px){.hero2{grid-template-columns:1fr}}
 </style><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.kceladon.com/en.html">
+<link rel="stylesheet" href="enhance.css">
 </head><body>
 <header><a class="mark" href="index.html">GORYEO CELADON ATLAS</a><a href="index.html" style="font-size:13.5px">한국어</a></header>
 <main class="wrap">
@@ -105,4 +106,5 @@ const MU={'메트로폴리탄미술관':'The Metropolitan Museum of Art','클리
 const W=(window.WORLD||{sources:[]}).sources;
 document.getElementById('wm').innerHTML=W.flatMap(s=>s.items.filter(i=>i.img).slice(0,4).map(i=>`<a href="${e(i.u)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(i.img)}" alt="${e(i.t)}"><b>${e(i.t)}</b><span>${e(i.d||'')}</span><span>${e(MU[s.n]||s.n)}</span></a>`)).join('');
 })();
-</script></body></html>
+</script><script src="enhance.js" defer></script>
+</body></html>

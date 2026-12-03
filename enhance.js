@@ -32,6 +32,32 @@ const copy=async txt=>{try{await navigator.clipboard.writeText(txt)}catch(e){con
 try{for(const sh of document.styleSheets){let rules;try{rules=sh.cssRules}catch(e){continue}if(!rules)continue;if(sh.href&&/leaflet/.test(sh.href))continue;
   const walk=rs=>{for(const r of rs){if(r.cssRules&&r.type!==1){walk(r.cssRules);continue}const f=r.style&&r.style.fontSize;if(f&&/px$/.test(f)&&parseFloat(f)<12)r.style.fontSize='12px'}};walk(rules)}}catch(e){}
 
+/* ── 사진 확대 보기: 모든 페이지의 사진에 확대 단추를 달고, 휠·두 손가락·끌기로 확대·이동한다 ── */
+const LB=(()=>{let box,im,s=1,x=0,y=0,pts=new Map(),d0=0,s0=1,last=null;
+  const ap=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+  const zoom=(k,cx,cy)=>{const ns=Math.min(8,Math.max(1,s*k));if(cx==null){cx=innerWidth/2;cy=innerHeight/2}const r=im.getBoundingClientRect();const ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2);x-=ox*(ns/s-1);y-=oy*(ns/s-1);s=ns;if(s===1){x=0;y=0}ap()};
+  const close=()=>{box.classList.remove('open');document.body.classList.remove('ex-lock2');if(last&&last.focus)last.focus()};
+  const make=()=>{box=document.createElement('div');box.className='ex-lb';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','사진 확대 보기');
+    box.innerHTML='<img alt="" draggable="false"><div class="ex-lbb"><button type="button" data-a="in" aria-label="확대">＋</button><button type="button" data-a="out" aria-label="축소">－</button><button type="button" data-a="fit">원래 크기</button><button type="button" data-a="x">닫기 ✕</button></div><p class="ex-lbc"></p>';
+    document.body.appendChild(box);im=box.querySelector('img');
+    box.querySelector('.ex-lbb').addEventListener('click',e=>{const a=(e.target.closest('button')||{dataset:{}}).dataset.a;if(a==='in')zoom(1.5);else if(a==='out')zoom(1/1.5);else if(a==='fit'){s=1;x=0;y=0;ap()}else if(a==='x')close()});
+    box.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.2:1/1.2,e.clientX,e.clientY)},{passive:false});
+    im.addEventListener('dblclick',e=>{if(s>1){s=1;x=0;y=0;ap()}else zoom(2.5,e.clientX,e.clientY)});
+    box.addEventListener('pointerdown',e=>{if(e.target.closest('.ex-lbb'))return;if(e.target===box&&s===1&&e.pointerType==='mouse'){close();return}box.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===2){const p=[...pts.values()];d0=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);s0=s}});
+    box.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1){if(s>1){x+=e.clientX-o[0];y+=e.clientY-o[1];ap()}}else if(pts.size===2){const p=[...pts.values()];const d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);if(d0){const t=Math.min(8,Math.max(1,s0*d/d0));zoom(t/s,(p[0][0]+p[1][0])/2,(p[0][1]+p[1][1])/2)}}});
+    const up=e=>{pts.delete(e.pointerId);d0=0};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+    addEventListener('keydown',e=>{if(!box.classList.contains('open'))return;if(e.key==='Escape'){e.stopImmediatePropagation();close()}else if(e.key==='+'||e.key==='=')zoom(1.5);else if(e.key==='-')zoom(1/1.5)},true)};
+  const open=(src,cap,low)=>{if(!box)make();last=document.activeElement;s=1;x=0;y=0;ap();im.src=low||src;if(low&&low!==src){const h=new Image();h.onload=()=>{if(box.classList.contains('open'))im.src=src};h.src=src}box.querySelector('.ex-lbc').textContent=cap||'';box.classList.add('open');document.body.classList.add('ex-lock2');box.querySelector('[data-a="x"]').focus()};
+  return{open}})();
+const bestSrc=u=>String(u).replace(/([?&]s=)m\b/,'$1l');
+const tagZoom=()=>{document.querySelectorAll('img:not([data-exz])').forEach(img=>{if(img.closest('.ex-lb,.leaflet-container,.ex-r,.ex-rel'))return;
+  if(!(img.complete&&img.naturalWidth)){if(!img._exw){img._exw=1;img.addEventListener('load',()=>setTimeout(tagZoom,50),{once:true})}return}
+  if(img.naturalWidth<200||img.clientWidth<90)return;img.dataset.exz=1;const p=img.parentElement;if(!p)return;if(getComputedStyle(p).position==='static')p.style.position='relative';
+  const b=document.createElement('button');b.type='button';b.className='ex-zb';b.setAttribute('aria-label','사진 확대 보기');b.title='확대 보기';b.textContent='⤢';
+  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();const cur=img.currentSrc||img.src;LB.open(bestSrc(cur),img.alt,cur)});p.appendChild(b)})};
+let zt;const zq=()=>{clearTimeout(zt);zt=setTimeout(tagZoom,350)};
+new MutationObserver(zq).observe(document.body,{childList:true,subtree:true});addEventListener('load',zq);addEventListener('scroll',zq,{passive:true});zq();
+
 /* ── 문양 도감·파편 복원 등 다른 페이지: 인용 복사와 작품 연결만 ── */
 const isIndex=!!document.getElementById('map-s');
 if(!isIndex){
@@ -81,7 +107,7 @@ const openItem=o=>{
   </div></div>`;
   openOv(o.n);
   $('#ex-cp',inn).onclick=()=>copy(citeOf(o));
-  const pic=$('.pic',inn);if(pic)pic.onclick=()=>pic.classList.toggle('z');
+  const pim=$('.pic img',inn);if(pim)pim.onclick=()=>LB.open(pim.src,o.n);
   $$('.ex-rel button',inn).forEach(b=>b.onclick=()=>openItem(H[+b.dataset.i]));
   $$('[data-close]',inn).forEach(a=>a.addEventListener('click',()=>closeOv()));
   $('.ex-x',ov).focus();

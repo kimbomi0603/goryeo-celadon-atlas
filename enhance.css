@@ -77,3 +77,14 @@ ul.tl.ex-h .y{font-size:34px;color:var(--cel,#5f8e7b)}
 .ex-toast.on{opacity:1}
 body.ex-lock{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.ex-route{animation:none}#heroimg{transition:none}.ex-slot.has img,ul.tl.ex-h li{transition:none;opacity:1;transform:none}}
+/* 사진 확대 보기 */
+.ex-zb{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border:1px solid rgba(201,168,120,.8);background:rgba(10,17,14,.72);color:#f0e6d2;font-size:16px;line-height:1;cursor:zoom-in;z-index:3;display:grid;place-items:center;padding:0;opacity:.82}
+.ex-zb:hover,.ex-zb:focus-visible{opacity:1;background:#c9a878;color:#0a110e}
+.ex-lb{position:fixed;inset:0;z-index:5000;background:rgba(5,9,7,.96);display:none;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:grab}
+.ex-lb.open{display:flex;animation:exfade .2s ease}
+.ex-lb img{max-width:94vw;max-height:88vh;user-select:none;-webkit-user-drag:none;transform-origin:center;will-change:transform}
+.ex-lbb{position:fixed;top:14px;right:14px;display:flex;gap:6px;z-index:2}
+.ex-lbb button{background:rgba(10,17,14,.85);border:1px solid rgba(201,168,120,.6);color:#f0e6d2;font:13px "Noto Sans KR",sans-serif;min-width:40px;height:40px;padding:0 12px;cursor:pointer}
+.ex-lbb button:hover{background:#c9a878;color:#0a110e}
+.ex-lbc{position:fixed;left:0;right:0;bottom:12px;text-align:center;color:#d8d2c4;font:13px "Noto Sans KR",sans-serif;margin:0;padding:0 16px;pointer-events:none;text-shadow:0 1px 3px #000}
+body.ex-lock2{overflow:hidden}

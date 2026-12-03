@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goryeo Celadon Atlas — open data on Korean celadon</title>
+<meta name="description" content="Open data on Goryeo celadon: 99,432 museum records, 88 National Treasures and Treasures, and 305 pieces held abroad, classified by motif, technique and vessel form.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ec,#0b100e);--card:light-dark(#fdfcf8,#111815);--ink:light-dark(#0e1311,#ebe7dd);--sub:light-dark(#6c706a,#a3a99f);--line:light-dark(#e3ddd0,#27302b);--cel:light-dark(#5f8e7b,#93c2ad);--gold:light-dark(#a8865a,#c9a878)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.75 "Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 max(6vw,20px)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px max(6vw,20px);border-bottom:1px solid var(--line)}
+.mark{font:500 19px/1 "Cormorant Garamond",serif;letter-spacing:.22em;text-decoration:none}
+h1{font:400 clamp(40px,6.5vw,76px)/1.02 "Cormorant Garamond",serif;margin:90px 0 22px;text-wrap:balance}
+h2{font:400 clamp(28px,3.6vw,40px)/1.15 "Cormorant Garamond",serif;margin:90px 0 14px}
+.lead{color:var(--sub);max-width:62ch}.kick{font:italic 17px "Cormorant Garamond",serif;color:var(--gold);margin:0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:40px}
+.figs div{background:var(--bg);padding:24px}.figs b{display:block;font:400 40px/1.1 "Cormorant Garamond",serif;color:var(--cel);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:500;color:var(--sub);font-size:12.5px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}.cite{border-left:2px solid var(--gold);padding:14px 18px;background:var(--card);margin:18px 0}
+.mt{font-size:13px;color:var(--sub)}footer{margin-top:110px;padding:40px 0 70px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
+</style></head><body>
+<header><a class="mark" href="index.html">GORYEO CELADON ATLAS</a><a href="index.html" style="font-size:13.5px">한국어</a></header>
+<main class="wrap">
+<p class="kick" style="margin-top:70px">Open data on Korean celadon</p>
+<h1>What did Goryeo potters carve and inlay?</h1>
+<p class="lead">The Goryeo Celadon Atlas gathers public data on Korean celadon of the Goryeo dynasty (918–1392) and classifies every object name by motif, technique and vessel form. It brings together three sources: objects designated by the Korea Heritage Service, the e-Museum catalogue of Korean museums, and pieces held abroad recorded by the Overseas Korean Cultural Heritage Foundation.</p>
+<div class="figs" id="figs"></div>
+
+<h2>Motifs in three collections</h2>
+<p class="lead">Share of objects whose name mentions each motif. One object can carry several motifs. For the e-Museum column the base is the objects that name one of these ten motifs.</p>
+<div class="tw"><table id="t1"></table></div>
+
+<h2>Technique as a clock</h2>
+<p class="lead">The e-Museum list gives no century. Incised and relief decoration flourished before inlay, so the technique paired with a motif hints at its date. Parrots are almost always incised; cranes and chrysanthemums are almost always inlaid.</p>
+<div class="tw"><table id="t2"></table></div>
+
+<h2>Data and citation</h2>
+<p class="lead">All files are free to download. Source data follow the terms of each institution; the classifications and counts made here may be reused with attribution.</p>
+<div class="tw"><table>
+<tr><th>Dataset</th><th>Records</th><th>Source</th><th>Collected</th><th>File</th></tr>
+<tr><td>Goryeo celadon in Korean museums, with motif, technique and form tags</td><td>99,432</td><td>National Museum of Korea e-Museum API</td><td>3 Dec 2026</td><td><a href="emuseum_goryeo_celadon_99432.zip" download>zip (CSV)</a></td></tr>
+<tr><td>Designated celadon (National Treasures, Treasures and others)</td><td>129</td><td>Korea Heritage Service API</td><td>2 Dec 2026</td><td><a href="korea_designated_celadon.csv" download>CSV</a></td></tr>
+<tr><td>Celadon held abroad</td><td>305</td><td>Overseas Korean Cultural Heritage Foundation archive</td><td>2 Dec 2026</td><td><a href="overseas_celadon.csv" download>CSV</a></td></tr>
+<tr><td>Motif tags for 88 designated and 305 overseas pieces</td><td>393</td><td>This site</td><td>3 Dec 2026</td><td><a href="motif_items.csv" download>CSV</a></td></tr>
+<tr><td>Motif dictionary (the word rules used for tagging)</td><td></td><td>This site</td><td>3 Dec 2026</td><td><a href="motif_dictionary.json" download>JSON</a></td></tr>
+<tr><td>Register of conflicting records</td><td></td><td>This site</td><td>3 Dec 2026</td><td><a href="ledger.csv" download>CSV</a></td></tr>
+</table></div>
+<div class="cite">Kim Bobae and Kim Bomi, <i>Goryeo Celadon Atlas Dataset</i>, version 1.0, Beechuree, 3 December 2026. https://goryeo-celadon-atlas.vercel.app</div>
+<p class="mt">Object names, labels and file contents are in Korean. Counts rest on words in object names, so a motif that is not named is not counted.</p>
+</main>
+<footer><div class="wrap">Run by Beechuree (비취에 물들다) · Kim Bobae · Contact <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></div></footer>
+<script src="data.js"></script><script src="overseas.js"></script><script src="emu_summary.js"></script>
+<script>
+(()=>{const E=window.EMU_MOTIF,f=n=>n.toLocaleString('en'),p=(a,b)=>(100*a/b).toFixed(1)+'%';
+const EN=['Chrysanthemum','Peony','Scrolling vine','Lotus','Crane and clouds','Willow and waterside','Parrot','Dragon and phoenix','Bamboo and plum','Other flowers and grasses'];
+const PT=['국화|국모란|국당초|국절지|국문','모란','당초','연화|연판|연지|연당|연로|연매|연국','운학|학문|학','양류|유로|류학|버드나무|포류|수금|갈대','앵무','룡|용문|용봉|봉황|운봉','매죽|죽문|죽절|죽순|매화|연매|유로죽','초화|초충|(?<![국연퇴철])화문|화훼|(?<![국연퇴철])화절지|보상화|(?<![국연퇴철])화당초'];
+const nz=s=>s.replace(/\s/g,'');const D=window.HERITAGE.filter(h=>(h.k=='국보'||h.k=='보물')&&!h.x).map(h=>nz(h.n)),O=window.OVERSEAS.items.map(o=>nz(o.n));
+const c=(A,pt)=>A.filter(n=>new RegExp(pt).test(n)).length;
+document.getElementById('figs').innerHTML=[[f(E.N),'Goryeo celadon records in Korean museums'],[p(E.none,E.N),'of them name no motif at all'],[f(E.dict),'name one of ten main motifs'],[p(E.motif[4][1],E.dict),'of those show cranes, the motif most seen on souvenirs']].map(a=>`<div><b>${a[0]}</b>${a[1]}</div>`).join('');
+document.getElementById('t1').innerHTML=`<tr><th>Motif</th><th class="n">National Treasures and Treasures (${D.length})</th><th class="n">Held abroad (${O.length})</th><th class="n">Korean museums (${f(E.dict)})</th></tr>`+EN.map((n,i)=>{const a=c(D,PT[i]),b=c(O,PT[i]),e=E.motif[i][1];return`<tr><td>${n}</td><td class="n">${a} (${p(a,D.length)})</td><td class="n">${b} (${p(b,O.length)})</td><td class="n">${f(e)} (${p(e,E.dict)})</td></tr>`}).join('');
+const X=E.x.map((r,i)=>({n:EN[i],v:r[1],s:r[1][0]+r[1][1]+r[1][2]})).filter(r=>r.s>=50).sort((a,b)=>a.v[2]/a.s-b.v[2]/b.s);
+document.getElementById('t2').innerHTML='<tr><th>Motif</th><th class="n">Incised</th><th class="n">Relief</th><th class="n">Inlaid</th><th class="n">Share inlaid</th></tr>'+X.map(r=>`<tr><td>${r.n}</td><td class="n">${f(r.v[0])}</td><td class="n">${f(r.v[1])}</td><td class="n">${f(r.v[2])}</td><td class="n">${p(r.v[2],r.s)}</td></tr>`).join('');
+})();
+</script></body></html>

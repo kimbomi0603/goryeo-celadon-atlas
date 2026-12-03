@@ -21,7 +21,7 @@ a{color:inherit}::selection{background:var(--gold);color:#fff}
 header.bar{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px max(4vw,18px);color:#efe9dc;transition:background .5s,color .5s,padding .5s}
 header.bar.solid{background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);padding:13px max(4vw,18px);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(14px) saturate(1.2)}
 .mark{font:400 17px/1 "Cormorant Garamond",serif;letter-spacing:.32em;text-decoration:none;white-space:nowrap}
-nav.m{display:flex;gap:26px;font-size:12.5px;letter-spacing:.14em}nav.m a{text-decoration:none;opacity:.78;position:relative;padding:4px 0}
+nav.m{display:flex;gap:19px;font-size:12.5px;letter-spacing:.1em}nav.m a{text-decoration:none;opacity:.78;position:relative;padding:4px 0}
 nav.m a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .4s}
 nav.m a:hover{opacity:1}nav.m a:hover::after{transform:scaleX(1)}
 @media(max-width:980px){nav.m{display:none}}
@@ -169,11 +169,20 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 #motif .notes{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
 #motif .notes div{background:var(--bg);padding:22px}#motif .notes b{display:block;font:400 30px "Cormorant Garamond",serif;color:var(--cel);margin-bottom:6px}
 @media(max-width:760px){#motif .mc button{grid-template-columns:minmax(0,1fr);gap:6px}#motif .tt{grid-template-columns:minmax(0,1fr)}}
+#motif .xr{display:grid;grid-template-columns:8em minmax(0,1fr) 17em;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+#motif .xb{display:flex;height:12px;background:var(--line)}#motif .xb i{display:block;height:100%}
+#motif .xn{font-size:12.5px;color:var(--sub);text-align:right}#motif .nmz{font:400 16px "Nanum Myeongjo",serif}
+#motif h3.sub{margin-top:0}#motif .blk{margin-top:80px}
+#motif select,#motif #exQ{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 12px;font:300 14px "Noto Sans KR",sans-serif;min-height:42px;max-width:100%}
+#fm{height:520px;border:1px solid var(--line);margin-top:8px}
+table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,table.lg2 td,#dt th,#dt td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.lg2 th,#dt th{font-weight:500;color:var(--sub);font-size:12.5px;white-space:nowrap}table.lg2 td:nth-child(1),table.lg2 td:nth-child(2){white-space:nowrap}table.lg2{min-width:760px}
+.cite{border-left:2px solid var(--gold);padding:14px 18px;background:var(--card);margin:18px 0;font-size:15px}
+@media(max-width:760px){#motif .xr{grid-template-columns:minmax(0,1fr)}#motif .xn{text-align:left}#fm{height:380px}}
 </style>
 </head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a></nav></header>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a><a href="#data">인용</a><a href="en.html">EN</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -233,10 +242,30 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <div class="notes" id="mn"></div>
 <div class="tt"><div><h3 class="sub">기법</h3><table id="mt1"></table></div><div><h3 class="sub">기형</h3><table id="mt2"></table></div></div>
 <div style="margin-top:70px"><h3 class="sub">국내 박물관 소장 고려 청자 99,432건의 문양</h3>
-<p class="lead" style="margin-bottom:18px">국립중앙박물관 e뮤지엄 소장품 API에서 시대 '고려', 이름에 '청자'가 든 소장품 99,432건을 모두 내려받아(2026년 12월 3일) 같은 문양 사전으로 세었습니다. 한글 풀어쓰기 이름(구름 학 무늬)과 한자식 이름(운학문·雲鶴文)을 같은 문양으로 묶었습니다.</p>
+<p class="lead" style="margin-bottom:18px">국립중앙박물관 e뮤지엄 소장품 API에서 시대 '고려', 이름에 '청자'가 든 소장품 99,432건을 모두 내려받아(2026년 12월 3일) 같은 문양 사전으로 세었습니다. 한글 풀어쓰기 이름(구름 학 무늬)과 한자식 이름(운학문·雲鶴文)을 같은 문양으로 묶었습니다. 아래 열 가지 문양 사전에 드는 것만 문양별로 세었습니다.</p>
 <div class="notes" id="en" style="margin-top:0"></div>
 <div class="tt" style="margin-top:40px"><div><table id="et1"></table></div><div><table id="et2"></table></div></div>
 <p style="margin-top:18px"><a class="cta2" href="emuseum_goryeo_celadon_99432.zip" download>99,432건 전체 목록 내려받기(CSV 압축, 문양·기법·기형 분류 포함)</a> <a class="cta2" href="emuseum_motif_summary.csv" download>집계표 내려받기(CSV)</a></p></div>
+<div class="blk"><h3 class="sub">기법으로 본 문양의 시기</h3>
+<p class="lead" style="margin-bottom:14px">e뮤지엄 목록에는 제작 세기가 없습니다. 그래서 문양이 어떤 기법과 함께 적혔는지를 셌습니다. 음각·양각은 순청자 시기에, 상감은 그 뒤에 성행한 기법이라는 도자사의 통설에 기대면, 아래로 갈수록 늦은 시기의 문양입니다(음각·양각·상감 가운데 하나가 적힌 99,432건 자료 기준).</p>
+<div class="lg" id="xl"></div><div id="xc" style="border-top:1px solid var(--ink)"></div>
+<table id="xt" style="margin-top:34px"></table>
+<p class="mt" style="margin-top:10px">아래 표는 국가유산청이 시기를 적어 둔 국보·보물 88건으로 같은 흐름을 견준 것입니다.</p></div>
+
+<div class="blk" id="explore"><h3 class="sub">문양 탐색기 — 99,432건 직접 찾아보기</h3>
+<p class="lead" style="margin-bottom:14px">국내 박물관 소장 고려 청자 전체를 문양·기법·기형·소장처·출토지로 걸러 봅니다. 항목을 누르면 e뮤지엄 원문이 열립니다.</p>
+<button class="more" id="exGo" type="button" style="margin:0 0 16px">목록 불러오기</button>
+<div class="tools" id="exTools" style="display:none"><input type="search" id="exQ" placeholder="이름으로 찾기 (예: 매병, 구름, 포도)" aria-label="이름 검색"><select id="exM" aria-label="문양"></select><select id="exT" aria-label="기법"></select><select id="exF" aria-label="기형"></select><select id="exH" aria-label="소장처"></select><select id="exP" aria-label="출토지"></select><label style="font-size:13.5px"><input type="checkbox" id="exNF"> 조각(편) 빼기</label></div>
+<p class="mt" id="exc" style="margin:0 0 6px"></p><div class="ol" id="exl" style="margin-top:6px"></div><button class="more" id="exm" type="button" style="display:none">더 보기</button></div>
+
+<div class="blk" id="findmap"><h3 class="sub">어디서 나왔나 — 출토지 지도</h3>
+<p class="lead" id="fn" style="margin-bottom:10px"></p>
+<div id="fm"></div><table id="ft" style="margin-top:30px"></table></div>
+
+<div class="blk"><h3 class="sub">바다에서 나온 청자</h3>
+<p class="lead" style="margin-bottom:14px">e뮤지엄에서 소장처가 국립해양문화재연구소(지금의 국립해양유산연구소)로 적힌 고려 청자는 29,645건으로, 전체의 30%입니다. 목록에는 침몰선 이름이 따로 없어 e뮤지엄의 세부 구분 그대로 나눴습니다.</p>
+<table id="st"></table></div>
+
 <p class="mt" style="margin-top:26px">문양의 뜻은 도자사에서 일반적으로 쓰는 해석입니다. 집계 기준일 2026년 12월 2일(국가유산청 API 수집일) · 이름에 적힌 낱말만 세었으므로 이름에 문양이 빠진 유물은 집계되지 않습니다.</p>
 <p style="margin-top:18px"><a class="cta2" href="motif_items.csv" download>유물별 문양·기법·기형 목록 내려받기(CSV)</a> <a class="cta2" href="motif_counts.csv" download>문양 집계표 내려받기(CSV)</a></p>
 </div></section>
@@ -296,7 +325,7 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <p style="margin-top:18px"><a class="cta2" href="overseas_celadon.csv" download>국외 청자 305점 목록 내려받기(CSV)</a> <a class="cta2" href="korea_designated_celadon.csv" download>국내 지정 청자 목록 내려받기(CSV)</a></p></div>
 <div><div class="tools"><input type="search" id="wq" placeholder="국외 청자 검색 (예: 매병, 클리블랜드, 운학)" aria-label="국외 청자 검색"></div><div class="wl" id="wl"></div><button class="more" id="wmore" type="button" style="border-color:#e9efeb;color:#e9efeb">더 보기</button></div></div>
 <h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">박물관 공개 API에서 지금 불러온 고려청자</h3>
-<p class="lead" style="margin-bottom:16px">메트로폴리탄미술관과 클리블랜드미술관의 공개 API(인증키 없음)에서 실시간으로 불러옵니다.</p>
+<p class="lead" style="margin-bottom:16px">메트로폴리탄미술관, 클리블랜드미술관, 빅토리아 앤드 앨버트 박물관, 미니애폴리스미술관의 공개 API(인증키 없음)에서 실시간으로 불러옵니다.</p>
 <div class="live" id="live"><p style="opacity:.7">불러오는 중…</p></div>
 <h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">스미스소니언 소장 고려청자</h3>
 <p class="lead" style="margin-bottom:16px">스미스소니언 Open Access API(api.data.gov 인증키)로 찾은 청자 관련 소장품입니다. 대부분 국립자연사박물관 인류학부 소장품이며, 1886년 입수 기록이 붙은 것도 있습니다.</p>
@@ -334,8 +363,8 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 
 <section id="gaps"><div class="wrap">
 <p class="kick">Data notes</p>
-<h2>같은 유물, 다른 기록</h2>
-<p class="lead">자료를 모으며 실제로 부딪힌 어긋남입니다. '청자 공공데이터의 빈틈' 연구의 출발 자료입니다.</p>
+<h2>같은 유물, 다른 기록 — 어긋남 대장</h2>
+<p class="lead">자료를 모으며 실제로 부딪힌 어긋남을 번호를 붙여 기록합니다. 확인한 날짜와 출처를 함께 적고, 새로 찾으면 덧붙입니다.</p>
 <div class="list" id="gl"></div>
 </div></section>
 
@@ -343,6 +372,17 @@ footer .rule{height:1px;background:linear-gradient(90deg,#c9a878,transparent);ma
 <p class="kick">Open data</p>
 <h2>연결한 데이터와 신청할 데이터</h2>
 <div class="list" id="al"></div>
+</div></section>
+
+<section id="data"><div class="wrap">
+<p class="kick">Data &amp; citation</p>
+<h2>데이터 공개와 인용</h2>
+<p class="lead">이 사이트가 모으고 분류한 자료를 모두 내려받을 수 있습니다. 원자료의 이용 조건은 각 기관의 표시를 따르고, 이 사이트가 만든 분류·집계는 출처를 밝히면 자유롭게 쓸 수 있습니다.</p>
+<div style="overflow-x:auto"><table id="dt" style="min-width:760px"></table></div>
+<h3 class="sub" style="margin-top:50px">이렇게 인용해 주세요</h3>
+<div class="cite">김보배·김보미, 「고려청자 아틀라스 데이터셋」 1.0판, 비취에 물들다, 2026.12.3. https://goryeo-celadon-atlas.vercel.app</div>
+<h3 class="sub" style="margin-top:40px">판 기록</h3>
+<div class="list"><div class="li"><b>1.0판 · 2026.12.3</b><div>e뮤지엄 고려 청자 99,432건 전체 목록과 문양·기법·기형 분류, 국보·보물 88건과 국외 소장 305점의 문양 비교, 문양 사전, 기록 어긋남 대장 공개.</div><span>첫 공개</span></div></div>
 </div></section>
 
 <footer><div class="wrap"><div class="mark">GORYEO CELADON ATLAS</div><div class="rule"></div>
@@ -429,7 +469,7 @@ const NW=[
 document.getElementById('nl').innerHTML=NW.map(n=>`<div class="li"><b><a href="${n[4]}" target="_blank" rel="noopener">${esc(n[2])}</a></b><div>${esc(n[5])}</div><span>${esc(n[0])} · ${esc(n[1])} · ${esc(n[3])}</span></div>`).join('');
 document.getElementById('gl').innerHTML=GP.map(g=>`<div class="li"><b>${esc(g[0])}</b><div>${esc(g[1])}</div><span>${esc(g[2])}</span></div>`).join('');
 
-const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","연결 완료 · 서버 중계(/api/atlas?s=seaPub)","수중 발굴 보고서 2,312건, 원문 내려받기"],["국립해양유산연구소 수중 발굴·조사 영상","연결 완료 · 서버 중계(/api/atlas?s=seaVideo)","청자운반선·해남청자 영상 등"],["국가유산청 국가유산 상세·사진·행사","연결 완료 · 키 불필요(/api/atlas)","국보·보물 해설문, 사진 여러 장, 이달의 국가유산 행사"],["국립무형유산원 공예품·공방 정보","연결 완료 · 서버 중계(/api/atlas?s=craft)","사기장·옹기장 전승 작품 137건, 공방 위치"],["전남광주 남도여행길잡이 박물관 정보","연결 완료 · 서버 중계(/api/atlas?s=jnMuseum)","강진 고려청자박물관 관람 정보·좌표"],["e뮤지엄 소장품 상세","연결 완료 · 서버 중계(/api/atlas?s=emuseumDetail)","해설문, 크기, 지정 구분, 사진 여러 장"],["국립중앙도서관 소장 자료 검색","중계 준비 완료 · 이 사이트에 NL_API_KEY 연결 필요","청자 관련 도서·논문 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
+const AP=[["국가유산청 국가유산 검색 API","연결 완료 · 키 불필요","국보·보물·사적·시도지정 목록, 소재지, 좌표, 사진 (이 사이트의 원천)"],["국외소재문화유산재단 현황·아카이브","반영 완료 · 공개 자료","국가별 통계(2026.1.1), 아카이브 공개 청자 305점. 공개 API는 없고 현황 파일과 아카이브 검색으로 제공"],["메트로폴리탄미술관 Collection API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회"],["클리블랜드미술관 Open Access API","연결 완료 · 키 불필요","해외 소장 고려청자 실시간 조회, CC0 이미지"],["빅토리아 앤드 앨버트 박물관 Collections API","연결 완료 · 키 불필요(2026.12.3)","영국 소장 고려청자 실시간 조회"],["미니애폴리스미술관 소장품 검색 API","연결 완료 · 키 불필요(2026.12.3)","미국 소장 고려청자 실시간 조회"],["국가유산청 문화재 공간정보 서비스","공공데이터포털 파일데이터 · 이용 제한 없음","사적 구역 위치·경계(GIS)"],["국립중앙박물관 소장품 정보","e뮤지엄 API로 통합","국립중앙박물관 고려청자 10,040건 포함"],["e뮤지엄 박물관 소장품 정보","연결 완료 · 서버 중계(/api/emuseum)","전국 박물관 고려청자 99,432건 실시간 조회·소장처 집계. 전체 목록 내려받기와 문양 분류(2026.12.3)"],["전국 박물관·미술관 정보(행정안전부)","활용 승인 완료 · 공공데이터포털","소장처 위치(위도·경도)"],["국립문화유산연구원 공예도설","신청 불필요 · 외부 사이트 바로가기","공예 유물 도면·설명"],["국립해양유산연구소 학술조사연구 출판물","연결 완료 · 서버 중계(/api/atlas?s=seaPub)","수중 발굴 보고서 2,312건, 원문 내려받기"],["국립해양유산연구소 수중 발굴·조사 영상","연결 완료 · 서버 중계(/api/atlas?s=seaVideo)","청자운반선·해남청자 영상 등"],["국가유산청 국가유산 상세·사진·행사","연결 완료 · 키 불필요(/api/atlas)","국보·보물 해설문, 사진 여러 장, 이달의 국가유산 행사"],["국립무형유산원 공예품·공방 정보","연결 완료 · 서버 중계(/api/atlas?s=craft)","사기장·옹기장 전승 작품 137건, 공방 위치"],["전남광주 남도여행길잡이 박물관 정보","연결 완료 · 서버 중계(/api/atlas?s=jnMuseum)","강진 고려청자박물관 관람 정보·좌표"],["e뮤지엄 소장품 상세","연결 완료 · 서버 중계(/api/atlas?s=emuseumDetail)","해설문, 크기, 지정 구분, 사진 여러 장"],["국립중앙도서관 소장 자료 검색","중계 준비 완료 · 이 사이트에 NL_API_KEY 연결 필요","청자 관련 도서·논문 목록"],["스미스소니언 Open Access","연결 완료 · api.data.gov 키(2026.12.2 발급)","청자 관련 소장품 27건"]];
 // ---- charts
 const svgIn=id=>document.querySelector('#'+id+' svg');
 const COL={국보:'var(--ink)',보물:'var(--cel)',기타:'#b9c6bf'};
@@ -481,6 +521,8 @@ wq.addEventListener('input',()=>{wl=20;drawWL()});wm.onclick=()=>{wl+=20;drawWL(
 (async()=>{const box=document.getElementById('live'),out=[];
 try{const r=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/search?hasImages=true&geoLocation=Korea&q=celadon').then(r=>r.json());for(const id of (r.objectIDs||[]).slice(0,12)){try{const o=await fetch('https://collectionapi.metmuseum.org/public/collection/v1/objects/'+id).then(r=>r.json());if(o.primaryImageSmall&&/Goryeo|Koryo/i.test(o.period+o.title+o.culture))out.push({t:o.title,d:o.objectDate,m:'The Met',img:o.primaryImageSmall,u:o.objectURL})}catch(e){}}}catch(e){}
 try{const r=await fetch('https://openaccess-api.clevelandart.org/api/artworks/?q=Goryeo%20celadon&has_image=1&limit=12').then(r=>r.json());(r.data||[]).forEach(o=>{if(o.images?.web?.url)out.push({t:o.title,d:o.creation_date,m:'Cleveland Museum of Art',img:o.images.web.url,u:o.url})})}catch(e){}
+try{const r=await fetch('https://api.vam.ac.uk/v2/objects/search?q=celadon&q_place_name=Korea&images_exist=1&page_size=40').then(r=>r.json());(r.records||[]).filter(o=>{const y=+((o._primaryDate||'').match(/\d{3,4}/)||[0])[0];return y>=900&&y<1392&&o._images&&o._images._primary_thumbnail}).slice(0,8).forEach(o=>out.push({t:o._primaryTitle||o.objectType,d:o._primaryDate,m:'Victoria and Albert Museum',img:o._images._primary_thumbnail.replace('!100,100','!400,400'),u:'https://collections.vam.ac.uk/item/'+o.systemNumber+'/'}))}catch(e){}
+try{const r=await fetch('https://search.artsmia.org/Goryeo%20celadon?size=12').then(r=>r.json());(r.hits?.hits||[]).map(h=>h._source).filter(o=>o.image=='valid'&&/1[0-4]th|Goryeo|Kory/i.test((o.dated||'')+(o.style||''))&&!/15th|16th|17th|18th|19th|20th/.test(o.dated||'')).slice(0,8).forEach(o=>out.push({t:o.title,d:o.dated,m:'Minneapolis Institute of Art',img:'https://1.api.artsmia.org/'+o.id+'.jpg',u:'https://collections.artsmia.org/art/'+o.id}))}catch(e){}
 box.innerHTML=out.length?out.map(o=>`<a href="${esc(o.u)}" target="_blank" rel="noopener"><img loading="lazy" src="${esc(o.img)}" alt="${esc(o.t)}"><div>${esc(o.t)}<span>${esc(o.m)} · ${esc(o.d||'')}</span></div></a>`).join(''):'<p style="padding:16px;opacity:.7">지금은 박물관 API에서 결과를 받지 못했습니다.</p>'})();
 document.getElementById('al').innerHTML=AP.map(a=>`<div class="li"><b>${esc(a[0])}</b><div>${esc(a[2])}</div><span>${esc(a[1])}</span></div>`).join('');
 const KL=[["강진 고려청자 요지", "사적", "전남 강진군 대구면", "10~14세기", "대구면 일대 183기, 98기 사적 지정. 용운리 초기청자에서 사당리 비색·상감 절정기, 수동리 14세기까지", "국가유산포털"], ["강진 삼흥리 도요지", "시도기념물", "전남 강진군 칠량면", "고려~조선", "청자·토기·분청사기 가마 5기 보존", "국가유산청 / 경향신문 2020"], ["해남 진산리 청자 요지", "사적", "전남 해남군 산이면", "고려 초기~", "100여 기. 군산 십이동파도선 청자의 생산지 계통", "경향신문 2020 / KCI 논문"], ["해남 화원면 청자요지", "시도기념물", "전남 해남군 화원면 신덕리 일대", "고려", "초기청자 가마가 집단 분포하는 국내 유일한 곳. 2017 신덕리에서 길이 10m 진흙 오름가마 확인", "디지털해남문화대전"], ["장흥 풍길리 청자요지", "시도기념물", "전남 장흥군 용산면", "고려", "", "국가유산청 API"], ["부안 유천리 요지", "사적", "전북 부안군 보안면", "11세기 말~14세기", "약 37개소. 2019 길이 25m 가마, 2024 공방지 확인. 명종 지릉·희종 석릉 출토품과 같은 계통 접시 편", "전북일보 / 국가유산청 2024"], ["부안 진서리 요지", "사적", "전북 부안군 진서면", "11~13세기", "40여 곳. 철화청자 조각, 칸막이 가마", "전북일보 2019"], ["고창 용계리 청자 요지", "사적", "전북 고창군 아산면", "10세기 후반~11세기", "2016 발굴, 길이 약 38m 초기 청자 가마", "국가유산청 API"], ["고창 반암리 청자요지", "시도기념물", "전북 고창군 아산면", "후백제~고려", "초기 벽돌가마 계통", "국가유산청 API"], ["진안 도통리 청자요지", "사적", "전북 진안군 성수면", "9세기 말~10세기", "2017 발굴, 길이 43m 호남 최대 초기 가마. 벽돌가마에서 진흙가마로 바뀐 첫 사례, '大'명 청자", "전북일보 2023"], ["시흥 방산동 청자와 백자 요지", "사적", "경기 시흥시", "통일신라 말~고려 초", "청자·백자 가마 각 1기. 보고서 『방산대요』(2001)", "디지털시흥문화대전"], ["용인 서리 고려백자 요지", "사적", "경기 용인시 이동면", "10세기 후반~12세기 전반", "벽돌가마가 흙가마보다 앞선다는 층위 확인", "경기역사문화유산원"], ["고양 원흥리 청자요지", "문화유산자료", "경기 고양시 덕양구", "신라 말~고려 초", "1937 노모리 켄 발견. 가장 오래된 청자기와 출토", "고양신문"], ["인천 경서동 녹청자 요지", "사적", "인천 서구", "고려", "지방 생활용 녹청자", "국가유산청 API"], ["대전 구완동 청자가마터", "시도기념물", "대전 중구", "고려", "", "국가유산청 API"], ["대전 구완동 상감청자가마터", "시도기념물", "대전 중구", "여말선초", "", "국가유산청 API"], ["배천 원산리 청자요지", "북한", "황해남도 배천군", "10세기", "1989~1990 북한 발굴. '순화3년(992)'명 고배 출토", "우리역사넷"], ["봉천 봉암리 청자요지", "북한", "황해도 봉천군", "10세기", "초기 벽돌가마 계통", "경기역사문화유산원"], ["여주 중암리 청자요지", "비지정", "경기 여주시", "고려 초", "길이 40m 내외 벽돌가마 발굴", "우리역사넷"], ["양주 부곡리 청자요지", "비지정", "경기 양주시", "고려 초", "초기 벽돌가마 계통", "경기역사문화유산원"], ["서산 오사리 청자요지", "비지정", "충남 서산시", "고려 초", "초기 벽돌가마 계통", "경기역사문화유산원"], ["부안 우동리 가마터", "비지정", "전북 부안군 보안면", "고려", "출토품이 부안청자박물관에 전시", "전북일보 2018"], ["음성 생리 청자가마터", "비지정", "충북 음성군 생극면", "고려 중기", "1999 발굴. 약 20m 가마와 작업장. 강진산과 같은 기종·문양의 지방 청자", "충청타임즈"], ["진천 죽현리 청자요지", "비지정", "충북 진천군 광혜원면", "고려 중기", "가마 1기, 폐기장 3곳, 유물 1,500여 점", "디지털진천문화대전"], ["서울 우이동·수유동 청자가마터", "비지정", "서울 강북구 북한산 남쪽", "고려 말~조선 초", "20여 곳. 상감청자 쇠퇴기에서 분청사기로 넘어가는 시기의 서울 생산지", "서울신문 2011"], ["여주 안금리 청자요지", "비지정", "경기 여주시", "고려", "생활용 청자", "미술사학 315(2022)"], ["용인 보정리 청자요지", "비지정", "경기 용인시", "고려", "생활용 청자", "미술사학 315(2022)"], ["진안 외궁리 청자가마터", "비지정", "전북 진안군 성수면", "고려", "도통리와 함께 성수면 청자 가마터", "국립공주대 발표자료"], ["해남 산이면 녹청자 가마터 일대", "비지정", "전남 해남군 산이면", "고려", "생활용 녹청자·철화청자", "한국민족문화대백과사전"], ["함평 양재리 녹청자 가마터", "비지정", "전남 함평군 손불면", "고려", "녹청자", "한국민족문화대백과사전"], ["영광 오동리 녹청자 가마터", "비지정", "전남 영광군 염산면", "고려", "녹청자", "한국민족문화대백과사전"], ["보령 사호리 녹청자 가마터", "비지정", "충남 보령시 천북면", "고려", "녹청자", "한국민족문화대백과사전"], ["경주 내태리 녹청자 가마터", "비지정", "경북 경주시 현곡면", "고려", "녹청자", "한국민족문화대백과사전"], ["부산 덕포리 녹청자 가마터", "비지정", "부산", "고려", "녹청자", "한국민족문화대백과사전"]];
@@ -601,7 +643,7 @@ mc.innerHTML='<div class="hd" style="display:grid;grid-template-columns:11em 1fr
 const show=i=>{const m=M[i];mc.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
 mp.innerHTML=`<p class="kick" style="margin:0 0 4px">Motif</p><h3>${es(m.n)}</h3><p class="ds">${es(DESC[m.n]||'')}</p><p class="mt" style="margin:0 0 14px">국내 국보·보물 ${m.a.length}건 · 국외 소장 ${m.b.length}점</p>`+
 (m.a.length?`<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">${m.a.map(o=>`<a class="it" href="${es(o.u)}" target="_blank" rel="noopener"><div class="ph">${o.img?`<img loading="lazy" src="${es(o.img)}" alt="${es(o.n)}" onerror="this.outerHTML='<span class=no>사진 없음</span>'">`:'<span class="no">사진 없음</span>'}</div><div class="tx"><div class="g">${es(o.k)}</div><div class="nm" style="font-size:14.5px">${es(o.n)}</div><div class="mt">${es(o.h)}</div></div></a>`).join('')}</div>`:'')+
-(m.b.length?`<h4 class="sub" style="margin:34px 0 0;font-size:19px">국외 소장 ${m.b.length}점</h4><div class="ol">${m.b.map(o=>`<a href="${es(o.u)}" target="_blank" rel="noopener">${es(o.n)}<span>${es(o.h)} · ${es(o.c)}</span></a>`).join('')}</div>`:'')};
+(m.b.length?`<h4 class="sub" style="margin:34px 0 0;font-size:19px">국외 소장 ${m.b.length}점</h4><div class="ol">${m.b.map(o=>`<a href="${es(o.u)}" target="_blank" rel="noopener">${es(o.n)}<span>${es(o.h)} · ${es(o.c)}</span></a>`).join('')}</div>`:'')+(()=>{const P=(window.MOTIF_PROD||{})[m.n];if(!P)return'';return`<h4 class="sub" style="margin:34px 0 8px;font-size:19px">이 문양을 쓴 비취에 물들다 상품·작품</h4>`+(P.length?`<div class="ol" style="margin-top:0">${P.map(x=>`<a href="${es(x[1])}" target="_blank" rel="noopener">${es(x[0])}<span>art1987.kr</span></a>`).join('')}</div>`:'<p class="mt">아직 이 문양을 쓴 상품이 없습니다.</p>')})()};window.motifShow=show;
 mc.addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);mp.scrollIntoView({behavior:'smooth',block:'start'})}});show(0);
 const tb=(id,L,lab)=>{document.getElementById(id).innerHTML=`<tr><th>${lab}</th><th style="text-align:right">국내 88건</th><th style="text-align:right">국외 305점</th></tr>`+L.map(m=>`<tr><td>${es(m.n)}</td><td class="n">${m.a.length} (${m.pa}%)</td><td class="n">${m.b.length} (${m.pb}%)</td></tr>`).join('')};
 tb('mt1',T,'기법');tb('mt2',F,'기형');
@@ -614,12 +656,6 @@ document.getElementById('mn').innerHTML=[
 ].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
 })();
 </script>
-<script src="emu_summary.js"></script><script>
-(()=>{const E=window.EMU_MOTIF;if(!E)return;const N=E.N,dec=N-E.none,f=n=>n.toLocaleString(),p=(a,b)=>(100*a/b).toFixed(1);
-const top=[...E.motif].sort((a,b)=>b[1]-a[1]);const crane=E.motif.find(m=>m[0].startsWith('학'));
-document.getElementById('en').innerHTML=[[p(E.none,N)+'%',`이름에 문양이 적히지 않은 것이 ${f(E.none)}건입니다. 고려청자의 대부분은 무늬 없는 그릇과 조각이었습니다.`],[f(dec)+'건',`문양이 적힌 청자입니다. 그 가운데 ${top[0][0]} ${p(top[0][1],dec)}%, ${top[1][0].split('(')[0]} ${p(top[1][1],dec)}%, ${top[2][0].split('(')[0]} ${p(top[2][1],dec)}% 순입니다.`],[p(crane[1],dec)+'%',`운학(구름과 학)은 ${f(crane[1])}건으로, 문양 있는 청자의 ${p(crane[1],dec)}%입니다.`],[f(E.frag)+'건',`이름에 조각(편)으로 적힌 것입니다. 전체 99,432건의 소장처는 ${E.museum[0][0]}(${f(E.museum[0][1])}건), ${E.museum[1][0]}(${f(E.museum[1][1])}건), ${E.museum[2][0]}(${f(E.museum[2][1])}건) 순입니다.`]].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
-document.getElementById('et1').innerHTML='<tr><th>문양</th><th style="text-align:right">건수</th><th style="text-align:right">문양 있는 청자 중</th></tr>'+E.motif.map(([k,v])=>`<tr><td>${k}</td><td class="n">${f(v)}</td><td class="n">${p(v,dec)}%</td></tr>`).join('');
-document.getElementById('et2').innerHTML='<tr><th>기법·기형</th><th style="text-align:right">건수</th><th style="text-align:right">전체 중</th></tr>'+[...E.tech,...E.form].map(([k,v])=>`<tr><td>${k}</td><td class="n">${f(v)}</td><td class="n">${p(v,N)}%</td></tr>`).join('');
-})();
-</script>
+<script src="emu_summary.js"></script><script src="ledger.js"></script><script src="atlas2.js"></script>
+
 </body></html>

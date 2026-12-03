@@ -189,6 +189,9 @@ Object.entries(SLOTS).forEach(([id,s])=>{const sec=document.getElementById(id);i
   setInterval(next,7000);
 })();
 
+/* ── 공유 이미지 사진 출처(CC BY 표시) ── */
+(()=>{const f=$('footer .wrap')||$('footer');if(!f)return;const p=document.createElement('p');p.style.cssText='font-size:12px;opacity:.75;margin-top:14px';p.textContent='공유 이미지의 청자정 사진: 이인희, 「국립중앙박물관_00004」, 공유마당(한국저작권위원회), CC BY — 배경을 지워 사용했습니다.';f.appendChild(p)})();
+
 /* ── 긴 섹션 접기 ── */
 const fold=()=>{$$('section[id]').forEach(sec=>{if(['map-s','hist','sources','live-data'].includes(sec.id))return;if($('.ex-unfold-w',sec)||sec.dataset.exOpen)return;const w=$('.wrap',sec);if(!w||w.scrollHeight<1750)return;
   w.classList.add('ex-fold');const d=document.createElement('div');d.className='ex-unfold-w';const t=(($('h2',sec)||{}).textContent||'').split('—')[0].trim().slice(0,24);

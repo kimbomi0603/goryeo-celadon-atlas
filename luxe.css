@@ -1,0 +1,117 @@
+/* 명품관 마감 — 전체에 덧입히는 층. 진열실의 정적, 금빛 가는 선, 넉넉한 여백 */
+:root{--gold2:light-dark(#b8955f,#d4b483);--plinth:light-dark(#efe9dc,#151d19)}
+html{scroll-padding-top:84px}
+body{text-rendering:optimizeLegibility;font-feature-settings:"palt" 1}
+p,li,.lead{text-wrap:pretty}
+h2{text-wrap:balance}
+
+/* 상단 진행선 */
+#lx-prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold2),#e6cf9f);z-index:80;transition:width .12s linear}
+
+/* 머리띠: 메뉴는 '목차' 단추 하나로 */
+header.bar nav.m{display:none}
+#lx-menu-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:12px;font:400 12px "Noto Sans KR",sans-serif;letter-spacing:.32em;padding:10px 4px;color:inherit}
+#lx-menu-btn i{display:inline-block;width:26px;height:1px;background:currentColor;position:relative;transition:width .4s}
+#lx-menu-btn i::after{content:"";position:absolute;left:0;top:6px;width:16px;height:1px;background:currentColor;transition:width .4s}
+#lx-menu-btn:hover i{width:34px}#lx-menu-btn:hover i::after{width:34px}
+#lx-menu-btn:focus-visible{outline:1px solid var(--gold2);outline-offset:6px}
+.lx-right{display:flex;align-items:center;gap:26px}
+.lx-right a.en-link{font:italic 400 15px "Cormorant Garamond",serif;letter-spacing:.14em;text-decoration:none;opacity:.8}
+.lx-right a.en-link:hover{opacity:1}
+
+/* 전체 목차 */
+#lx-menu{position:fixed;inset:0;z-index:90;background:#0a110e;color:#ebe5d8;display:grid;grid-template-rows:auto 1fr auto;padding:28px max(5vw,20px) 34px;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;overflow:auto}
+#lx-menu.open{opacity:1;visibility:visible}
+#lx-menu .top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(201,168,120,.35);padding-bottom:20px}
+#lx-menu .top .mark{color:#ebe5d8}
+#lx-menu .close{all:unset;cursor:pointer;font:400 12px "Noto Sans KR",sans-serif;letter-spacing:.32em;color:#c9a878;padding:8px}
+#lx-menu ol{list-style:none;margin:0;padding:40px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 56px;align-content:start;counter-reset:mi}
+#lx-menu li{border-bottom:1px solid rgba(235,229,216,.1)}
+#lx-menu li a{display:grid;grid-template-columns:3.2em minmax(0,1fr);align-items:baseline;gap:8px;padding:16px 0;text-decoration:none;transition:padding .35s,color .35s}
+#lx-menu li a .no{font:400 15px "Cormorant Garamond",serif;color:#c9a878;letter-spacing:.08em}
+#lx-menu li a .t{font:400 clamp(19px,2vw,23px)/1.35 "Nanum Myeongjo",serif}
+#lx-menu li a .k{display:block;font:italic 400 14px "Cormorant Garamond",serif;color:#8f9a91;letter-spacing:.06em;margin-top:2px}
+#lx-menu li a:hover{padding-left:12px;color:#fff}
+#lx-menu .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12px;color:#8f9a91;border-top:1px solid rgba(201,168,120,.35);padding-top:18px}
+#lx-menu .foot a{color:#c9a878}
+body.lx-lock{overflow:hidden}
+
+/* 절 제목: 더 넓은 숨, 더 가는 선 */
+section .wrap>h2{font-size:clamp(34px,4.8vw,64px);line-height:1.16;margin-bottom:28px}
+section .wrap>.kick{margin-bottom:26px}
+section .wrap>.lead{font-size:17px;line-height:1.95;max-width:62ch}
+section{padding-top:clamp(96px,12vw,190px);padding-bottom:clamp(96px,12vw,190px)}
+section+section{border-top:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+section.dark+section,section+section.dark{border-top:0}
+
+/* 카드·목록 마감 */
+.it{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.it:hover{transform:translateY(-4px);box-shadow:0 22px 44px -26px rgba(14,19,17,.45);z-index:1}
+.list .li b a,.list .li span a{text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--gold2) 60%,transparent)}
+.chip{transition:border-color .3s,background .3s,color .3s}
+
+/* 총취합 현황 */
+#sources .tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:64px}
+#sources .tot div{padding:40px 24px 32px;border-left:1px solid var(--line)}#sources .tot div:first-child{border-left:0;padding-left:0}
+#sources .tot b{display:block;font:300 clamp(42px,5.4vw,78px)/1 "Cormorant Garamond",serif;letter-spacing:-.02em}
+#sources .tot span{font-size:12.5px;color:var(--sub);letter-spacing:.12em}
+#sources .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+#sources h3{font:400 13px "Noto Sans KR",sans-serif;letter-spacing:.26em;color:var(--gold2);margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+#sources .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:15px 0;border-bottom:1px solid var(--line);align-items:baseline}
+#sources .row b{font:400 16px/1.45 "Nanum Myeongjo",serif}
+#sources .row .n{font:400 24px "Cormorant Garamond",serif;text-align:right;white-space:nowrap}
+#sources .row small{grid-column:1/-1;color:var(--sub);font-size:12.5px;line-height:1.6}
+#sources .row small a{color:inherit}
+#sources .st{display:inline-block;font-size:10.5px;letter-spacing:.14em;padding:1px 8px;border:1px solid currentColor;margin-left:8px;vertical-align:2px;color:var(--cel)}
+#sources .st.w{color:var(--gold2)}#sources .st.x{color:var(--sub)}
+@media(max-width:980px){#sources .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){#sources .tot{grid-template-columns:repeat(2,minmax(0,1fr))}#sources .tot div:nth-child(3){border-left:0;padding-left:0}#sources .tot div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* 전 세계 소장 갤러리 */
+#world .wf{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
+#world .wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:clamp(18px,2.4vw,34px)}
+#world .wc{text-decoration:none;display:flex;flex-direction:column;gap:14px}
+#world .wc .pl{aspect-ratio:4/5;background:radial-gradient(70% 60% at 50% 42%,#26302b,#0e1512);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+#world .wc .pl::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,168,120,0);transition:border-color .6s}
+#world .wc:hover .pl::after{border-color:rgba(201,168,120,.55)}
+#world .wc img{width:100%;height:100%;object-fit:contain;padding:18px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+#world .wc:hover img{transform:scale(1.05)}
+#world .wc .pl .ni{font:italic 400 15px "Cormorant Garamond",serif;color:#7f8a83;text-align:center;padding:0 18px;line-height:1.5}
+#world .wc .cap{display:flex;flex-direction:column;gap:3px}
+#world .wc .cap b{font:400 15px/1.5 "Nanum Myeongjo",serif;color:#ebe5d8}
+#world .wc .cap span{font-size:12px;color:#a3ab9f;letter-spacing:.02em}
+#world .wc .cap em{font:italic 400 14px "Cormorant Garamond",serif;color:#c9a878;font-style:italic}
+#world .wmore{margin-top:40px;border-color:#c9a878;color:#ebe5d8}
+#world .wmore:hover{background:#c9a878;color:#0a110e}
+#world .wtools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+#world input[type=search]{color:#ebe5d8;border-bottom-color:#c9a878}
+#world .chip{color:#ebe5d8;border-color:#3a463f}
+#world .chip[aria-pressed=true]{background:#c9a878;color:#0a110e;border-color:#c9a878}
+#world .lit{margin-top:80px}
+#world .lit .li b a{color:#ebe5d8}
+
+/* 만든 사람 */
+#about .people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:10px}
+#about .people>div{background:var(--bg);padding:clamp(26px,3.4vw,46px)}
+#about .people .role{font:italic 400 16px "Cormorant Garamond",serif;color:var(--gold2);letter-spacing:.08em}
+#about .people h3{font:400 clamp(24px,2.6vw,32px)/1.3 "Nanum Myeongjo",serif;margin:8px 0 14px}
+#about .people p{margin:0;color:var(--sub);font-size:15px;line-height:1.9}
+#about .people .go{display:inline-block;margin-top:22px;font-size:12.5px;letter-spacing:.2em;text-decoration:none;border-bottom:1px solid var(--gold2);padding-bottom:4px}
+#about .shop{margin-top:22px;font-size:14px;color:var(--sub)}
+@media(max-width:760px){#about .people{grid-template-columns:minmax(0,1fr)}}
+
+/* 맨 위로 */
+#lx-top{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border:1px solid var(--gold2);background:color-mix(in srgb,var(--bg) 85%,transparent);color:var(--ink);display:flex;align-items:center;justify-content:center;font:400 18px "Cormorant Garamond",serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;backdrop-filter:blur(8px)}
+#lx-top.on{opacity:1;visibility:visible}
+
+/* 바닥글 */
+footer .lx-foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,64px);margin-top:10px}
+footer .lx-foot h4{font:400 12px "Noto Sans KR",sans-serif;letter-spacing:.26em;color:#c9a878;margin:0 0 12px}
+footer .lx-foot a{color:#d9d1bf;text-decoration:none;border-bottom:1px solid rgba(201,168,120,.35)}
+@media(max-width:860px){footer .lx-foot{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#lx-menu,#lx-top,#world .wc img{transition:none}}
+@media (max-width:760px){table.lg2,#mht{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}#map-s svg{max-width:100%}}
+html,body{overflow-x:hidden}
+#lx-menu-btn{white-space:nowrap}
+@media (max-width:560px){.lx-right a.en-link{display:none}.lx-right{gap:0}.bar .mark{letter-spacing:.18em!important;font-size:12px!important;white-space:nowrap}#lx-menu-btn{letter-spacing:.12em;gap:8px}}
+@media (max-width:560px){footer .mark{font-size:17px;letter-spacing:.2em}#world #wg{grid-template-columns:1fr 1fr!important;gap:22px 14px}#world .wc img{padding:8px}#world .wc .cap b{font-size:13px}#world .wc .cap span{font-size:11px}#world .wc .pl .ni{font-size:12px}}

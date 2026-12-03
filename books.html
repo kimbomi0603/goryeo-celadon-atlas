@@ -55,13 +55,13 @@ h2 small{display:block;font:italic 400 16px "Cormorant Garamond",serif;color:var
 footer{padding:50px 0 70px;color:var(--mute);font-size:13px}
 </style></head><body>
 <header class="bar"><div class="wrap"><a class="brand" href="index.html">GORYEO CELADON ATLAS</a>
-<nav class="nav"><a href="index.html">지도·컬렉션</a><a href="motif.html">문양 도감</a><a href="restore.html">파편 복원</a><a href="#tile">청자 기와</a><a href="#jun">준(樽)</a><a href="#books">서적</a></nav></div></header>
+<nav class="nav"><a href="index.html">지도·컬렉션</a><a href="motif.html">문양 도감</a><a href="restore.html">파편 복원</a><a href="#tile">청자 기와</a><a href="#jun">준(樽)</a><a href="#life">생활 속 청자</a><a href="#books">서적</a></nav></div></header>
 
 <div class="wrap">
 <div class="hero"><em>Texts &amp; Books</em>
 <h1>청자 문헌·서적</h1>
 <p>청자는 그릇만이 아니었습니다. 지붕을 덮은 기와였고, 벽을 꾸민 도판이었고, 꿀과 참기름을 실어 나른 항아리였습니다. 그 근거가 되는 기록과 발굴, 그리고 청자를 다룬 책을 출처와 함께 모읍니다.</p>
-<div class="idx"><a href="#tile">① 건축에 쓰인 청자 — 기와와 청자판</a><a href="#jun">② 매병의 옛 이름, 준(樽)</a><a href="#books">③ 청자 서적·도록·보고서</a></div></div>
+<div class="idx"><a href="#tile">① 건축에 쓰인 청자 — 기와와 청자판</a><a href="#jun">② 매병의 옛 이름, 준(樽)</a><a href="#life">③ 생활 속 청자 — 앉고, 눕고, 쓰고, 바르고</a><a href="#books">④ 청자 서적·도록·보고서</a></div></div>
 
 <section id="tile"><h2><small>Celadon in Architecture</small>건축에 쓰인 청자 — 기와와 청자판</h2>
 <p class="lead">『고려사』의 한 줄 기록이 800년 뒤 강진 가마터 발굴로 입증됐습니다. 청자 기와는 강진에서 구워 개경 궁궐로 올라갔고, 절터와 바닷속에서도 나왔습니다.</p>
@@ -73,6 +73,11 @@ footer{padding:50px 0 70px;color:var(--mute);font-size:13px}
 <section id="jun"><h2><small>Maebyeong was called Jun</small>매병의 옛 이름, 준(樽)</h2>
 <p class="lead">‘매병(梅甁)’은 뒷날 붙은 이름입니다. 고려 사람들은 이 그릇을 ‘준(樽)’이라 불렀고, 술만이 아니라 꿀과 참기름을 담아 날랐습니다. 바닷속에서 나온 대나무 화물표가 그 증거입니다.</p>
 <ul class="tl" id="tl-jun"></ul>
+</section>
+
+<section id="life"><h2><small>Celadon in Daily Life</small>생활 속 청자 — 앉고, 눕고, 쓰고, 바르고</h2>
+<p class="lead">고려 사람들은 청자에 앉고, 청자를 베고 눕고, 청자로 글을 쓰고 화장을 했습니다. 병과 항아리 너머, 쓰임이 확인되는 청자를 모았습니다.</p>
+<ul class="tl" id="tl-life"></ul>
 </section>
 
 <section id="books"><h2><small>Bibliography</small>청자 서적·도록·보고서</h2>
@@ -139,9 +144,21 @@ const BOOKS=[
 ["논문","고려시대 청자화분 연구","KCI 등재 논문","","","https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002512601","KCI"],
 ["논문","The Origin and Symbolic Meanings: Designs on the 12th century Goryeo Celadon Roof Tiles","The Review of Korean Studies 24-1","","청자 기와 문양을 다룬 영문 논문","https://oak.go.kr/central/journallist/journaldetail.do?article_seq=25082","OAK 국가리포지터리"]
 ];
+const LIFE=[
+["앉다 — 청자 의자","고리무늬를 뚫어 새긴 청자 의자가 전합니다. 왕족·귀족이 술이나 차를 마실 때 쓴 것으로 보이며, 화분대나 받침으로 보는 견해도 있습니다.","https://www.khan.co.kr/article/201812071701005","경향신문 「도재기의 천년향기」(2018)"],
+["눕다 — 청자 베개","사자 두 마리가 머리판을 받치는 ‘청자 쌍사자형 베개’(보물, 리움 소장)와 국립중앙박물관의 ‘청자 상감모란구름학무늬 베개’가 있습니다. 낮잠용으로 추정됩니다.","https://www.khan.co.kr/article/201812071701005","경향신문 「도재기의 천년향기」"],
+["연주하다 — 청자 피리와 장구","청자로 구운 피리와 장구가 전합니다. 미국 메트로폴리탄박물관의 청자 피리는 길이 36.5cm에 구멍이 7개이고, 구름·학·국화 무늬로 꾸몄습니다.","https://www.khan.co.kr/article/201812071701005","경향신문 「도재기의 천년향기」"],
+["쓰다 — 벼루·연적·붓꽂이·도장","연적, 벼루, 붓꽂이, 먹항아리, 도장까지 청자로 만들었습니다. ‘청자 상감신축명 국화모란문 벼루’(보물)에는 만든 때와 만든 이, 쓰는 이를 적은 글이 있습니다.","https://www.khan.co.kr/article/201812071701005","경향신문 「도재기의 천년향기」"],
+["강진에서 개경으로 — 두꺼비 모양 벼루","‘청자 퇴화문 두꺼비모양 벼루’(보물)는 함께 나온 목간으로 보아 강진에서 만들어 개경으로 실어 가던 것입니다.","https://v.daum.net/v/gcPEcdIlry","경향신문 「도재기의 천년향기」"],
+["약을 담다 — ‘상약국’ 합","뚜껑과 몸체에 ‘尙藥局’ 글자를 새긴 청자 합(보물, 국립중앙박물관)입니다. 높이 9.3cm. 왕실의 약을 맡은 관청 이름이어서 약을 담던 그릇으로 여겨집니다.","https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaKdcd=12&ccbaAsno=10230000&ccbaCtcd=11","국가유산포털"],
+["바르다 — 화장품을 담은 모자합","큰 합 안에 작은 합 다섯 개가 들어가는 ‘청자 상감국화모란당초문 모자합’(보물, 간송미술관)은 화장품 그릇으로 추정됩니다. 부안 유천리 가마터에서 비슷한 조각이 나왔습니다.","https://ko.wikipedia.org/wiki/%EC%B2%AD%EC%9E%90_%EC%83%81%EA%B0%90%EA%B5%AD%ED%99%94%EB%AA%A8%EB%9E%80%EB%8B%B9%EC%B4%88%EB%AC%B8_%EB%AA%A8%EC%9E%90%ED%95%A9","위키백과(국가유산 해설)"],
+["마시다 — 차와 술의 그릇","국립광주박물관 특별전 「고려음, 청자에 담긴 차와 술 문화」(2021.12.13~2022.3.20)는 청자 다구와 주기 250여 점으로 고려 사람들이 청자를 어떻게 썼는지 보여 줬습니다.","https://culture.seoul.co.kr/news/newsView.php?id=20211213500083","서울신문"],
+["빌다 — 정병","부처에게 올리는 깨끗한 물을 담는 정병도 청자로 만들었습니다. ‘청자 상감연지원앙문 정병’(국보, 간송미술관)은 높이 37.0cm입니다.","http://www.heritage.go.kr/heri/cul/culSelectDetail.do?pageNo=1_1_2_0&ccbaCpno=1111100660000","국가유산포털"],
+["그리고 — 변기까지","연꽃무늬를 새긴 청자 변기도 전합니다. 2012년 국립중앙박물관 「천하제일 비색청자」전은 식기·변기·의자·베개와 청자 기와, 장식용 자판을 함께 냈습니다.","https://www.khan.co.kr/article/201210152109005","경향신문(2012)"]
+];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tl=(id,a)=>document.getElementById(id).innerHTML=a.map(r=>`<li><b>${esc(r[0])}</b><p>${esc(r[1])} ${S(r[2],esc(r[3]))}</p></li>`).join('');
-tl('tl-tile',TILE);tl('tl-jun',JUN);
+tl('tl-tile',TILE);tl('tl-jun',JUN);tl('tl-life',LIFE);
 let cat='전체';const cats=['전체',...new Set(BOOKS.map(b=>b[0]))];
 const chips=document.getElementById('chips'),q=document.getElementById('q');
 function draw(){const k=q.value.trim().toLowerCase();

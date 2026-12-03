@@ -182,7 +182,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 </head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a><a href="#data">인용</a><a href="en.html">EN</a></nav></header>
+<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="#minhwa">민화</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a><a href="#data">인용</a><a href="en.html">EN</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -268,6 +268,16 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <p class="mt" style="margin-top:26px">문양의 뜻은 도자사에서 일반적으로 쓰는 해석입니다. 집계 기준일 2026년 12월 2일(국가유산청 API 수집일) · 이름에 적힌 낱말만 세었으므로 이름에 문양이 빠진 유물은 집계되지 않습니다.</p>
 <p style="margin-top:18px"><a class="cta2" href="motif_items.csv" download>유물별 문양·기법·기형 목록 내려받기(CSV)</a> <a class="cta2" href="motif_counts.csv" download>문양 집계표 내려받기(CSV)</a></p>
+</div></section>
+
+<section id="minhwa"><div class="wrap">
+<p class="kick">Auspicious motifs</p>
+<h2>길상의 문양 — 청자에서 민화로</h2>
+<p class="lead">고려청자에 새긴 모란·연꽃·학·국화는 조선의 민화에서 다시 그려졌습니다. 복과 장수, 부귀를 비는 길상(吉祥)의 뜻이 그릇에서 그림으로 이어진 것입니다. e뮤지엄에서 조선시대 그림 가운데 이름에 소재가 적힌 <span id="mhN"></span>점을 내려받아(2026년 12월 3일) 청자와 같은 문양으로 견주었습니다.</p>
+<div style="overflow-x:auto"><table class="lg2" id="mht"></table></div>
+<h3 class="sub" style="margin-top:50px">민화에서 새로 커진 소재</h3>
+<div class="notes" id="mhx" style="margin-top:14px"></div>
+<p class="mt" style="margin-top:22px">조선 그림은 e뮤지엄에서 모란도·연화도·화조도·송학도·민화 등 낱말로 찾은 것을 모은 자료라 조선 회화 전체는 아닙니다. 소장처는 <span id="mhm"></span> 순입니다. 문양의 뜻은 미술사에서 일반적으로 쓰는 해석입니다. 이 사이트를 운영하는 김보배는 2023년 민화공모전 대상 수상 작가로, 청자 문양과 민화 도상을 함께 연구합니다.</p>
 </div></section>
 
 <section id="emu"><div class="wrap">
@@ -678,6 +688,6 @@ document.getElementById('mn').innerHTML=[
 ].map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
 })();
 </script>
-<script src="emu_summary.js"></script><script src="ledger.js"></script><script src="atlas2.js"></script>
+<script src="emu_summary.js"></script><script src="ledger.js"></script><script src="minhwa.js"></script><script src="atlas2.js"></script>
 
 </body></html>

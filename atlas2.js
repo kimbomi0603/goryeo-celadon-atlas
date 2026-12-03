@@ -60,3 +60,16 @@ $('dt').innerHTML='<tr><th>데이터</th><th>건수</th><th>원자료</th><th>�
 // 8) 문양과 상품(비취에 물들다) — 문양 줄을 누를 때 함께 보여 준다
 window.MOTIF_PROD={'국화':[['고려청자 자석 책갈피(국화문)','https://art1987.kr/products.html']],'모란':[['청자 모란 시리즈 생활식기(반상기·찬기·접시·머그·다기)','https://art1987.kr/tableware.html'],['청자 상감 모란문 매병·주병(작품)','https://art1987.kr/works.html']],'당초(덩굴)':[['청자 당초문 코스터','https://art1987.kr/tableware.html'],['청자 상감 모란당초문 매병(작품)','https://art1987.kr/works.html']],'연꽃(연화·연판·연지)':[['청자 연꽃 디저트볼','https://art1987.kr/tableware.html'],['연잎형 청자 반상기 세트·다기','https://art1987.kr/products.html']],'학·운학':[['상감 운학문 매병·주병','https://art1987.kr/products.html'],['청자 와인잔 「운학잔」','https://art1987.kr/products.html'],['운학문 실크 넥타이·트윌리 스카프','https://art1987.kr/products.html'],['고려청자 자석 책갈피(운학문)','https://art1987.kr/products.html']],'버드나무·물가 풍경':[['청자 유문 매병 · 청자 상감 포류수금문 정병(작품)','https://art1987.kr/works.html']],'앵무':[],'용·봉황':[['청자 운룡문 매병(작품)','https://art1987.kr/works.html']],'대나무·매화':[['청자 매화꽃 커트러리 받침대','https://art1987.kr/tableware.html']],'초화·화문(꽃·풀 일반)':[['청자 상감 초화문 매병(작품)','https://art1987.kr/works.html']]};
 window.motifShow&&window.motifShow(0);
+
+// 9) 길상의 문양 — 청자에서 민화로
+(()=>{const M=window.MINHWA,E=window.EMU_MOTIF;if(!M||!E)return;
+const es=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const f=n=>Number(n).toLocaleString(),$=id=>document.getElementById(id);
+const G={'국화':['장수, 숨어 사는 선비의 절개','국화도'],'모란':['부귀영화','모란도, 모란병풍'],'연꽃(연화·연판·연지)':['청자에서는 불교의 청정, 민화에서는 자손 번창과 화목','연화도'],'학·운학':['장수, 고고함','송학도, 군학도'],'버드나무·물가 풍경':['물가의 평화로움. 민화의 노안도(갈대와 기러기)는 편안한 노후를 뜻함','노안도'],'용·봉황':['권위, 태평성대, 나쁜 기운을 막음','운룡도, 봉황도'],'대나무·매화':['절개, 맑음','묵죽도, 매화도'],'초화·화문(꽃·풀 일반)':['풀과 벌레는 다산과 번성','초충도, 화훼도'],'앵무':['금실 좋은 부부. 고려 초기 청자에 많고 조선 그림에서는 드묾',''],'당초(덩굴)':['끊이지 않고 이어짐. 그림의 소재라기보다 그릇의 무늬',''] };
+$('mhN').textContent=f(M.N);
+$('mht').innerHTML='<tr><th>문양</th><th>길상의 뜻</th><th style="text-align:right">고려 청자</th><th style="text-align:right">조선 그림</th><th>민화에서의 이름</th></tr>'+E.motif.map(([k,v])=>{const m=M.m[k]||{n:0},g=G[k]||['',''];return`<tr><td><b>${es(k.split('(')[0])}</b></td><td>${es(g[0])}</td><td class="n" style="text-align:right;white-space:nowrap">${f(v)}건</td><td class="n" style="text-align:right;white-space:nowrap">${m.n?f(m.n)+'점':'—'}</td><td>${es(g[1])}</td></tr>`}).join('');
+$('mhx').innerHTML=M.x.map(a=>`<div><b>${f(a[1])}점</b>${es(a[0])}</div>`).join('');
+$('mhm').textContent=M.mus.slice(0,4).map(a=>a[0]+' '+f(a[1])+'점').join(', ');
+const add=()=>{const mp=$('mp');if(!mp)return;const h=mp.querySelector('h3');if(!h)return;const k=h.textContent,m=M.m[k];const old=mp.querySelector('.mhadd');if(old)old.remove();if(!m||!m.n)return;
+mp.insertAdjacentHTML('beforeend',`<div class="mhadd"><h4 class="sub" style="margin:34px 0 8px;font-size:19px">민화로 이어진 문양 — 조선 그림 ${f(m.n)}점</h4><p class="mt" style="margin:0 0 6px">${es((G[k]||[''])[0])}</p><div class="ol" style="margin-top:0">${m.ex.map(e=>`<a href="https://www.emuseum.go.kr/detail?relicId=${encodeURIComponent(e[0])}" target="_blank" rel="noopener">${es(e[1])}<span>${es(e[2])}</span></a>`).join('')}</div></div>`)};
+$('mc').addEventListener('click',()=>setTimeout(add,0));add();
+})();

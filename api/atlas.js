@@ -28,7 +28,7 @@ async function get(url, opt = {}) {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), opt.timeout || 15000);
   try {
-    const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': 'Mozilla/5.0 celadon-atlas', Accept: opt.accept || '*/*' } });
+    const r = await fetch(url, { signal: ctl.signal, headers: { 'User-Agent': opt.ua || 'Mozilla/5.0 celadon-atlas', Accept: opt.accept || '*/*' } });
     const text = await r.text();
     LAST.text = text; LAST.status = r.status;
     return { status: r.status, text };
@@ -143,12 +143,12 @@ const S = {
     const n = Math.min(+q.n || 100, 100);
     const out = { total: 0, items: [], std: { total: 0, items: [] } };
     const tasks = [];
-    if (process.env.OPENDICT_API_KEY) tasks.push(get(`https://opendict.korean.go.kr/api/search?${qs({ key: process.env.OPENDICT_API_KEY, q: w, req_type: 'json', num: n, start: q.page || 1, advanced: 'y', method: 'include' })}`).then(r => {
+    if (process.env.OPENDICT_API_KEY) tasks.push(get(`https://opendict.korean.go.kr/api/search?${qs({ key: process.env.OPENDICT_API_KEY, q: w, req_type: 'json', num: n, start: q.page || 1, advanced: 'y', method: 'include' })}`, { ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', accept: 'application/json' }).then(r => {
       const c = JSON.parse(r.text).channel || {};
       out.total = Number(c.total || 0);
       out.items = (c.item || []).flatMap(it => (it.sense || []).map(s => ({ word: it.word, def: s.definition, pos: s.pos, cat: s.cat, origin: s.origin, type: s.type, link: s.link })));
     }).catch(e => { out.err = '우리말샘 응답 오류'; }));
-    if (process.env.STDICT_API_KEY) tasks.push(get(`https://stdict.korean.go.kr/api/search.do?${qs({ key: process.env.STDICT_API_KEY, q: w, req_type: 'json', num: n, advanced: 'y', method: 'include' })}`).then(r => {
+    if (process.env.STDICT_API_KEY) tasks.push(get(`https://stdict.korean.go.kr/api/search.do?${qs({ key: process.env.STDICT_API_KEY, q: w, req_type: 'json', num: n, advanced: 'y', method: 'include' })}`, { ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36', accept: 'application/json' }).then(r => {
       const t = r.text.trim();
       if (!t.startsWith('{')) { out.std.note = t.slice(0, 80); return; }
       const c = JSON.parse(t).channel || {};

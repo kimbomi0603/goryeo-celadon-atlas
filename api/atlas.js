@@ -182,7 +182,9 @@ module.exports = async (req, res) => {
     const data = await fn(q);
     // 점검용: raw=1이면 원 응답 앞부분을 함께 돌려준다(인증키는 가림)
     if (q.raw === '1') data.raw = { status: LAST.status, head: LAST.text.slice(0, 900).replace(/serviceKey=[^&"'\s]+/g, 'serviceKey=***') };
-    res.setHeader('Cache-Control', 's-maxage=21600, stale-while-revalidate=86400');
+    // 빈 결과·오류는 오래 담아 두지 않는다
+    const empty = data.err || (Array.isArray(data.items) && !data.items.length);
+    res.setHeader('Cache-Control', empty ? 's-maxage=60' : 's-maxage=21600, stale-while-revalidate=86400');
     res.status(200).end(JSON.stringify({ ok: true, source: q.s, ...data }));
   } catch (e) {
     // 오류 메시지에 인증키가 섞이지 않도록 원인만 짧게 남긴다

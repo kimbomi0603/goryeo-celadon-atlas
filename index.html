@@ -379,7 +379,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="live-data"><div class="wrap">
 <p class="kick">Live public data</p>
 <h2>공공데이터로 바로 보는 청자</h2>
-<p class="lead">국가유산청, 국립해양유산연구소, 국립무형유산원, 전남광주통합특별시가 내는 자료를 이 페이지가 직접 불러옵니다. 탭을 고르면 그때 받아 옵니다. 항목을 누르면 해설과 사진, 원문이 열립니다.</p>
+<p class="lead">국가유산청, 국립해양유산연구소, 국립무형유산원, 국립중앙도서관, 국립국어원, 전남광주통합특별시가 내는 자료를 이 페이지가 직접 불러옵니다. 탭을 고르면 그때 받아 옵니다. 항목을 누르면 해설과 사진, 원문이 열립니다.</p>
 <div class="tools" id="ldTabs" role="tablist">
 <button class="chip" type="button" data-t="kh" aria-pressed="true">국보·보물 해설과 사진</button>
 <button class="chip" type="button" data-t="sea" aria-pressed="false">수중발굴 보고서·영상</button>
@@ -387,6 +387,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <button class="chip" type="button" data-t="ev" aria-pressed="false">이달의 국가유산 행사</button>
 <button class="chip" type="button" data-t="jn" aria-pressed="false">강진 고려청자박물관</button>
 <button class="chip" type="button" data-t="nl" aria-pressed="false">국립중앙도서관 문헌</button>
+<button class="chip" type="button" data-t="dict" aria-pressed="false">청자 낱말 풀이</button>
 </div>
 <div class="tools" id="ldTools"></div>
 <p class="mt" id="ldCnt" style="color:var(--sub);font-size:13px;margin:0 0 12px"></p>
@@ -680,6 +681,18 @@ const T={
    body.innerHTML=more?body.innerHTML.replace(/<\/div>$/,rows+'</div>'):'<div class="list">'+rows+'</div>';
   }catch(e){if(my===SEQ)fail()}};
   nGo.onclick=()=>run(false);nQ.onkeydown=e=>{if(e.key==='Enter')run(false)};nMore.onclick=()=>{pg++;run(true)};await run(false);
+ },
+ async dict(){
+  tools.innerHTML='<input type="search" id="dQ" value="청자" aria-label="낱말 검색"><button class="chip" id="dGo" type="button">찾기</button><span style="font-size:13px;color:var(--sub)">예: 상감, 매병, 비색, 강진, 요지</span>';
+  src.textContent='출처: 국립국어원 우리말샘·표준국어대사전 Open API. 낱말을 누르면 사전 원문이 열립니다.';
+  const run=async()=>{const my=++SEQ;cnt.textContent='불러오는 중…';try{const d=await A({s:'dict',q:dQ.value||'청자',n:100});if(my!==SEQ)return;
+   const w=dQ.value||'청자';const want=/공예|역사|미술|지명|고유|건설|광업|화학/;
+   const sorted=[...d.items].sort((a,b)=>(want.test(b.cat||'')?1:0)-(want.test(a.cat||'')?1:0));
+   cnt.textContent=`우리말샘 '${w}' 낱말 ${d.total.toLocaleString()}건 중 ${d.items.length}개 뜻풀이${d.std&&d.std.total?` · 표준국어대사전 ${d.std.total}건`:''}`;
+   const row=o=>li(String(o.word||'').replace(/\^/g,' ').replace(/-/g,''),esc(o.def||''),esc([o.origin,o.pos,o.cat,o.type].filter(Boolean).join(' · ')),o.link);
+   body.innerHTML=(d.std&&d.std.items&&d.std.items.length?'<h3 class="sub">표준국어대사전</h3><div class="list">'+d.std.items.map(row).join('')+'</div><h3 class="sub" style="margin-top:36px">우리말샘(전문어·지명·옛말 포함)</h3>':'')+'<div class="list">'+(sorted.map(row).join('')||'<p class="mt">결과가 없습니다.</p>')+'</div>';
+  }catch(e){if(my===SEQ)fail()}};
+  dGo.onclick=run;dQ.onkeydown=e=>{if(e.key==='Enter')run()};await run();
  },
  async jn(){
   tools.innerHTML='<input type="search" id="jQ" value="청자" aria-label="박물관 검색"><button class="chip" id="jGo" type="button">찾기</button>';

@@ -137,6 +137,27 @@ const S = {
     if (t.startsWith('{')) { const j = JSON.parse(t); return { total: Number(j.total || 0), items: j.result || [] }; }
     return { total: Number(tagVal(t, 'total') || 0), items: xmlItems(t, 'item') };
   },
+  // 국립국어원 우리말샘·표준국어대사전: 청자 관련 낱말 풀이
+  async dict(q) {
+    const w = (q.q || '청자').slice(0, 30);
+    const n = Math.min(+q.n || 100, 100);
+    const out = { total: 0, items: [], std: { total: 0, items: [] } };
+    const tasks = [];
+    if (process.env.OPENDICT_API_KEY) tasks.push(get(`https://opendict.korean.go.kr/api/search?${qs({ key: process.env.OPENDICT_API_KEY, q: w, req_type: 'json', num: n, start: q.page || 1, advanced: 'y', method: 'include' })}`).then(r => {
+      const c = JSON.parse(r.text).channel || {};
+      out.total = Number(c.total || 0);
+      out.items = (c.item || []).flatMap(it => (it.sense || []).map(s => ({ word: it.word, def: s.definition, pos: s.pos, cat: s.cat, origin: s.origin, type: s.type, link: s.link })));
+    }).catch(e => { out.err = '우리말샘 응답 오류'; }));
+    if (process.env.STDICT_API_KEY) tasks.push(get(`https://stdict.korean.go.kr/api/search.do?${qs({ key: process.env.STDICT_API_KEY, q: w, req_type: 'json', num: n, advanced: 'y', method: 'include' })}`).then(r => {
+      const t = r.text.trim();
+      if (!t.startsWith('{')) { out.std.note = t.slice(0, 80); return; }
+      const c = JSON.parse(t).channel || {};
+      out.std.total = Number(c.total || 0);
+      out.std.items = (c.item || []).map(it => ({ word: it.word, def: it.sense?.definition, pos: it.pos, link: it.sense?.link }));
+    }).catch(e => { out.std.note = '표준국어대사전 응답 오류'; }));
+    await Promise.all(tasks);
+    return out;
+  },
   // 메트로폴리탄미술관(키 없음)
   async met(q) {
     const s = await get(`https://collectionapi.metmuseum.org/public/collection/v1/search?${qs({ q: q.q || 'celadon', geoLocation: 'Korea', hasImages: 'true' })}`);

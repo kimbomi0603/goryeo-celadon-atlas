@@ -12,14 +12,14 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}년 ${d.getMonth()
 
 /* 섹션 대표 이미지 자리. src가 비어 있으면 빈칸으로 둔다. 이미지가 준비되면 src와 cap만 채운다. */
 const SLOTS={
-  kiln:{label:'가마터 복원도',src:'',cap:''},
-  ctx:{label:'난파선 출토 장면',src:'',cap:''},
-  texts:{label:'문헌 삽화',src:'',cap:''},
-  hist:{label:'세기별 대표 기형',src:'',cap:''},
-  loot:{label:'도굴·유출의 기록',src:'',cap:''},
-  minhwa:{label:'청자에서 민화로',src:'',cap:''},
-  emu:{label:'전국 박물관의 고려청자',src:'',cap:''},
-  news:{label:'뉴스와 보도자료',src:'',cap:''}
+  kiln:{label:'가마터 복원도',src:'img/sec/kiln.jpg',cap:'강진 청자 가마 상상도 — AI 생성 이미지(Gemini)'},
+  ctx:{label:'난파선 출토 장면',src:'img/sec/ctx.jpg',cap:'서해 난파선의 청자 더미 상상도 — AI 생성 이미지(Gemini)'},
+  texts:{label:'문헌 삽화',src:'img/sec/texts.jpg',cap:'옛 기록과 청자 — AI 생성 이미지(Gemini)'},
+  hist:{label:'세기별 대표 기형',src:'img/sec/hist.jpg',cap:'시기별 기형 변화 상상도 — AI 생성 이미지(Gemini)'},
+  loot:{label:'도굴·유출의 기록',src:'img/sec/loot.jpg',cap:'흩어진 청자 — AI 생성 이미지(Gemini)'},
+  minhwa:{label:'청자에서 민화로',src:'img/sec/minhwa.jpg',cap:'청자 모란 문양에서 민화 모란도로 — AI 생성 이미지(Gemini)'},
+  emu:{label:'전국 박물관의 고려청자',src:'img/sec/emu.jpg',cap:'박물관 수장고 상상도 — AI 생성 이미지(Gemini)'},
+  news:{label:'뉴스와 보도자료',src:'img/sec/news.jpg',cap:'가마터 발굴 상상도 — AI 생성 이미지(Gemini)'}
 };
 /* 문양 도감 19종: [이름, 주소, 이름에서 찾는 낱말] */
 const MOTIF=[['국화','gukhwa','국화|국당초|국모란|국절지|국문'],['모란','moran','모란'],['당초(덩굴)','dangcho','당초'],['연꽃','yeonkkot','연화|연판|연지|연당|연꽃'],['학·운학','hak','운학|학문|학무늬'],['버드나무·물가 풍경','beodeul','양류|유로|포류|수금|버드나무|갈대'],['앵무','aengmu','앵무'],['용·봉황','yong','용문|용무늬|어룡|봉황|운봉|구룡'],['대나무·매화','juk','매죽|죽문|죽절|죽순|매화|대나무'],['풀꽃(초화)','chohwa','초화|초충|풀꽃|화훼'],['구름','gureum','운학|운문|구름'],['파도·물고기','pado','파도|파어|어문|물고기|쌍어'],['여지','yeoji','여지'],['여의두','yeouidu','여의두'],['번개무늬(뇌문)','noemun','뇌문|번개'],['포도·동자','podo','포도|동자'],['황촉규·작약','hwang','황촉규|작약'],['도철·귀면','docheol','도철|귀면'],['선·원','seon','선문|원문']];

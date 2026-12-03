@@ -154,6 +154,12 @@ const S=[
   rec:'넓게 벌어진 입, 구름무늬 몸통, 짐승 발 모양 세 다리를 갖춘 향로로 그렸습니다.',
   note:'기준 치수가 하나뿐이라 전체 크기는 추정하지 않았습니다.',
   mot:[{f:'m1099-0.png',lab:'몸통',n:'구름무늬 (운문)',s:'gureum'}]},
+ {id:'PS0100100800102900000000',no:'전주 29000',k:'29000',name:'청자 철화 풀무늬 매병 조각',form:'매병',era:'고려',place:'전라북도 전주시',mus:'국립전주박물관',
+  meas:[['남은 높이','17.5 cm'],['바닥지름','10.2 cm']],
+  desc:'매병의 아랫부분입니다. 갈색 철화 안료를 붓에 묻혀 한 번에 그은 풀잎 세 가닥이 남아 있고, 유약은 얇고 누런빛을 띱니다.',
+  rec:'파편의 붓질 그대로 끝이 말리는 풀잎을 몸통에 둘러 그린 철화 매병입니다.',
+  geo:{top:97,base:775,bx0:159,bx1:466,mx0:72,mx1:553,my:314,cw:626,ref:10.2,surv:17.5},
+  mot:[{f:'m29000-0.png',lab:'몸통',n:'풀무늬 (초문)',s:'chohwa'}]},
 ];
 const PENDING={no:'전주 29000',name:'청자 철화 풀무늬 매병 조각',mus:'국립전주박물관',meas:'남은 높이 17.5cm · 바닥지름 10.2cm'};
 const r1=v=>Math.round(v*10)/10;
@@ -186,8 +192,7 @@ const card=(s,i)=>{
  <div class="sec"><span class="mono">02 · MOTIF READING</span><h3>이 파편에 새겨진 문양</h3><p>문양 이름을 누르면 문양 도감에서 같은 문양의 유물·통계·선 도면을 볼 수 있습니다.</p></div>
  ${mots}
  </section>`};
-document.getElementById('list').innerHTML=S.map(card).join('')+
- `<section class="spec"><div class="mono">NEXT SPECIMEN</div><div class="pending"><b>${E(PENDING.name)}</b> (${E(PENDING.mus)} ${E(PENDING.no)}, ${E(PENDING.meas)}) — 복원 예시를 준비하고 있습니다.</div></section>`;
+document.getElementById('list').innerHTML=S.map(card).join('');
 // 치수선·남은 부분 표시
 const BY={};S.forEach(s=>BY[s.k]=s);
 const draw=box=>{const s=BY[box.dataset.k],g=s.geo,img=box.querySelector('img');if(!g||!img.naturalWidth)return;

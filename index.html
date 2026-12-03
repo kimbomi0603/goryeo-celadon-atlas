@@ -2,9 +2,9 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고려청자 아틀라스 · Goryeo Celadon Atlas</title>
-<meta name="description" content="고려청자의 가마터, 출토지, 국보·보물·시도지정 유산의 소장처를 지도와 함께 한눈에 보는 아카이브">
+<meta name="description" content="천하제일로 불린 고려청자의 가마터와 출토지, 문양, 국보·보물, 세계 박물관 소장품을 공공데이터로 한데 모은 아카이브">
 <meta property="og:title" content="고려청자 아틀라스 · Goryeo Celadon Atlas">
-<meta property="og:description" content="가마터에서 박물관까지, 고려청자의 지도">
+<meta property="og:description" content="천하제일 고려청자의 모든 기록 — 가마터에서 세계의 박물관까지">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -189,7 +189,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <div>
 <p class="eyebrow">The Kingfisher Colour · 918–1392</p>
 <h1>Goryeo<br><em>Celadon</em> Atlas<small>고려청자 아틀라스</small></h1>
-<p>가마터에서 박물관까지. 고려청자가 구워진 곳, 쓰이고 묻히고 가라앉은 곳, 지금 놓여 있는 곳을 한 장의 지도에 모았습니다. 국가유산청 공개 데이터로 국보·보물·사적·시도지정 유산을 모두 불러왔습니다.</p>
+<p>구백 년 전 천하제일이라 불린 비색, 고려청자. 흙으로 빚고 불로 완성한 그릇이 구워진 곳, 왕실과 절에서 쓰이다 무덤과 바다에 잠든 곳, 그리고 오늘 세계의 박물관에 놓인 곳까지 한 장의 지도에 담았습니다. 국가유산청과 국립중앙박물관, 세계 박물관의 공개 데이터를 한데 모았습니다.</p>
 <a class="cta" href="#map-s">컬렉션 입장</a>
 </div>
 <div class="obj"><img id="heroimg" alt="청자 상감운학문 매병" src="https://www.khs.go.kr/unisearch/images/national_treasure/1611467.jpg"></div>
@@ -214,7 +214,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <section id="map-s"><div class="wrap">
 <p class="kick">The map</p>
-<h2>가마터 · 출토지 · 소장처</h2>
+<h2>빚은 곳, 잠든 곳, 빛나는 곳 — 가마터 · 출토지 · 소장처</h2>
 <p class="lead">가마터 좌표는 국가유산청 지정 정보의 좌표입니다. 수중 출토지와 무덤·궁성은 읍·면 수준의 근사 위치입니다. 점을 누르면 설명이 열립니다.</p>
 <div class="lay" id="lay"></div>
 <div class="play"><button class="chip" id="play" type="button">▶ 가마의 이동 재생</button><span id="phase" class="serif"></span></div>
@@ -230,7 +230,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <section id="coll" style="background:var(--card)"><div class="wrap">
 <p class="kick">The collection</p>
-<h2>국가·시도 지정 청자 전체</h2>
+<h2>나라가 지켜 온 명품 — 국가·시도 지정 청자 전체</h2>
 <p class="lead">국가유산청 국가유산 검색 API에서 이름에 '청자'가 들어간 지정 유산과 청자 가마터를 모두 불러왔습니다(2026년 12월 2일 수집). 사진을 누르면 국가유산포털 원문이 열립니다.</p>
 <div class="tools"><input type="search" id="q" placeholder="이름·소장처·지역 검색 (예: 매병, 리움, 강진)" aria-label="검색">
 <select id="fk" aria-label="등급"></select><select id="fh" aria-label="소장처"></select></div>
@@ -243,7 +243,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="motif"><div class="wrap">
 <p class="kick">Motifs</p>
 <h2>고려청자 문양 — 무엇을 새기고 그렸나</h2>
-<p class="lead">국가유산청이 지정한 청자 국보·보물 88건(해제 제외)과 국외소재문화유산재단 아카이브에 공개된 국외 소장 청자 305점의 이름에서 문양·기법·기형 낱말을 세었습니다. 한 점에 문양이 여럿이면 각각 셉니다. 두 기관은 같은 것을 다르게 적어(주전자↔주자, 항아리↔호, ○○모양↔○○형, 양류↔유로) 같은 뜻으로 묶었습니다. 문양 줄을 누르면 해당 유물이 나옵니다.</p>
+<p class="lead">고려의 장인은 그릇 위에 꽃과 새, 구름과 물결을 새겨 복과 장수를 빌었습니다. 국가유산청이 지정한 청자 국보·보물 88건(해제 제외)과 국외소재문화유산재단 아카이브에 공개된 국외 소장 청자 305점의 이름에서 문양·기법·기형 낱말을 세었습니다. 한 점에 문양이 여럿이면 각각 셉니다. 두 기관은 같은 것을 다르게 적어(주전자↔주자, 항아리↔호, ○○모양↔○○형, 양류↔유로) 같은 뜻으로 묶었습니다. 문양 줄을 누르면 해당 유물이 나옵니다.</p>
 <p style="margin:22px 0 0"><a class="cta2" href="motif.html">문양 도감 열기 — 19종을 사진·확대·선 도면·다른 공예품까지</a></p>
 <p style="margin:12px 0 0"><a class="cta2" href="restore.html">파편에서 그릇으로 — 청자 조각의 실측·문양·AI 복원 예시와 도면</a></p>
 <div class="lg"><span><i style="background:var(--cel)"></i>국내 국보·보물 88건 중 비율</span><span><i style="background:var(--gold)"></i>국외 소장 305점 중 비율</span></div>
@@ -296,7 +296,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <section id="emu"><div class="wrap">
 <p class="kick">e-Museum, live</p>
-<h2>전국 박물관이 가진 고려청자 9만 9천 점</h2>
+<h2>전국 박물관이 지켜 온 고려청자 9만 9천 점</h2>
 <p class="lead">국립중앙박물관 e뮤지엄 소장품 API(공공데이터포털)에서 시대 '고려', 이름에 '청자'가 들어간 소장품은 99,432건입니다(2026년 12월 2일 조회). 그 가운데 91,932건의 소장처를 집계했습니다. 조각(편)이 2만 6천여 건으로, 바다와 가마터에서 나온 조각이 큰 몫을 차지합니다. 아래 사진은 지금 e뮤지엄에서 바로 불러옵니다.</p>
 <div class="split"><div><h3 class="sub">소장처 상위 20곳</h3><div class="rows" id="emuBy"></div><p class="mt" style="color:var(--sub);font-size:12.5px;margin-top:10px">집계 대상 91,932건(전체 99,432건 중 7,500건은 일일 호출 한도로 미집계) · 출처: 국립중앙박물관 e뮤지엄 API</p></div>
 <div><div class="tools"><input type="search" id="emuQ" placeholder="이름으로 찾기 (예: 매병, 상감, 주전자)" aria-label="e뮤지엄 검색"><button class="chip" id="emuGo" type="button">찾기</button></div>
@@ -307,7 +307,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <section id="kiln" style="background:var(--card)"><div class="wrap">
 <p class="kick">The kilns</p>
-<h2>청자를 구운 자리, 지정되지 않은 가마까지</h2>
+<h2>비색이 태어난 자리 — 지정되지 않은 가마까지</h2>
 <p class="lead">국가·시도 지정 가마터, 북한 소재 가마, 발굴됐지만 지정되지 않은 가마를 함께 실었습니다. 전국 청자 가마터는 약 450곳으로 알려져 있으나 개별 목록은 국립광주박물관 『한국가마터 발굴현황 조사 ① 고려청자』(2019)에만 있어, 여기서는 출처로 확인한 곳만 올렸습니다.</p>
 <div class="kf" id="kf"></div>
 <div class="kgrid" id="kg"></div>
@@ -316,13 +316,13 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="ctx" style="background:var(--card)"><div class="wrap">
 <p class="kick">Context of discovery</p>
 <h2>바다에서, 무덤에서, 궁궐 터에서</h2>
-<p class="lead">가마터 말고 청자가 다시 세상에 나온 자리입니다. 국립해양유산연구소 수중발굴 목록 전체와 이후 조사까지 바다 26곳, 왕릉·사찰·생활유적·해외 25곳. 난파선은 유통 경로를, 무덤과 절터는 누가 썼는지를 알려 줍니다. 위치는 근사값입니다.</p>
+<p class="lead">가마를 떠난 청자가 수백 년 뒤 다시 세상에 나온 자리입니다. 국립해양유산연구소 수중발굴 목록 전체와 이후 조사까지 바다 26곳, 왕릉·사찰·생활유적·해외 25곳. 난파선은 유통 경로를, 무덤과 절터는 누가 썼는지를 알려 줍니다. 위치는 근사값입니다.</p>
 <div class="list" id="ctxl"></div>
 </div></section>
 
 <section id="texts"><div class="wrap">
 <p class="kick">In their own words</p>
-<h2>문헌에 남은 청자</h2>
+<h2>옛 사람들이 적은 고려청자</h2>
 <p class="lead">고려 사람과 송나라 사신, 조선 조정이 청자에 대해 남긴 기록입니다. 원문이 확인된 구절은 원문을 그대로 실었습니다.</p>
 <div class="texts" id="tx"></div>
 </div></section>
@@ -334,7 +334,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <section id="loot" class="dark"><div class="wrap">
 <p class="kick">Looted and scattered</p>
-<h2>도굴과 유출의 기록</h2>
+<h2>잃어버린 것들 — 도굴과 유출의 기록</h2>
 <p class="lead">왕릉 도굴부터 통감부 시기 '고려청자광', 해저 유적 도굴과 발굴 현장 절취까지. 수사·보도로 확인된 사건만 실었습니다.</p>
 <div class="list loot" id="lt"></div>
 </div></section>
@@ -413,7 +413,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="about" style="background:var(--card)"><div class="wrap">
 <p class="kick">Who we are</p>
 <h2>만들고 운영하는 사람들</h2>
-<p class="lead">고려청자 아틀라스는 고려청자의 역사와 유래, 가마터와 출토지, 문헌, 국내외 소장품과 사진을 공공데이터와 박물관 공개 API로 한데 모아 보여 주는 곳입니다. 누구나 무료로 보고 내려받을 수 있습니다.</p>
+<p class="lead">고려청자 아틀라스는 고려청자의 역사와 유래, 가마터와 출토지, 문헌, 나라 안팎의 소장품과 사진을 공공데이터와 박물관 공개 API로 한데 모은 고려청자 종합 아카이브입니다. 누구나 무료로 보고 내려받을 수 있습니다.</p>
 <div style="border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:34px 0 36px;margin:38px 0 14px">
 <h3 class="sub" style="margin:0 0 6px">이 사이트를 만든 이유</h3>
 <p class="serif" style="font-size:clamp(20px,2.4vw,27px);line-height:1.6;margin:0 0 18px;max-width:30em">천하제일 고려청자를, 세계의 유산 목록에.</p>

@@ -19,13 +19,41 @@ h2{font:400 clamp(28px,3.6vw,40px)/1.15 "Cormorant Garamond",serif;margin:90px 0
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}th{font-weight:500;color:var(--sub);font-size:12.5px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .tw{overflow-x:auto}.cite{border-left:2px solid var(--gold);padding:14px 18px;background:var(--card);margin:18px 0}
 .mt{font-size:13px;color:var(--sub)}footer{margin-top:110px;padding:40px 0 70px;border-top:1px solid var(--line);font-size:13.5px;color:var(--sub)}
-</style></head><body>
+
+.hero2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero2 img{width:100%;max-height:520px;object-fit:contain;background:var(--card);border:1px solid var(--line);padding:12px}
+.g4{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:26px}
+.g4 a{background:var(--card);text-decoration:none;display:block;padding:0 0 14px}
+.g4 img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#e9e5da}
+.g4 b{display:block;font-weight:500;font-size:14px;line-height:1.45;padding:12px 14px 2px}.g4 span{display:block;font-size:12.5px;color:var(--sub);padding:0 14px;line-height:1.5}
+.g4 i{display:block;font:italic 15px "Cormorant Garamond",serif;color:var(--gold);padding:10px 14px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.chips a{border:1px solid var(--line);padding:8px 14px;text-decoration:none;font-size:14px}.chips a:hover{border-color:var(--gold);color:var(--gold)}
+.more{display:inline-block;margin-top:22px;border:1px solid var(--gold);padding:12px 22px;text-decoration:none;font-size:14px}.more:hover{background:var(--gold);color:#0a110e}
+@media(max-width:760px){.hero2{grid-template-columns:1fr}}
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.kceladon.com/en.html">
+</head><body>
 <header><a class="mark" href="index.html">GORYEO CELADON ATLAS</a><a href="index.html" style="font-size:13.5px">한국어</a></header>
 <main class="wrap">
-<p class="kick" style="margin-top:70px">Open data on Korean celadon</p>
+<div class="hero2"><div><p class="kick" style="margin-top:70px">Open data on Korean celadon</p>
 <h1>What did Goryeo potters carve and inlay?</h1>
 <p class="lead">The Goryeo Celadon Atlas gathers public data on Korean celadon of the Goryeo dynasty (918–1392) and classifies every object name by motif, technique and vessel form. It brings together three sources: objects designated by the Korea Heritage Service, the e-Museum catalogue of Korean museums, and pieces held abroad recorded by the Overseas Korean Cultural Heritage Foundation.</p>
+<a class="more" href="index.html#map-s">Open the map of kilns, shipwrecks and museums</a></div><img id="enhero" alt="Celadon maebyeong with inlaid cloud and crane design, National Treasure, Kansong Art Museum" src="https://www.khs.go.kr/unisearch/images/national_treasure/1611467.jpg"></div>
 <div class="figs" id="figs"></div>
+
+<h2>National Treasures in celadon</h2>
+<p class="lead">Celadon pieces designated National Treasures by the Korea Heritage Service. Names are given in Korean as registered; each card opens the official record. Photographs: Korea Heritage Service.</p>
+<div class="g4" id="nt"></div>
+
+<h2>The motif encyclopedia</h2>
+<p class="lead">Nineteen motifs, each with photographs, line drawings, find-spots and the techniques used. The pages are in Korean; images and drawings need no translation.</p>
+<div class="chips" id="mo"></div>
+<a class="more" href="restore.html">From shard to vessel — measured shards, motifs and AI-assisted reconstructions</a>
+
+<h2>Goryeo celadon in museums abroad</h2>
+<p class="lead">A selection from open-access museum APIs. The full list, with more than five hundred records, is on the Korean page.</p>
+<div class="g4" id="wm"></div>
+<a class="more" href="index.html#world">See all records from museums abroad</a>
 
 <h2>Motifs in three collections</h2>
 <p class="lead">Share of objects whose name mentions each motif. One object can carry several motifs. For the e-Museum column the base is the objects that name one of these ten motifs.</p>
@@ -46,7 +74,7 @@ table{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:18px}th,td
 <tr><td>Motif dictionary (the word rules used for tagging)</td><td></td><td>This site</td><td>3 Dec 2026</td><td><a href="motif_dictionary.json" download>JSON</a></td></tr>
 <tr><td>Register of conflicting records</td><td></td><td>This site</td><td>3 Dec 2026</td><td><a href="ledger.csv" download>CSV</a></td></tr>
 </table></div>
-<div class="cite">Kim Bobae and Kim Bomi, <i>Goryeo Celadon Atlas Dataset</i>, version 1.0, Beechuree, 3 December 2026. https://goryeo-celadon-atlas.vercel.app</div>
+<div class="cite">Kim Bobae and Kim Bomi, <i>Goryeo Celadon Atlas Dataset</i>, version 1.0, Beechuree, 3 December 2026. https://www.kceladon.com</div>
 <p class="mt">Object names, labels and file contents are in Korean. Counts rest on words in object names, so a motif that is not named is not counted.</p>
 </main>
 <footer><div class="wrap">Run by Beechuree (비취에 물들다) · Kim Bobae · Contact <a href="mailto:kimbomi891204@gmail.com">kimbomi891204@gmail.com</a></div></footer>
@@ -61,5 +89,20 @@ document.getElementById('figs').innerHTML=[[f(E.N),'Goryeo celadon records in Ko
 document.getElementById('t1').innerHTML=`<tr><th>Motif</th><th class="n">National Treasures and Treasures (${D.length})</th><th class="n">Held abroad (${O.length})</th><th class="n">Korean museums (${f(E.dict)})</th></tr>`+EN.map((n,i)=>{const a=c(D,PT[i]),b=c(O,PT[i]),e=E.motif[i][1];return`<tr><td>${n}</td><td class="n">${a} (${p(a,D.length)})</td><td class="n">${b} (${p(b,O.length)})</td><td class="n">${f(e)} (${p(e,E.dict)})</td></tr>`}).join('');
 const X=E.x.map((r,i)=>({n:EN[i],v:r[1],s:r[1][0]+r[1][1]+r[1][2]})).filter(r=>r.s>=50).sort((a,b)=>a.v[2]/a.s-b.v[2]/b.s);
 document.getElementById('t2').innerHTML='<tr><th>Motif</th><th class="n">Incised</th><th class="n">Relief</th><th class="n">Inlaid</th><th class="n">Share inlaid</th></tr>'+X.map(r=>`<tr><td>${r.n}</td><td class="n">${f(r.v[0])}</td><td class="n">${f(r.v[1])}</td><td class="n">${f(r.v[2])}</td><td class="n">${p(r.v[2],r.s)}</td></tr>`).join('');
+})();
+</script>
+<script src="world.js"></script>
+<script>
+(()=>{const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HO={'국립중앙박물관':'National Museum of Korea','간송미술관':'Kansong Art Museum','삼성문화재단(리움)':'Leeum Museum of Art','국립광주박물관':'Gwangju National Museum','이화여자대학교박물관':'Ewha Womans University Museum','개인 소장':'Private collection'};
+const FO=[['매병','Maebyeong (prunus vase)'],['주전자|주자','Ewer'],['향로','Incense burner'],['정병','Kundika (ritual sprinkler)'],['연적','Water dropper'],['항아리','Jar'],['대접','Bowl'],['기와','Roof tile'],['베개','Pillow'],['합','Lidded box'],['병','Bottle'],['완','Bowl']];
+const era=s=>{const m=String(s||'').match(/(\d+)세기\s*(전반|중반|후반)?/);if(m)return ({'전반':'early ','중반':'mid-','후반':'late '}[m[2]]||'')+m[1]+'th century';const y=String(s||'').match(/\((\d{3,4})\)/);return y?'dated '+y[1]:'Goryeo dynasty'};
+const nt=(window.HERITAGE||[]).filter(h=>h.k=='국보'&&h.img&&!h.x);
+document.getElementById('nt').innerHTML=nt.map(h=>{const f=FO.find(x=>new RegExp(x[0]).test(h.n));return`<a href="${e(h.u)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(h.img)}" alt="${e(h.n)}"><i>${f?f[1]:'Celadon'}</i><b lang="ko">${e(h.n)}</b><span>National Treasure · ${era(h.e)}</span><span>${e(HO[h.h]||h.h)}</span></a>`}).join('');
+const MO=[['Chrysanthemum','gukhwa'],['Peony','moran'],['Scrolling vine','dangcho'],['Lotus','yeonkkot'],['Crane and clouds','hak'],['Willow and waterside','beodeul'],['Parrot','aengmu'],['Dragon and phoenix','yong'],['Bamboo and plum','juk'],['Flowers and grasses','chohwa'],['Clouds','gureum'],['Waves and fish','pado'],['Lychee','yeoji'],['Ruyi heads','yeouidu'],['Thunder pattern (key fret)','noemun'],['Grapes and boys','podo'],['Sunset hibiscus and peony','hwang'],['Taotie mask','docheol'],['Lines and circles','seon']];
+document.getElementById('mo').innerHTML=MO.map(m=>`<a href="motif.html#${m[1]}">${m[0]}</a>`).join('');
+const MU={'메트로폴리탄미술관':'The Metropolitan Museum of Art','클리블랜드미술관':'Cleveland Museum of Art','빅토리아앤드앨버트박물관':'Victoria and Albert Museum','시카고미술관':'Art Institute of Chicago','유로피아나 (유럽 박물관 연합)':'Europeana','스미스소니언 국립자연사박물관 외':'Smithsonian Institution','미니애폴리스미술관':'Minneapolis Institute of Art'};
+const W=(window.WORLD||{sources:[]}).sources;
+document.getElementById('wm').innerHTML=W.flatMap(s=>s.items.filter(i=>i.img).slice(0,4).map(i=>`<a href="${e(i.u)}" target="_blank" rel="noopener"><img loading="lazy" src="${e(i.img)}" alt="${e(i.t)}"><b>${e(i.t)}</b><span>${e(i.d||'')}</span><span>${e(MU[s.n]||s.n)}</span></a>`)).join('');
 })();
 </script></body></html>

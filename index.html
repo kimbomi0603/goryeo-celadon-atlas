@@ -180,6 +180,15 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 @media(max-width:760px){#motif .xr{grid-template-columns:minmax(0,1fr)}#motif .xn{text-align:left}#fm{height:380px}}
 </style>
 <link rel="stylesheet" href="luxe.css">
+<link rel="stylesheet" href="enhance.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.kceladon.com/">
+<link rel="alternate" hreflang="en" href="https://www.kceladon.com/en.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.kceladon.com/">
+<meta property="og:site_name" content="고려청자 아틀라스">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
 </head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
@@ -480,7 +489,7 @@ const C={kiln:'#5f8e7b',sea:'#2d4f6b',tomb:'#a8865a',mus:'#0e1311'};
 const LB={kiln:'지정 가마터',sea:'수중 출토지',tomb:'왕릉·사찰·생활유적',mus:'소장처'};
 let map,groups={};
 if(window.L){
-map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).setView([36.2,127.3],7);
+map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).setView([36.2,127.3],7);window.ATLAS_MAP=map;
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, © OpenStreetMap contributors',maxZoom:16}).addTo(map);L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{maxZoom:16}).addTo(map);
 const dot=(c,r)=>({radius:r,color:'#fff',weight:1.5,fillColor:c,fillOpacity:.95});
 groups.kiln=L.layerGroup(kil.map(o=>L.circleMarker([o.lat,o.lon],dot(C.kiln,o.k=='사적'?9:7)).bindPopup(`<b>${esc(o.n)}</b><br>${esc(o.k)} · ${esc(o.e)}<br>${esc(o.loc)}<br><a href="${esc(o.u)}" target="_blank" rel="noopener">국가유산포털에서 보기</a>`)));
@@ -753,4 +762,5 @@ document.getElementById('mn').innerHTML=[
 
 <script src="world.js"></script>
 <script src="luxe.js"></script>
+<script src="enhance.js"></script>
 </body></html>

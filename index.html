@@ -229,9 +229,9 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="map-s"><div class="wrap">
 <p class="kick">The map</p>
 <h2>빚은 곳, 잠든 곳, 빛나는 곳 — 가마터 · 출토지 · 소장처</h2>
-<p class="lead">가마터 좌표는 국가유산청 지정 정보의 좌표입니다. 수중 출토지와 무덤·궁성은 읍·면 수준의 근사 위치입니다. 점을 누르면 설명이 열립니다.</p>
+<p class="lead">가마터 좌표는 국가유산청 지정 정보의 좌표입니다. 수중 출토지와 무덤·궁성은 읍·면 수준의 근사 위치입니다. 해외 소장처는 고려청자 목록을 공개한 8개국 44곳으로, 「해외 소장처까지 보기」를 누르면 세계 지도로 넓어집니다. 점을 누르면 설명이 열립니다.</p>
 <div class="lay" id="lay"></div>
-<div class="play"><button class="chip" id="play" type="button">▶ 가마의 이동 재생</button><span id="phase" class="serif"></span></div>
+<div class="play"><button class="chip" id="play" type="button">▶ 가마의 이동 재생</button><button class="chip" id="worldv" type="button">🌏 해외 소장처까지 보기</button><span id="phase" class="serif"></span></div>
 <div id="map" role="region" aria-label="고려청자 지도"></div>
 </div></section>
 
@@ -362,6 +362,11 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <div class="split" style="margin-top:56px"><div><h3 class="serif" style="font-weight:400;font-size:22px;margin:0 0 6px">재단 아카이브 공개 청자 305점의 소장처</h3><p class="lead" style="margin-bottom:12px">재단 아카이브에 '청자'로 검색되는 국외문화유산 전체입니다.</p><div class="rows" id="w3"></div>
 <p style="margin-top:18px"><a class="cta2" href="overseas_celadon.csv" download>국외 청자 305점 목록 내려받기(CSV)</a> <a class="cta2" href="korea_designated_celadon.csv" download>국내 지정 청자 목록 내려받기(CSV)</a></p></div>
 <div><div class="tools"><input type="search" id="wq" placeholder="국외 청자 검색 (예: 매병, 클리블랜드, 운학)" aria-label="국외 청자 검색"></div><div class="wl" id="wl"></div><button class="more" id="wmore" type="button" style="border-color:#e9efeb;color:#e9efeb">더 보기</button></div></div>
+<h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">해외 소장처 44곳 · 고려청자 <span id="oaN"></span>점</h3>
+<p class="lead" style="margin-bottom:12px">각 박물관이 공개한 소장품 목록(API·검색), 일본 재팬서치, 유럽 유로피아나에서 고려 청자를 모두 모아 같은 문양 사전으로 읽었습니다(2026.12.4). 국외소재문화유산재단 아카이브에만 있는 6곳도 함께 셉니다. 숫자를 누르면 그 박물관의 소장품 검색이 열립니다.</p>
+<div class="tw"><table class="oat" id="oat"></table></div>
+<p style="margin-top:18px"><a class="cta2" href="overseas_celadon_all.csv" download>해외 소장 고려청자 전체 목록 내려받기(CSV)</a></p>
+<div class="tools" style="margin-top:28px"><input type="search" id="oaq" placeholder="해외 고려청자 찾기 (예: crane, 青磁象嵌, 보스턴, 국화)" aria-label="해외 고려청자 찾기"></div><div class="wl" id="oal"></div><button class="more" id="oam" type="button" style="border-color:#e9efeb;color:#e9efeb">더 보기</button>
 <h3 class="serif" style="font-weight:400;font-size:22px;margin:64px 0 6px">박물관 공개 API에서 지금 불러온 고려청자</h3>
 <p class="lead" style="margin-bottom:16px">메트로폴리탄미술관, 클리블랜드미술관, 빅토리아 앤드 앨버트 박물관, 미니애폴리스미술관의 공개 API(인증키 없음)에서 실시간으로 불러옵니다.</p>
 <div class="live" id="live"><p style="opacity:.7">불러오는 중…</p></div>
@@ -470,6 +475,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 
 <script src="data.js"></script>
 <script src="overseas.js"></script>
+<script src="overseas_inst.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 {
@@ -490,8 +496,8 @@ window.CTX=CTX;
 const MUS=[["국립중앙박물관",37.5240,126.9803],["간송미술관",37.5891,127.0182],["삼성문화재단(리움)",37.5384,126.9990],["이화여자대학교박물관",37.5618,126.9468],["호림박물관",37.4846,126.9300],["국립광주박물관",35.1898,126.8842],["국립해양문화재연구소 태안해양유물전시관",36.744,126.297],["고려청자박물관",34.5197,126.8160],["서울공예박물관",37.5765,126.9846]];
 
 // map
-const C={kiln:'#5f8e7b',sea:'#2d4f6b',tomb:'#a8865a',mus:'#0e1311'};
-const LB={kiln:'지정 가마터',sea:'수중 출토지',tomb:'왕릉·사찰·생활유적',mus:'소장처'};
+const C={kiln:'#5f8e7b',sea:'#2d4f6b',tomb:'#a8865a',mus:'#0e1311',abroad:'#b0553a'};
+const LB={kiln:'지정 가마터',sea:'수중 출토지',tomb:'왕릉·사찰·생활유적',mus:'국내 소장처',abroad:'해외 소장처'};
 let map,groups={};
 if(window.L){
 map=L.map('map',{scrollWheelZoom:false,zoomSnap:.5}).setView([36.2,127.3],7);window.ATLAS_MAP=map;
@@ -502,7 +508,10 @@ groups.sea=L.layerGroup(CTX.filter(c=>c[4]&&c[1].startsWith('수중')).map(c=>L.
 groups.tomb=L.layerGroup(CTX.filter(c=>c[4]&&!c[1].startsWith('수중')).map(c=>L.circleMarker([c[4],c[5]],dot(C.tomb,8)).bindPopup(`<b>${esc(c[0])}</b><br>${esc(c[2])}<br><span style="color:#777">${esc(c[3])} · 위치 근사</span>`)));
 const hc={};live.forEach(o=>{hc[o.h]=(hc[o.h]||[]).concat(o)});
 groups.mus=L.layerGroup(MUS.filter(m=>hc[m[0]]).map(m=>L.circleMarker([m[1],m[2]],dot(C.mus,6+Math.sqrt(hc[m[0]].length)*2.2)).bindPopup(`<b>${esc(m[0])}</b><br>지정 청자 ${hc[m[0]].length}건<br>${hc[m[0]].slice(0,6).map(o=>esc(o.k+' '+o.n)).join('<br>')}${hc[m[0]].length>6?'<br>…':''}`)));
+const OI=(window.OVSINST&&window.OVSINST.inst)||[];
+groups.abroad=L.layerGroup(OI.map(o=>{const n=Math.max(o.a,o.j);return L.circleMarker([o.lat,o.lon],dot(C.abroad,5+Math.sqrt(n)*1.3)).bindPopup(`<b>${esc(o.n)}</b><br>${esc(o.c)} ${esc(o.city)}<br>${o.a?`공개 자료 고려청자 ${o.a.toLocaleString()}점${o.s?` (파편 ${o.s}점)`:''}<br>이름에서 문양이 읽힌 것 ${o.r}점${o.top.length?'<br>'+o.top.map(t=>esc(t[0])+' '+t[1]).join(' · '):''}<br>`:''}${o.j?`국외소재문화유산재단 아카이브 청자 ${o.j}점<br>`:''}<span style="color:#777">${esc(o.src)}</span><br><a href="${esc(o.u)}" target="_blank" rel="noopener">소장품 검색 열기</a>`)}));
 Object.values(groups).forEach(g=>g.addTo(map));
+const wv=document.getElementById('worldv');let wOn=false;if(wv)wv.onclick=()=>{wOn=!wOn;if(wOn){if(!map.hasLayer(groups.abroad)){groups.abroad.addTo(map);const b=document.querySelector('[data-l=abroad]');b&&b.setAttribute('aria-pressed','true')}map.fitBounds(L.latLngBounds(OI.map(o=>[o.lat,o.lon]).concat([[37.5,127]])),{padding:[20,20]});wv.textContent='◀ 한반도로 돌아가기'}else{map.setView([36.2,127.3],7);wv.textContent='🌏 해외 소장처까지 보기'}};
 }else{document.getElementById('map').innerHTML='<p style="padding:20px">지도를 불러오지 못했습니다.</p>'}
 const lay=document.getElementById('lay');
 lay.innerHTML=Object.keys(LB).map(k=>`<button class="chip" data-l="${k}" aria-pressed="true"><i style="background:${C[k]}"></i>${LB[k]}</button>`).join('');
@@ -768,4 +777,16 @@ document.getElementById('mn').innerHTML=[
 <script src="world.js"></script>
 <script src="luxe.js"></script>
 <script src="enhance.js"></script>
+<style>.oat{width:100%;border-collapse:collapse;font-size:13.5px}.oat th,.oat td{padding:7px 8px;border-bottom:1px solid #2a3731;text-align:left}.oat td.n{text-align:right;font-variant-numeric:tabular-nums}.oat a{color:inherit}.oat .tp{color:#9fc8b5;font-size:12.5px}.tw{overflow-x:auto}</style>
+<script src="overseas_all.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{const es=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const I=(window.OVSINST&&window.OVSINST.inst)||[];const t=document.getElementById('oat');if(!t)return;
+document.getElementById('oaN').textContent=(window.OVSINST.n||0).toLocaleString();
+t.innerHTML='<tr><th>소장처</th><th>나라·도시</th><th style="text-align:right">공개 자료</th><th style="text-align:right">문양 읽힘</th><th style="text-align:right">재단 아카이브</th><th>많은 문양</th></tr>'+I.map(o=>`<tr><td><a href="${es(o.u)}" target="_blank" rel="noopener">${es(o.n)}</a></td><td>${es(o.c)} ${es(o.city)}</td><td class="n">${o.a?o.a.toLocaleString():'–'}</td><td class="n">${o.a?o.r:'–'}</td><td class="n">${o.j||'–'}</td><td class="tp">${o.top.map(x=>es(x[0])).join(' · ')}</td></tr>`).join('');
+let lim=20;const q=document.getElementById('oaq'),l=document.getElementById('oal'),m=document.getElementById('oam');
+const draw=()=>{const A=(window.OVSALL&&window.OVSALL.items)||[];const s=q.value.trim().toLowerCase();const r=A.filter(o=>!s||(o.n+o.h+o.c+o.m).toLowerCase().includes(s));l.innerHTML=r.slice(0,lim).map(o=>`<a href="${es(o.u)}" target="_blank" rel="noopener">${es(o.n)}<span>${es(o.h)} · ${es(o.c)}${o.m?' · '+es(o.m):''}</span></a>`).join('')||'<p>맞는 항목이 없습니다.</p>';m.style.display=r.length>lim?'block':'none'};
+q.addEventListener('input',()=>{lim=20;draw()});m.onclick=()=>{lim+=20;draw()};
+const w=()=>window.OVSALL?draw():setTimeout(w,300);w();});
+</script>
 </body></html>

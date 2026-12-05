@@ -1,0 +1,32 @@
+# 고려청자 아틀라스 (Goryeo Celadon Atlas)
+
+> 고려청자(918–1392)의 가마터·출토지·문양·국보·보물과 국내외 박물관 소장품을 공공데이터와 박물관 공개 API로 모아 문양·기법·기형으로 분류한 공개 아카이브. 데이터셋 1.2판(2026-12-06).
+
+인용: 김보배·김보미, 「고려청자 아틀라스 데이터셋」 1.2판, 2026.12.6. https://www.kceladon.com
+이용 조건: 이 사이트가 만든 분류·집계는 출처를 밝히면 자유롭게 쓸 수 있다. 원자료(사진·기록)의 이용 조건은 각 소장 기관의 표시를 따른다.
+
+## 데이터
+- [데이터 사전](/datapackage.json): 파일별 열 이름·뜻·출처·받은 날
+- [국보·보물 88건](/korea_designated_celadon.csv)
+- [e뮤지엄 고려 청자 99,432건](/emuseum_goryeo_celadon_99432.zip)
+- [해외 기관 소장 2,108점](/overseas_celadon_all.csv)
+- [국외 소장 305점(재단)](/overseas_celadon.csv)
+- [문양·기법·기형 국내외 비교](/motif_counts.csv)
+- [e뮤지엄 문양 집계](/emuseum_motif_summary.csv)
+- [출처 간 어긋남 대장](/ledger.csv)
+- [출토지(시·군)별 요약](/findspot_summary.csv)
+- [유물별 생산지 근거](/kiln_link_candidates.csv)
+- [e뮤지엄 출토지 코드표](/emuseum_findspot_codes.json)
+- [문양 사전](/motif_dictionary_19.json)
+
+## 페이지
+- [메인: 지도·컬렉션·문양·가마터·연표·국외·방법과 한계](https://www.kceladon.com/)
+- [생산지 지도: 가마터와 출토 유물 연결](https://www.kceladon.com/production.html)
+- [문양 도감](https://www.kceladon.com/motif.html)
+- [파편 복원](https://www.kceladon.com/restore.html)
+- [문헌·서적](https://www.kceladon.com/books.html)
+- [English](https://www.kceladon.com/en.html)
+
+## 주의
+- 문양·기형은 소장품 이름의 낱말로 분류했다. e뮤지엄 99,432건 중 79.3%는 이름에 문양 낱말이 없어 문양 집계에서 빠진다.
+- 해외 수치는 공개 목록이 있는 기관만 포함한 하한값이다.

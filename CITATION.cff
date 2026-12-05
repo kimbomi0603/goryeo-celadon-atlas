@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "이 데이터를 쓰면 아래와 같이 인용해 주세요. / If you use this dataset, please cite it as below."
+type: dataset
+title: "고려청자 아틀라스 데이터셋 (Goryeo Celadon Atlas Dataset)"
+version: "1.2"
+date-released: "2026-12-06"
+url: "https://www.kceladon.com"
+repository-code: "https://github.com/kimbomi0603/goryeo-celadon-atlas"
+authors:
+  - name: "김보배 (Kim Bo-bae)"
+  - name: "김보미 (Kim Bo-mi)"
+keywords:
+  - 고려청자
+  - Goryeo celadon
+  - Korean ceramics
+  - museum open data

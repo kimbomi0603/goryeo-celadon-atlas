@@ -1,0 +1,534 @@
+{
+ "name": "goryeo-celadon-atlas",
+ "title": "고려청자 아틀라스 데이터셋",
+ "version": "1.2",
+ "created": "2026-12-06",
+ "homepage": "https://www.kceladon.com",
+ "description": "고려청자 국내외 소장품·국보·보물·문양 분류 데이터. 분류·집계는 출처(고려청자 아틀라스)를 밝히면 자유롭게 쓸 수 있고, 원자료의 이용 조건은 각 기관의 표시를 따른다.",
+ "contributors": [
+  {
+   "title": "김보배"
+  },
+  {
+   "title": "김보미"
+  }
+ ],
+ "licenses": [
+  {
+   "title": "분류·집계: 출처 표시 후 자유 이용 / 원자료: 각 기관 이용 조건",
+   "path": "https://www.kceladon.com/#data"
+  }
+ ],
+ "resources": [
+  {
+   "name": "korea_designated_celadon",
+   "path": "korea_designated_celadon.csv",
+   "title": "국보·보물 고려청자",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국가유산청 국가유산 검색 API"
+    }
+   ],
+   "collected": "2026-12-02",
+   "schema": {
+    "fields": [
+     {
+      "name": "등급",
+      "type": "string",
+      "description": "국보 또는 보물"
+     },
+     {
+      "name": "명칭",
+      "type": "string"
+     },
+     {
+      "name": "시대",
+      "type": "string"
+     },
+     {
+      "name": "소장·관리",
+      "type": "string"
+     },
+     {
+      "name": "소재지",
+      "type": "string"
+     },
+     {
+      "name": "지정일",
+      "type": "string"
+     },
+     {
+      "name": "해제",
+      "type": "string",
+      "description": "지정 해제 여부"
+     },
+     {
+      "name": "국가유산포털 링크",
+      "type": "string"
+     },
+     {
+      "name": "사진",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "emuseum_goryeo_celadon_99432",
+   "path": "emuseum_goryeo_celadon_99432.zip",
+   "title": "e뮤지엄 고려 청자 99,432건 전체 목록(압축 CSV)",
+   "format": "csv",
+   "compression": "zip",
+   "sources": [
+    {
+     "title": "국립중앙박물관 e뮤지엄 API(공공데이터포털)"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "e뮤지엄 소장품 고유번호"
+     },
+     {
+      "name": "명칭(한글)",
+      "type": "string",
+      "description": "소장품 이름(국문)"
+     },
+     {
+      "name": "명칭(원문)",
+      "type": "string"
+     },
+     {
+      "name": "소장구분",
+      "type": "string"
+     },
+     {
+      "name": "소장처",
+      "type": "string",
+      "description": "소장 기관"
+     },
+     {
+      "name": "세부소장처",
+      "type": "string"
+     },
+     {
+      "name": "소장품번호",
+      "type": "string"
+     },
+     {
+      "name": "부번호",
+      "type": "string"
+     },
+     {
+      "name": "출토지코드",
+      "type": "string"
+     },
+     {
+      "name": "용도코드",
+      "type": "string"
+     },
+     {
+      "name": "재질코드",
+      "type": "string"
+     },
+     {
+      "name": "지정코드",
+      "type": "string"
+     },
+     {
+      "name": "문양",
+      "type": "string",
+      "description": "문양 사전으로 분류한 문양(여럿이면 · 로 구분)"
+     },
+     {
+      "name": "기법",
+      "type": "string",
+      "description": "음각·양각·상감·철화 등 장식 기법"
+     },
+     {
+      "name": "기형",
+      "type": "string",
+      "description": "그릇 형태(병·매병·완·접시 등)"
+     },
+     {
+      "name": "조각여부",
+      "type": "string",
+      "description": "이름에 편·조각이 있으면 표시"
+     }
+    ]
+   }
+  },
+  {
+   "name": "overseas_celadon",
+   "path": "overseas_celadon.csv",
+   "title": "국외 소장 고려청자(재단 아카이브)",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국외소재문화유산재단"
+    }
+   ],
+   "collected": "2026-12-02",
+   "schema": {
+    "fields": [
+     {
+      "name": "명칭",
+      "type": "string"
+     },
+     {
+      "name": "소장처",
+      "type": "string",
+      "description": "소장 기관"
+     },
+     {
+      "name": "국가",
+      "type": "string"
+     },
+     {
+      "name": "재단 아카이브 링크",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "overseas_celadon_all",
+   "path": "overseas_celadon_all.csv",
+   "title": "해외 기관 소장 고려청자",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "해외 박물관 공개 API·소장품 검색"
+    }
+   ],
+   "collected": "2026-12-04",
+   "schema": {
+    "fields": [
+     {
+      "name": "나라",
+      "type": "string"
+     },
+     {
+      "name": "소장처",
+      "type": "string",
+      "description": "소장 기관"
+     },
+     {
+      "name": "소장품 번호",
+      "type": "string"
+     },
+     {
+      "name": "이름",
+      "type": "string"
+     },
+     {
+      "name": "국문 이름",
+      "type": "string"
+     },
+     {
+      "name": "연대",
+      "type": "string"
+     },
+     {
+      "name": "재질",
+      "type": "string"
+     },
+     {
+      "name": "파편",
+      "type": "string",
+      "description": "파편 여부"
+     },
+     {
+      "name": "문양",
+      "type": "string",
+      "description": "문양 사전으로 분류한 문양(여럿이면 · 로 구분)"
+     },
+     {
+      "name": "기법",
+      "type": "string",
+      "description": "음각·양각·상감·철화 등 장식 기법"
+     },
+     {
+      "name": "주소",
+      "type": "string",
+      "description": "원 소장처 기록 주소"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motif_items",
+   "path": "motif_items.csv",
+   "title": "문양·기법·기형 분류 유물 목록(국내 지정+국외)",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국가유산청·국외소재문화유산재단"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "구분",
+      "type": "string"
+     },
+     {
+      "name": "명칭",
+      "type": "string"
+     },
+     {
+      "name": "등급_또는_국가",
+      "type": "string"
+     },
+     {
+      "name": "소장처",
+      "type": "string",
+      "description": "소장 기관"
+     },
+     {
+      "name": "문양",
+      "type": "string",
+      "description": "문양 사전으로 분류한 문양(여럿이면 · 로 구분)"
+     },
+     {
+      "name": "기법",
+      "type": "string",
+      "description": "음각·양각·상감·철화 등 장식 기법"
+     },
+     {
+      "name": "기형",
+      "type": "string",
+      "description": "그릇 형태(병·매병·완·접시 등)"
+     },
+     {
+      "name": "원문링크",
+      "type": "string",
+      "description": "원자료 주소"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motif_counts",
+   "path": "motif_counts.csv",
+   "title": "문양·기법·기형 국내외 비교표",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "이 사이트 집계"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "분류",
+      "type": "string"
+     },
+     {
+      "name": "항목",
+      "type": "string"
+     },
+     {
+      "name": "국내_국보보물_건수(88건중)",
+      "type": "string"
+     },
+     {
+      "name": "국내_비율(%)",
+      "type": "string"
+     },
+     {
+      "name": "국외_소장_점수(305점중)",
+      "type": "string"
+     },
+     {
+      "name": "국외_비율(%)",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "emuseum_motif_summary",
+   "path": "emuseum_motif_summary.csv",
+   "title": "e뮤지엄 고려 청자 문양·기법·기형 집계",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국립중앙박물관 e뮤지엄 API"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "분류",
+      "type": "string"
+     },
+     {
+      "name": "항목",
+      "type": "string"
+     },
+     {
+      "name": "건수",
+      "type": "string"
+     },
+     {
+      "name": "전체 99432건 중 비율(%)",
+      "type": "string"
+     },
+     {
+      "name": "사전 문양 14384건 중 비율(%)",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "emuseum_joseon_painting_motif",
+   "path": "emuseum_joseon_painting_motif.csv",
+   "title": "청자와 같은 문양이 나오는 조선 그림",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국립중앙박물관 e뮤지엄 API"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "id",
+      "type": "string",
+      "description": "e뮤지엄 소장품 고유번호"
+     },
+     {
+      "name": "명칭(한글)",
+      "type": "string",
+      "description": "소장품 이름(국문)"
+     },
+     {
+      "name": "명칭(원문)",
+      "type": "string"
+     },
+     {
+      "name": "소장처",
+      "type": "string",
+      "description": "소장 기관"
+     },
+     {
+      "name": "세부소장처",
+      "type": "string"
+     },
+     {
+      "name": "소장품번호",
+      "type": "string"
+     },
+     {
+      "name": "청자와 같은 문양",
+      "type": "string"
+     },
+     {
+      "name": "그림 갈래",
+      "type": "string"
+     },
+     {
+      "name": "e뮤지엄 링크",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ledger",
+   "path": "ledger.csv",
+   "title": "출처 간 어긋남 대장",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "이 사이트 검증 기록"
+    }
+   ],
+   "collected": "2026-12-03",
+   "schema": {
+    "fields": [
+     {
+      "name": "번호",
+      "type": "string"
+     },
+     {
+      "name": "유형",
+      "type": "string"
+     },
+     {
+      "name": "대상",
+      "type": "string"
+     },
+     {
+      "name": "어긋난 내용",
+      "type": "string"
+     },
+     {
+      "name": "출처",
+      "type": "string"
+     },
+     {
+      "name": "확인일",
+      "type": "string"
+     }
+    ]
+   }
+  },
+  {
+   "name": "findspot_summary",
+   "path": "findspot_summary.csv",
+   "title": "e뮤지엄 고려 청자 출토지(시·군)별 요약",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "국립중앙박물관 e뮤지엄 API · 코드 API(GL05)"
+    }
+   ],
+   "collected": "2026-12-06"
+  },
+  {
+   "name": "kiln_link_candidates",
+   "path": "kiln_link_candidates.csv",
+   "title": "국보·보물·해외 소장품의 생산지 근거(기록된 출토지, 가마 지역별 같은 문양·기법 건수)",
+   "format": "csv",
+   "encoding": "utf-8-sig",
+   "sources": [
+    {
+     "title": "이 사이트 집계"
+    }
+   ],
+   "collected": "2026-12-06"
+  },
+  {
+   "name": "emuseum_findspot_codes",
+   "path": "emuseum_findspot_codes.json",
+   "title": "e뮤지엄 출토지 코드표(GL05)",
+   "format": "json",
+   "sources": [
+    {
+     "title": "국립중앙박물관 e뮤지엄 코드 API"
+    }
+   ],
+   "collected": "2026-12-06"
+  }
+ ]
+}

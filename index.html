@@ -183,6 +183,37 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <link rel="stylesheet" href="enhance.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://www.kceladon.com/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Dataset", "name": "고려청자 아틀라스 데이터셋 (Goryeo Celadon Atlas Dataset)", "alternateName": "Goryeo Celadon Atlas", "description": "고려청자의 가마터·출토지·문양·국보·보물과 국내외 박물관 소장품을 공공데이터와 박물관 공개 API로 모아 문양·기법·기형으로 분류한 데이터셋. e뮤지엄 고려 청자 99,432건, 국보·보물 88건, 국외 소장 305점(국외소재문화유산재단)과 해외 기관 공개 소장품 2,108점, 조선 그림 3,710점의 문양 분류를 포함한다.", "url": "https://www.kceladon.com/", "version": "1.2", "datePublished": "2026-12-03", "dateModified": "2026-12-06", "inLanguage": ["ko", "en"], "keywords": ["고려청자", "Goryeo celadon", "Korean ceramics", "상감청자", "강진 가마터", "museum collections", "cultural heritage open data", "문양"], "creator": [{"@type": "Person", "name": "김보배"}, {"@type": "Person", "name": "김보미"}], "license": "https://www.kceladon.com/#data", "isAccessibleForFree": true, "spatialCoverage": "Korea; worldwide museum collections", "temporalCoverage": "0918/1392", "citation": "김보배·김보미, 「고려청자 아틀라스 데이터셋」 1.2판, 2026.12.6. https://www.kceladon.com", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.kceladon.com/korea_designated_celadon.csv", "name": "국보·보물 고려청자"}, {"@type": "DataDownload", "encodingFormat": "application/zip", "contentUrl": "https://www.kceladon.com/emuseum_goryeo_celadon_99432.zip", "name": "e뮤지엄 고려 청자 99,432건"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.kceladon.com/overseas_celadon_all.csv", "name": "해외 기관 소장 고려청자"}, {"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://www.kceladon.com/motif_counts.csv", "name": "문양·기법·기형 국내외 비교"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://www.kceladon.com/datapackage.json", "name": "데이터 사전"}]}</script>
+
+<style id="v12">
+.cmp{width:100%;border-collapse:collapse;font-size:14px;min-width:820px}
+.cmp th,.cmp td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp thead th{border-bottom:1px solid var(--ink);color:var(--sub);font-weight:500;font-size:12.5px;white-space:nowrap}
+.cmp tbody th{font-weight:500;white-space:nowrap}
+.cmp td.us{background:var(--celT);color:var(--ink);font-weight:400}
+.cmp td.us b{color:var(--cel);font-weight:500}
+.cmp td.o,.cmp td.t,.cmp td.x{font-size:15px}.cmp td span{font-size:12.5px;color:var(--sub)}.cmp td.o{color:var(--cel)}.cmp td.t{color:var(--gold)}.cmp td.x{color:var(--sub)}
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.fx>div{background:var(--card);padding:26px 24px 20px}
+.fx .n{font:400 44px/1 "Cormorant Garamond",serif;color:var(--cel);margin-bottom:10px}
+.fx .n small{font-size:18px;color:var(--sub);margin-left:6px}
+.fx h4{font:400 18px/1.5 "Nanum Myeongjo",serif;margin:0 0 8px}
+.fx p{margin:0 0 10px;font-size:14.5px;color:var(--sub);line-height:1.75}
+.bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:12.5px;margin:4px 0}
+.bar i{display:block;height:8px;background:var(--cel)}.bar i.g{background:var(--gold)}
+details.more2{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;font-size:13.5px}
+details.more2 summary{cursor:pointer;color:var(--gold);list-style:none}
+details.more2 summary::-webkit-details-marker{display:none}
+details.more2 summary::before{content:"+ "}details.more2[open] summary::before{content:"− "}
+details.more2 div{color:var(--sub);line-height:1.75;margin-top:6px}
+.note{font-size:13px;color:var(--sub);margin-top:16px}
+.uses{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.uses>div{border-top:1px solid var(--gold);padding-top:16px}
+.uses h4{font:400 18px "Nanum Myeongjo",serif;margin:0 0 8px}
+.uses p{font-size:14px;color:var(--sub);margin:0 0 8px;line-height:1.75}
+.uses a{font-size:13.5px;color:var(--cel)}
+</style>
+
 <link rel="alternate" hreflang="en" href="https://www.kceladon.com/en.html">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kceladon.com/">
@@ -197,7 +228,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 </head><body>
 
 <header class="bar" id="bar"><a class="mark" href="#top">GORYEO CELADON ATLAS</a>
-<nav class="m"><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="motif.html">문양 도감</a><a href="#minhwa">민화</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a><a href="#data">인용</a><a href="en.html">EN</a></nav></header>
+<nav class="m"><a href="#why">차별점</a><a href="#findings">발견</a><a href="production.html">생산지</a><a href="#map-s">지도</a><a href="#coll">컬렉션</a><a href="#motif">문양</a><a href="motif.html">문양 도감</a><a href="#minhwa">민화</a><a href="#emu">e뮤지엄</a><a href="#kiln">가마터</a><a href="#ctx">출토</a><a href="#texts">문헌</a><a href="#hist">연표</a><a href="#loot">도굴·유출</a><a href="#abroad">국외</a><a href="#news">뉴스</a><a href="#live-data">공공데이터</a><a href="#data">인용</a><a href="en.html">EN</a></nav></header>
 
 <div class="hero" id="top">
 <div>
@@ -241,6 +272,66 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <p class="lead">국내외 공공데이터와 박물관 공개 API에서 고려청자 자료를 모은 현황입니다. 이름을 누르면 해당 자료로 갑니다. 공개 API가 없는 곳은 소장품 검색 화면으로 연결합니다. <span id="srcDate"></span> 기준.</p>
 <div id="srcBox"></div>
 </div></section>
+<section id="why"><div class="wrap">
+<p class="kick">Why this atlas</p>
+<h2>박물관 한 곳이 보여 줄 수 없는 것</h2>
+<p class="lead">박물관 누리집은 그 기관이 가진 소장품 한 점씩을 보여 줍니다. 고려청자 아틀라스는 기관의 경계를 넘어, 가마터에서 파편과 완형 유물을 거쳐 지금의 소장처까지 청자 한 점의 일생을 한 화면에 잇습니다.</p>
+<div style="overflow-x:auto"><table class="cmp">
+<thead><tr><th>기능</th><th>e뮤지엄<br>(국립중앙박물관)</th><th>국가유산포털<br>(국가유산청)</th><th>고려청자박물관 DB<br>(강진)</th><th>해외 박물관<br>(예: 메트로폴리탄)</th><th>고려청자 아틀라스</th></tr></thead>
+<tbody>
+<tr><th>가마터 위치와 유물 연결</th><td class="x">✕ <span>출토지 코드만 기록</span></td><td class="x">✕ <span>가마터·유물이 따로</span></td><td class="t">△ <span>강진 안에서 도편·가마</span></td><td class="x">✕ <span></span></td><td class="us"><b>○</b> <a href="production.html">생산지 지도</a>: 출토 기록 86,989건을 가마터 시·군과 연결</td></tr>
+<tr><th>문양·기법·기형 분류</th><td class="t">△ <span>이름 검색</span></td><td class="x">✕ <span></span></td><td class="o">○ <span>강진 도편 상세 기술</span></td><td class="t">△ <span>설명문 서술</span></td><td class="us"><b>○</b> 문양 사전 기반 분류·교차 집계</td></tr>
+<tr><th>지도 시각화</th><td class="x">✕ <span>목록 검색</span></td><td class="t">△ <span>지정유산별 위치</span></td><td class="x">✕ <span></span></td><td class="x">✕ <span></span></td><td class="us"><b>○</b> 가마터·발굴지·세계 소장처 지도</td></tr>
+<tr><th>국내외 소장품 통합</th><td class="t">△ <span>국내만</span></td><td class="t">△ <span>국내 지정만</span></td><td class="x">✕ <span>강진 출토품</span></td><td class="x">✕ <span>자기 기관만</span></td><td class="us"><b>○</b> 국내 99,432건 + 해외 기관 2,108점</td></tr>
+<tr><th>출처 간 기록 검증</th><td class="x">✕ <span></span></td><td class="x">✕ <span></span></td><td class="x">✕ <span></span></td><td class="x">✕ <span></span></td><td class="us"><b>○</b> 출처 간 어긋남 대장 공개</td></tr>
+<tr><th>데이터 공개</th><td class="o">○ <span>공공누리·API</span></td><td class="o">○ <span>API</span></td><td class="t">△ <span>열람 중심</span></td><td class="o">○ <span>CC0·API</span></td><td class="us"><b>○</b> CSV·데이터 사전·인용 문구</td></tr>
+</tbody></table></div>
+<p class="note">○ 있음 · △ 일부 · ✕ 없음</p>
+<details class="more2"><summary>비교 근거와 출처 보기</summary><div>
+· e뮤지엄은 전국 박물관·미술관의 소장품 정보를 한곳에서 검색하는 누리집입니다(<a href="https://www.mcst.go.kr/site/s_policy/comm/studentNews/studentNewsView.jsp?pSeq=5197" target="_blank" rel="noopener">문화체육관광부 소개</a>, <a href="https://www.data.go.kr/data/3036708/openapi.do" target="_blank" rel="noopener">공공데이터포털 API</a>).<br>
+· 고려청자박물관 DB는 도편 약 8,500점·완형 193점·도면 850점으로, 강진 사당리·용운리·계율리 자료가 중심입니다. 구축 연구에서도 부안·고창 등 다른 생산지를 아우르는 전국 체계와 영문 자료 보강을 남은 과제로 꼽았습니다(<a href="https://www.accesson.kr/rks/assets/pdf/33906/journal-26-2-248.pdf" target="_blank" rel="noopener">김은경, The Review of Korean Studies 26(2), 2023</a>).<br>
+· 국가유산포털은 국가·시도 지정 유산을 종목·지역별로 검색하고 개별 유산의 위치를 보여 줍니다(<a href="https://www.heritage.go.kr" target="_blank" rel="noopener">국가유산포털</a>).<br>
+· e뮤지엄 소장품에는 출토지가 시·군 코드로만 적혀 있어, 가마터와 잇는 작업은 이 사이트가 코드표를 풀어 처음 했습니다.<br>
+· 메트로폴리탄미술관은 공유 저작물 이미지와 기본 정보를 CC0로 공개합니다(<a href="https://www.metmuseum.org/ko/openaccess" target="_blank" rel="noopener">The Met Open Access</a>).<br>
+· 이 표는 각 누리집의 공개 기능을 비교한 것으로, 기관의 소장 규모나 학술 가치를 견준 것이 아닙니다.
+</div></details>
+</div></section>
+
+<section id="findings"><div class="wrap">
+<p class="kick">What the data shows</p>
+<h2>데이터로 본 고려청자</h2>
+<p class="lead">흩어진 기록을 한 표에 모으자 보이기 시작한 사실입니다. 모두 이 사이트가 공개한 CSV로 다시 셀 수 있습니다. 해석이 아니라 집계이며, 원인 분석은 연구로 이어 갑니다.</p>
+<div class="fx">
+<div><div class="n">41.7%<small>/ 2.8%</small></div><h4>강진 가마 지역은 상감, 태안 바다는 음각·양각</h4>
+<p>e뮤지엄 출토지 기록을 가마터와 이었더니, 강진 출토 청자는 기법이 적힌 6,029건 중 41.7%가 상감인데 태안 바다에서 건진 청자는 4,310건 중 2.8%만 상감입니다. 무안 출토 청자는 문양이 적힌 340건 중 176건(51.8%)이 용·봉황입니다.</p>
+<div class="bar"><span>상감 강진</span><i style="width:84%"></i><span>42%</span></div><div class="bar"><span>상감 태안</span><i class="g" style="width:6%"></i><span>3%</span></div>
+<details class="more2"><summary>어떻게 셌나</summary><div>e뮤지엄 고려 청자 99,432건의 출토지코드(시·군)를 e뮤지엄 코드표로 풀어 지정 가마터 시·군과 맞췄습니다. 같은 시·군의 다른 유적 출토품이 섞일 수 있습니다. 자세한 표와 지도는 <a href="production.html">생산지 지도</a>, 원자료 <a href="findspot_summary.csv">findspot_summary.csv</a>(2026.12.6)</div></details></div>
+
+<div><div class="n">31%<small>/ 12%</small></div><h4>국보·보물은 상형, 해외 소장품은 일상 그릇</h4>
+<p>동물·꽃 모양을 본뜬 상형 청자가 국내 국보·보물 88건에서는 31%, 국외 소장 305점에서는 12%입니다. 반대로 완·대접·발은 국내 7%, 국외 28%입니다.</p>
+<div class="bar"><span>상형 국내</span><i style="width:78%"></i><span>31%</span></div><div class="bar"><span>상형 국외</span><i class="g" style="width:30%"></i><span>12%</span></div><div class="bar"><span>완·대접 국내</span><i style="width:18%"></i><span>7%</span></div><div class="bar"><span>완·대접 국외</span><i class="g" style="width:70%"></i><span>28%</span></div>
+<details class="more2"><summary>어떻게 셌나</summary><div>국내 국보·보물 88건(국가유산청)과 국외소재문화유산재단 아카이브의 국외 소장 305점을 같은 기형 사전으로 분류했습니다. 한 유물이 여러 기형에 들 수 있습니다. 원자료: <a href="motif_counts.csv">motif_counts.csv</a>(2026.12.3)</div></details></div>
+
+<div><div class="n">22%<small>/ 11%</small></div><h4>해외에는 국화, 국내 명품에는 용·봉황</h4>
+<p>국화 문양은 국외 소장품의 22%, 국내 국보·보물의 11%에 나옵니다. 용·봉황은 국내 14%, 국외 1%입니다.</p>
+<div class="bar"><span>국화 국내</span><i style="width:28%"></i><span>11%</span></div><div class="bar"><span>국화 국외</span><i class="g" style="width:55%"></i><span>22%</span></div><div class="bar"><span>용·봉황 국내</span><i style="width:35%"></i><span>14%</span></div><div class="bar"><span>용·봉황 국외</span><i class="g" style="width:2%"></i><span>1%</span></div>
+<details class="more2"><summary>어떻게 셌나</summary><div>유물 이름과 설명에 나오는 문양 낱말을 문양 사전으로 묶어 셌습니다. 원자료: <a href="motif_counts.csv">motif_counts.csv</a>, <a href="motif_items.csv">motif_items.csv</a>(2026.12.3)</div></details></div>
+
+<div><div class="n">90%</div><h4>학·운학 문양은 거의 모두 상감</h4>
+<p>e뮤지엄에서 학·운학 문양에 기법이 적힌 673건 중 605건이 상감입니다. 버드나무·물가 풍경도 405건 중 382건(94%)이 상감인 반면, 모란은 2,710건 중 1,402건(52%)이 양각입니다. 문양마다 짝이 되는 기법이 따로 있습니다.</p>
+<details class="more2"><summary>어떻게 셌나</summary><div>e뮤지엄 고려 청자 99,432건 가운데 문양과 기법(음각·양각·상감·철화)이 함께 적힌 것만 셌습니다. 원자료: <a href="emuseum_motif_summary.csv">emuseum_motif_summary.csv</a>(2026.12.3, 문양 사전 2.1 기준)</div></details></div>
+
+<div><div class="n">67%</div><h4>해외 소장 고려청자의 3분의 2는 미국에</h4>
+<p>해외 기관이 공개한 소장품 목록에서 모은 2,108점 가운데 미국 1,417점(67%), 영국 297점(14%), 일본 252점(12%)입니다. 하버드미술관 한 곳이 361점을 가지고 있습니다.</p>
+<details class="more2"><summary>어떻게 셌나</summary><div>각 기관의 공개 API·소장품 검색에서 고려 청자로 확인된 것을 모았습니다. 공개 목록이 없는 기관은 빠져 있어 실제 소장 규모와 다를 수 있습니다. 원자료: <a href="overseas_celadon_all.csv">overseas_celadon_all.csv</a>(2026.12.4)</div></details></div>
+
+<div><div class="n">70%</div><h4>국내 박물관 고려청자의 대부분은 접시와 대접</h4>
+<p>e뮤지엄 고려 청자 99,432건 중 접시가 36.9%, 완·대접·발이 33.1%입니다. 31.2%는 조각(편)으로 적혀 있어, 가마터와 발굴지에서 나온 파편이 국내 소장의 큰 몫을 차지합니다.</p>
+<details class="more2"><summary>어떻게 셌나</summary><div>소장품 이름의 기형 낱말로 분류했습니다. 원자료: <a href="emuseum_motif_summary.csv">emuseum_motif_summary.csv</a>, 전체 목록 <a href="emuseum_goryeo_celadon_99432.zip">emuseum_goryeo_celadon_99432.zip</a></div></details></div>
+</div>
+<p class="note">※ 이름에 적힌 낱말로 분류한 결과이므로, 이름에 문양·기형이 적히지 않은 유물은 집계에서 빠집니다. 한계는 아래 「방법과 한계」에 숫자로 밝힙니다.</p>
+</div></section>
+
 
 <section id="coll" style="background:var(--card)"><div class="wrap">
 <p class="kick">The collection</p>
@@ -322,7 +413,7 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <section id="kiln" style="background:var(--card)"><div class="wrap">
 <p class="kick">The kilns</p>
 <h2>비색이 태어난 자리 — 지정되지 않은 가마까지</h2>
-<p class="lead">국가·시도 지정 가마터, 북한 소재 가마, 발굴됐지만 지정되지 않은 가마를 함께 실었습니다. 전국 청자 가마터는 약 450곳으로 알려져 있으나 개별 목록은 국립광주박물관 『한국가마터 발굴현황 조사 ① 고려청자』(2019)에만 있어, 여기서는 출처로 확인한 곳만 올렸습니다.</p>
+<p class="lead">국가·시도 지정 가마터, 북한 소재 가마, 발굴됐지만 지정되지 않은 가마를 함께 실었습니다. 전국 청자 가마터는 약 450곳으로 알려져 있으나 개별 목록은 국립광주박물관 『한국가마터 발굴현황 조사 ① 고려청자』(2019)에만 있어, 여기서는 출처로 확인한 곳만 올렸습니다. 가마터와 출토 유물의 연결은 <a href="production.html">생산지 지도</a>에서 봅니다.</p>
 <div class="kf" id="kf"></div>
 <div class="kgrid" id="kg"></div>
 </div></section>
@@ -417,6 +508,32 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)"><b id="ldDt" style="font:400 19px/1.4 'Nanum Myeongjo',serif"></b><button class="chip" type="button" id="ldX">닫기</button></div>
 <div id="ldDb" style="padding:18px 20px;max-height:75vh;overflow:auto"></div></dialog>
 
+
+<section id="method"><div class="wrap">
+<p class="kick">Method &amp; limits</p>
+<h2>방법과 한계</h2>
+<p class="lead">누구든 같은 자료로 같은 숫자를 다시 얻을 수 있도록, 어디서 언제 받아 어떤 기준으로 나눴는지와 빠진 것을 함께 공개합니다.</p>
+<div style="overflow-x:auto"><table class="cmp">
+<thead><tr><th>자료</th><th>출처</th><th>받은 날</th><th>규모</th><th>분류 기준</th></tr></thead>
+<tbody>
+<tr><th>국보·보물</th><td>국가유산청 국가유산 검색 API</td><td>2026.12.2</td><td>88건(국보 25)</td><td>지정 해제 유물 제외</td></tr>
+<tr><th>국내 박물관 소장품</th><td>국립중앙박물관 e뮤지엄 API(공공데이터포털)</td><td>2026.12.3</td><td>99,432건</td><td>시대 ‘고려’ · 이름 ‘청자’, 이름 낱말로 문양·기법·기형 분류</td></tr>
+<tr><th>국외 소장(재단)</th><td>국외소재문화유산재단 아카이브</td><td>2026.12.2</td><td>305점</td><td>재단 분류 그대로, 문양·기형은 같은 사전 적용</td></tr>
+<tr><th>국외 소장(기관)</th><td>메트로폴리탄·클리블랜드·V&amp;A 등 공개 API·검색</td><td>2026.12.4</td><td>2,108점</td><td>‘Goryeo’·‘Korea’+‘celadon’ 조건, 사람이 한 번 더 확인</td></tr>
+<tr><th>출토지 코드표</th><td>e뮤지엄 코드 API(GL05)</td><td>2026.12.6</td><td>315개 시·도·군</td><td>소장품 출토지코드를 시·군 이름으로 풀어 가마터와 연결</td></tr>
+<tr><th>조선 그림</th><td>e뮤지엄 API</td><td>2026.12.3</td><td>3,710점</td><td>청자와 같은 문양이 나오는 그림</td></tr>
+</tbody></table></div>
+<h3 class="sub" style="margin-top:46px">알려진 한계</h3>
+<div class="list">
+<div class="li"><b>이름에 문양이 없는 유물 79.3%</b><div>e뮤지엄 99,432건 중 78,898건은 이름에 문양 낱말이 없어 문양 집계에 들어가지 못합니다. 사진 판독으로 보완할 계획입니다.</div><span>문양 분류</span></div>
+<div class="li"><b>소장처 미기재 약 7,500건</b><div>99,432건 중 소장처가 확인된 것은 91,932건입니다.</div><span>소장처</span></div>
+<div class="li"><b>해외 소장품 기법 미기재 43%</b><div>2,108점 중 913점은 기관 기록에 기법이 없습니다.</div><span>국외 자료</span></div>
+<div class="li"><b>공개 목록이 없는 기관</b><div>API나 검색 화면을 열지 않은 기관의 소장품은 빠져 있습니다. 해외 수치는 실제 소장 규모의 하한입니다.</div><span>범위</span></div>
+<div class="li"><b>출처 간 어긋남 15건</b><div>좌표·소재지·명칭이 출처마다 다른 경우를 아래 어긋남 대장에 날짜와 함께 기록합니다.</div><span>검증</span></div>
+<div class="li"><b>부안 문양 기록 부족</b><div>e뮤지엄에서 부안 출토로 적힌 1,383건 중 문양이 적힌 것은 43건뿐입니다. 부안 유천리 생산으로 기록된 국보도 문양 근거에서는 강진 건수가 더 많게 나옵니다. 부안 도편 원자료(발굴보고서·부안청자박물관)로 보완합니다.</div><span>생산지</span></div>
+<div class="li"><b>출토지는 시·군 단위</b><div>출토지코드 86,989건(87.5%)이 시·군까지만 적혀 있어, 가마터와 같은 시·군의 다른 유적 출토품이 섞입니다.</div><span>생산지</span></div>
+</div>
+</div></section>
 <section id="gaps"><div class="wrap">
 <p class="kick">Data notes</p>
 <h2>같은 유물, 다른 기록 — 어긋남 대장</h2>
@@ -458,15 +575,28 @@ table.lg2,#dt{width:100%;border-collapse:collapse;font-size:14px}table.lg2 th,ta
 <p class="shop">비취에 물들다의 고려청자 문양 에코백은 전주공예관과 지역 관광 안테나숍 굿즈숍 등에서 판매하고 있습니다.</p>
 </div></section>
 
+
+<section id="use"><div class="wrap">
+<p class="kick">Who uses it</p>
+<h2>누가 어떻게 쓰나</h2>
+<p class="lead">같은 데이터를 쓰는 사람에 맞춰 바로 들어갈 곳을 안내합니다.</p>
+<div class="uses">
+<div><h4>연구자</h4><p>판 번호가 붙은 CSV와 데이터 사전을 내려받아 논문에 인용합니다. 집계는 모두 다시 셀 수 있습니다.</p><a href="#data">데이터와 인용 →</a><br><a href="datapackage.json">데이터 사전(JSON) →</a></div>
+<div><h4>교사·학생</h4><p>생산지 지도와 세계 지도에서 가마터부터 소장처까지 따라가며 고려청자가 어디서 나서 어디로 갔는지 수업합니다.</p><a href="#map-s">지도 →</a><br><a href="#hist">연표 →</a></div>
+<div><h4>도예 작가·디자이너</h4><p>문양 도감에서 문양별 유물과 기법을 찾고, 원 소장처의 이용 조건을 확인해 작업에 씁니다.</p><a href="motif.html">문양 도감 →</a><br><a href="restore.html">파편 복원 →</a><br><a href="production.html">생산지 지도 →</a></div>
+<div><h4>AI·데이터 개발자</h4><p>열 이름과 뜻, 출처, 이용 조건을 담은 기계 판독용 파일로 바로 불러옵니다.</p><a href="llms.txt">llms.txt →</a><br><a href="CITATION.cff">CITATION.cff →</a></div>
+<div><h4>해외 연구자</h4><p>영문 페이지에서 수치와 자료 목록을 확인합니다.</p><a href="en.html">English →</a></div>
+</div>
+</div></section>
 <section id="data"><div class="wrap">
 <p class="kick">Data &amp; citation</p>
 <h2>데이터 공개와 인용</h2>
 <p class="lead">이 사이트가 모으고 분류한 자료를 모두 내려받을 수 있습니다. 원자료의 이용 조건은 각 기관의 표시를 따르고, 이 사이트가 만든 분류·집계는 출처를 밝히면 자유롭게 쓸 수 있습니다.</p>
 <div style="overflow-x:auto"><table id="dt" style="min-width:760px"></table></div>
 <h3 class="sub" style="margin-top:50px">이렇게 인용해 주세요</h3>
-<div class="cite">김보배·김보미, 「고려청자 아틀라스 데이터셋」 1.1판, 비취에 물들다, 2026.12.3. https://goryeo-celadon-atlas.vercel.app</div>
+<div class="cite">김보배·김보미, 「고려청자 아틀라스 데이터셋」 1.2판, 비취에 물들다, 2026.12.6. https://www.kceladon.com</div>
 <h3 class="sub" style="margin-top:40px">판 기록</h3>
-<div class="list"><div class="li"><b>1.0판 · 2026.12.3</b><div>e뮤지엄 고려 청자 99,432건 전체 목록과 문양·기법·기형 분류, 국보·보물 88건과 국외 소장 305점의 문양 비교, 문양 사전, 기록 어긋남 대장 공개.</div><span>첫 공개</span></div><div class="li"><b>1.1판 · 2026.12.3</b><div>조선 그림 3,710점의 문양·갈래 분류 목록, 문양 분석표(문양×기법·기형·출토지·소장처, 문양 결합, 청자와 민화 대응) 추가.</div><span>추가</span></div></div>
+<div class="list"><div class="li"><b>1.0판 · 2026.12.3</b><div>e뮤지엄 고려 청자 99,432건 전체 목록과 문양·기법·기형 분류, 국보·보물 88건과 국외 소장 305점의 문양 비교, 문양 사전, 기록 어긋남 대장 공개.</div><span>첫 공개</span></div><div class="li"><b>1.1판 · 2026.12.3</b><div>조선 그림 3,710점의 문양·갈래 분류 목록, 문양 분석표(문양×기법·기형·출토지·소장처, 문양 결합, 청자와 민화 대응) 추가.</div><span>추가</span></div><div class="li"><b>1.2판 · 2026.12.6</b><div>기존 기관 DB 비교(e뮤지엄·국가유산포털·고려청자박물관 DB·해외 박물관), 생산지 지도(출토 기록 86,989건을 가마터 시·군과 연결, 유물별 생산지 근거표), 데이터로 본 고려청자(기초 집계 6건), 방법과 한계, 활용 안내 추가. 데이터 사전(datapackage.json)·llms.txt·CITATION.cff 공개, 구글 데이터셋 검색용 표기 적용, 인용 주소를 kceladon.com으로 통일.</div><span>추가</span></div></div>
 </div></section>
 
 <footer><div class="wrap"><div class="mark">GORYEO CELADON ATLAS</div><div class="rule"></div>
